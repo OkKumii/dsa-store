@@ -1,0 +1,751 @@
+/* ==========================================================================
+   DsA Store v2.5 // Explosive Cyber-Punk Home Portal (Lean + Alive + Skin-Ready)
+   ========================================================================== */
+
+/* 1. HERO SECTION */
+.hero {
+  position: relative;
+  background: var(--skin-hero-bg);
+  padding: 18px 20px 26px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(239, 68, 68, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 242, 254, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: min(var(--container-max), 1220px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.09fr) minmax(0, 0.91fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.hero-hud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  background: rgba(14, 14, 22, 0.88);
+  border: 1px solid var(--border-crimson);
+  box-shadow: 0 0 18px -6px var(--accent-red-glow);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-red);
+  box-shadow: 0 0 10px var(--accent-red);
+  animation: livePulse 1.8s infinite ease-in-out;
+}
+
+@keyframes livePulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.7); opacity: 0.45; }
+}
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.hero-title .glitch-heading {
+  font-size: clamp(2.1rem, 7vw, 4.9rem);
+  line-height: 0.98;
+  max-width: 100%;
+}
+
+.hero-title-sub {
+  font-family: var(--font-display);
+  font-size: clamp(1.06rem, 1.95vw, 1.44rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-secondary);
+}
+
+.slash-accent {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 12px var(--accent-cyan-glow);
+}
+
+.hero-lead {
+  font-size: 0.95rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+  max-width: 530px;
+  margin-bottom: 14px;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.hero-cta-row .btn {
+  padding: 11px 16px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.hero-mini-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mini-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all var(--transition);
+}
+
+.mini-stat-pill i {
+  color: var(--accent-red);
+}
+
+.mini-stat-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--border-crimson);
+  background: var(--accent-red-soft);
+}
+
+/* Interactive Vex Cyber-Stage */
+.hero-stage {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(239, 68, 68, 0.2), rgba(10, 10, 18, 0.92) 66%);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.62),
+    0 0 40px -16px var(--accent-red-glow);
+}
+
+.stage-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.stage-pulse {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 10px var(--accent-cyan-glow);
+}
+
+.vex-speech-bubble {
+  width: 100%;
+  text-align: left;
+  background: rgba(5, 5, 10, 0.85);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  border-left: 3px solid var(--accent-red);
+  border-radius: 12px;
+  padding: 10px 13px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  line-height: 1.42;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.vex-speech-bubble:hover {
+  border-color: var(--accent-cyan);
+  background: rgba(12, 14, 24, 0.95);
+  box-shadow: 0 0 18px -6px var(--accent-cyan-glow);
+}
+
+.speech-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--accent-red);
+  margin-right: 6px;
+}
+
+.stage-visual {
+  position: relative;
+  min-height: 290px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 14px;
+  background: radial-gradient(circle at 60% 42%, rgba(168, 85, 247, 0.16), rgba(5, 5, 10, 0.96) 72%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px;
+}
+
+.mascot-stage-showcase {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 100%;
+  min-height: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: none;
+  transition: transform 0.28s ease;
+}
+
+.mascot-stage-showcase::after {
+  display: none;
+}
+
+.stage-visual:hover .mascot-stage-showcase {
+  box-shadow: none;
+}
+
+.stage-visual.is-spark .mascot-stage-showcase {
+  box-shadow: none;
+}
+
+.cyber-scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 242, 254, 0.78), transparent);
+  box-shadow: 0 0 12px var(--accent-cyan);
+  animation: scanDown 4.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes scanDown {
+  0%, 100% { top: 6%; opacity: 0; }
+  12% { opacity: 0.75; }
+  50% { top: 92%; opacity: 0.8; }
+  62% { opacity: 0; }
+}
+
+.hero-mascot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: vexFloat 4.8s ease-in-out infinite;
+  transition: transform 0.35s ease, filter 0.25s ease;
+}
+
+.stage-visual:hover .hero-mascot-img {
+  filter: contrast(1.06) saturate(1.1);
+}
+
+.stage-visual.is-spark .hero-mascot-img {
+  filter: contrast(1.14) saturate(1.22);
+}
+
+@keyframes vexFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.015); }
+}
+
+.stage-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.stage-meta strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.stage-meta span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.stage-links {
+  display: flex;
+  gap: 8px;
+}
+
+/* 2. KINETIC CYBER MARQUEE TICKER */
+.cyber-marquee {
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.14), rgba(10, 10, 18, 0.96), rgba(0, 242, 254, 0.12));
+  border-bottom: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 12px 0;
+  overflow: hidden;
+  user-select: none;
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: max-content;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.cyber-marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.m-dot {
+  color: var(--accent-red);
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* 3. PORTAL DIRECTION BANNERS */
+.portal-section {
+  padding: 64px 0 56px;
+}
+
+.portal-banners-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.portal-banner {
+  text-decoration: none;
+  padding: 26px 24px 22px;
+  min-height: 236px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--card-accent) 36%, rgba(255, 255, 255, 0.08));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 -36px 54px -32px color-mix(in srgb, var(--card-accent) 22%, transparent),
+    0 12px 30px -12px rgba(0, 0, 0, 0.75);
+}
+
+/* Distinct thematic neon mood + subtle cyber-grid + Flow sprite hooks per banner */
+.banner-figures {
+  --card-accent: #ef4444;
+  background-image:
+    var(--skin-banner-figures),
+    radial-gradient(ellipse 88% 72% at 12% 0%, rgba(239, 68, 68, 0.28), transparent 62%),
+    radial-gradient(circle at 92% 95%, rgba(255, 42, 85, 0.16), transparent 52%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(155deg, rgba(24, 13, 22, 0.96) 0%, rgba(9, 9, 16, 0.98) 100%);
+  background-size: cover, 100% 100%, 100% 100%, 26px 26px, 26px 26px, 100% 100%;
+}
+
+.banner-cards {
+  --card-accent: #00f2fe;
+  background-image:
+    var(--skin-banner-cards),
+    radial-gradient(ellipse 88% 72% at 12% 0%, rgba(0, 242, 254, 0.25), transparent 62%),
+    radial-gradient(circle at 92% 95%, rgba(56, 189, 248, 0.16), transparent 52%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(155deg, rgba(11, 21, 30, 0.96) 0%, rgba(9, 9, 16, 0.98) 100%);
+  background-size: cover, 100% 100%, 100% 100%, 26px 26px, 26px 26px, 100% 100%;
+}
+
+.banner-handmade {
+  --card-accent: #f59e0b;
+  background-image:
+    var(--skin-banner-handmade),
+    radial-gradient(ellipse 88% 72% at 12% 0%, rgba(245, 158, 11, 0.26), transparent 62%),
+    radial-gradient(circle at 92% 95%, rgba(251, 191, 36, 0.15), transparent 52%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(155deg, rgba(25, 19, 11, 0.96) 0%, rgba(9, 9, 16, 0.98) 100%);
+  background-size: cover, 100% 100%, 100% 100%, 26px 26px, 26px 26px, 100% 100%;
+}
+
+.banner-cosplay {
+  --card-accent: #a855f7;
+  background-image:
+    var(--skin-banner-cosplay),
+    radial-gradient(ellipse 88% 72% at 12% 0%, rgba(168, 85, 247, 0.28), transparent 62%),
+    radial-gradient(circle at 92% 95%, rgba(192, 132, 252, 0.16), transparent 52%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(155deg, rgba(21, 13, 30, 0.96) 0%, rgba(9, 9, 16, 0.98) 100%);
+  background-size: cover, 100% 100%, 100% 100%, 26px 26px, 26px 26px, 100% 100%;
+}
+
+.banner-pins {
+  --card-accent: #ec4899;
+  background-image:
+    var(--skin-banner-pins),
+    radial-gradient(ellipse 88% 72% at 12% 0%, rgba(236, 72, 153, 0.27), transparent 62%),
+    radial-gradient(circle at 92% 95%, rgba(244, 114, 182, 0.16), transparent 52%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(155deg, rgba(26, 12, 23, 0.96) 0%, rgba(9, 9, 16, 0.98) 100%);
+  background-size: cover, 100% 100%, 100% 100%, 26px 26px, 26px 26px, 100% 100%;
+}
+
+.banner-dice {
+  --card-accent: #10b981;
+  background-image:
+    var(--skin-banner-dice),
+    radial-gradient(ellipse 88% 72% at 12% 0%, rgba(16, 185, 129, 0.26), transparent 62%),
+    radial-gradient(circle at 92% 95%, rgba(52, 211, 153, 0.15), transparent 52%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(155deg, rgba(10, 24, 21, 0.96) 0%, rgba(9, 9, 16, 0.98) 100%);
+  background-size: cover, 100% 100%, 100% 100%, 26px 26px, 26px 26px, 100% 100%;
+}
+
+.banner-index {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: color-mix(in srgb, var(--card-accent) 32%, rgba(255, 255, 255, 0.12));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.portal-banner:hover .banner-icon {
+  transform: scale(1.08) rotate(-4deg);
+  box-shadow: 0 0 24px -2px color-mix(in srgb, var(--card-accent) 72%, transparent);
+}
+
+.banner-icon {
+  transition: transform 0.26s ease, box-shadow 0.26s ease;
+}
+
+.banner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.banner-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--card-accent) 18%, rgba(0, 0, 0, 0.5));
+  border: 1px solid color-mix(in srgb, var(--card-accent) 55%, transparent);
+  color: var(--card-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  box-shadow: 0 0 18px -4px color-mix(in srgb, var(--card-accent) 55%, transparent);
+}
+
+.banner-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.52);
+  border: 1px solid color-mix(in srgb, var(--card-accent) 45%, transparent);
+  color: var(--text-primary);
+}
+
+.portal-banner h3 {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.portal-banner p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  flex-grow: 1;
+}
+
+.banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--card-accent);
+  margin-top: 4px;
+  transition: gap var(--transition);
+}
+
+.portal-banner:hover .banner-cta,
+.gateway-card:hover .banner-cta {
+  gap: 12px;
+}
+
+/* 4. SUBPAGE GATEWAYS */
+.gateways-section {
+  padding: 16px 0 72px;
+}
+
+.gateways-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.gateway-card {
+  text-decoration: none;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gw-workshop { --card-accent: #f59e0b; }
+.gw-about { --card-accent: #ef4444; }
+.gw-cabinet { --card-accent: #00f2fe; }
+
+.gw-visual {
+  position: relative;
+  height: 166px;
+  border-radius: 12px;
+  background: radial-gradient(circle at center, color-mix(in srgb, var(--card-accent) 22%, transparent), rgba(6, 6, 11, 0.92) 74%);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 12px;
+}
+
+/* Manga sketch collector frame for B&W character sheet */
+.manga-sheet-frame {
+  position: relative;
+  background: #f5f2eb;
+  padding: 5px;
+  border-radius: 7px;
+  border: 2px solid #12121a;
+  box-shadow: 5px 5px 0 rgba(245, 158, 11, 0.72), 0 12px 24px rgba(0, 0, 0, 0.65);
+  transform: rotate(-2.5deg);
+  transition: transform 0.32s ease, box-shadow 0.32s ease;
+}
+
+.gateway-card:hover .manga-sheet-frame {
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 6px 6px 0 var(--accent-amber), 0 16px 28px rgba(0, 0, 0, 0.75);
+}
+
+.manga-sheet-tag {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: var(--accent-red);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+}
+
+.gw-art {
+  height: 124px;
+  width: 124px;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.gw-card-img {
+  max-height: 132px;
+  width: auto;
+  aspect-ratio: 1171 / 689;
+  object-fit: contain;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.68);
+  transition: transform 0.35s ease;
+}
+
+.gateway-card:hover .gw-card-img {
+  transform: scale(1.05) rotate(1.5deg);
+}
+
+.gw-icon-box .tg-orbit-ring {
+  position: absolute;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(0, 242, 254, 0.45);
+  animation: spinSlow 18s linear infinite;
+}
+
+.gw-icon-box i {
+  position: relative;
+  z-index: 2;
+  font-size: 3.1rem;
+  color: var(--accent-cyan);
+  text-shadow: 0 0 28px var(--accent-cyan-glow);
+  transition: transform 0.35s ease;
+}
+
+.gateway-card:hover .gw-icon-box i {
+  transform: scale(1.12) translateY(-3px);
+}
+
+.gw-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-grow: 1;
+}
+
+.gw-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--card-accent);
+}
+
+.gw-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.gw-body p {
+  font-size: 0.89rem;
+  color: var(--text-secondary);
+  flex-grow: 1;
+}
+
+/* ==========================================================================
+   RESPONSIVE (TABLET & PHONE)
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .portal-banners-grid,
+  .gateways-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 880px) {
+  .hero {
+    padding: 22px 14px 28px;
+  }
+
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .hero-inner > * {
+    min-width: 0;
+  }
+
+  .hero-cta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .hero-cta-row > a:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .hero-cta-row .btn {
+    padding: 10px 12px;
+    font-size: 0.86rem;
+    min-width: 0;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.22;
+  }
+
+  .stage-visual {
+    min-height: 240px;
+  }
+
+  .mascot-stage-showcase {
+    max-width: 268px;
+  }
+
+  .portal-section {
+    padding: 40px 0 32px;
+  }
+
+  .gateways-section {
+    padding: 10px 0 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  .portal-banners-grid,
+  .gateways-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .portal-banner {
+    min-height: 185px;
+    padding: 20px 18px;
+  }
+
+  .page-container {
+    padding: 0 14px;
+  }
+}

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Блог і щоденник Векс від Аніме Магазину-майстерні D&A: новини аніме, розбори, крафт-гайди, анонси НРІ-партій з Кумі та розклад фестивалів у Києві.">
+  <link rel="icon" type="image/png" href="../vex_logo_stylized.png">
+  <title>D&amp;A Store // Блог &amp; Щоденник Векс</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../ui-core.css">
+  <script>
+    window.DSA_BASE = "../";
+    window.DSA_PREVIEW_50_AGENTS = false;
+    if (localStorage.getItem('dsa_age_unlocked') === null) localStorage.setItem('dsa_age_unlocked', 'true');
+    window.DSA_AGE_UNLOCKED = localStorage.getItem('dsa_age_unlocked') !== 'false';
+    (function () {
+      var q = new URLSearchParams(location.search).get('theme');
+      var t = (q && ['obsidian', 'washi', 'neomanga'].indexOf(q) !== -1) ? q : (localStorage.getItem('dsa_theme') || 'obsidian');
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="../modules/01-skin-core.css">
+  <link rel="stylesheet" href="../modules/02-theme-washi.css">
+  <link rel="stylesheet" href="../modules/03-theme-neomanga.css">
+  <link rel="stylesheet" href="../modules/04-fx-3d-shaders.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    .blog-main { padding-bottom: 48px; }
+    .blog-hero-section { padding: 34px 20px 28px; border-bottom: 1px solid var(--border-subtle); position: relative; }
+    .blog-hero-grid {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .blog-hero-title { font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.04; margin: 10px 0 14px; }
+    .blog-hero-lead { color: var(--text-secondary); max-width: 58ch; margin-bottom: 20px; font-size: 1rem; }
+    .blog-hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .blog-hero-vex { display: flex; justify-content: center; }
+    .blog-hero-vex video {
+      width: min(260px, 100%);
+      height: min(260px, 68vw);
+      object-fit: contain;
+      filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.48));
+    }
+
+    .blog-sec { padding: 36px 20px; position: relative; }
+    .blog-sec-alt { background: var(--bg-elevated); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+    .blog-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .blog-chip {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .blog-chip:hover, .blog-chip.is-active {
+      background: var(--accent-red);
+      color: #fff;
+      border-color: var(--accent-red);
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .blog-article-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .blog-card-media {
+      position: relative;
+      aspect-ratio: 16 / 8.8;
+      overflow: hidden;
+      background: #0b0c14;
+    }
+    .blog-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      transition: transform 0.4s ease;
+    }
+    .blog-article-card:hover .blog-card-media img { transform: scale(1.04); }
+    .blog-card-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8,8,14,0.12) 0%, rgba(8,8,14,0.78) 100%);
+    }
+    .blog-card-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(10, 10, 18, 0.88);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+    .blog-card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .blog-card-meta { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); }
+    .blog-card-body h3 { font-family: var(--font-display); font-size: 1.08rem; font-weight: 800; line-height: 1.3; }
+    .blog-card-body p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5; margin: 0; }
+    .blog-card-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    /* Clean Article Reader Modal */
+    .blog-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 960;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(5, 5, 10, 0.82);
+      backdrop-filter: blur(8px);
+    }
+    .blog-modal.is-open { display: flex; }
+    .blog-modal-box {
+      width: min(720px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-primary);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+    .blog-modal-cover {
+      position: relative;
+      aspect-ratio: 16 / 8;
+      overflow: hidden;
+      background: #0a0a12;
+    }
+    .blog-modal-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+    .blog-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(10, 10, 18, 0.86);
+      color: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .blog-modal-content { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 14px; }
+    .blog-passport-box {
+      padding: 12px 14px;
+      border-left: 3px solid var(--accent-red);
+      border-radius: 0 12px 12px 0;
+      background: var(--bg-elevated);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    .blog-voice-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    .blog-voice-card strong { color: var(--accent-red); display: block; margin-bottom: 4px; }
+
+    /* Events & Radar Grid */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .event-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .event-photo { aspect-ratio: 16 / 8.5; overflow: hidden; background: #0c0d14; }
+    .event-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+    .event-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .event-body h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 800; }
+    .event-body p { font-size: 0.84rem; color: var(--text-secondary); margin: 0; line-height: 1.45; }
+    .event-meta { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent-red); font-weight: 700; }
+
+    @media (max-width: 860px) {
+      .blog-hero-grid { grid-template-columns: 1fr; }
+      .blog-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glitch-overlay" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../index.html" class="brand-link">
+        <img src="../vex_logo_stylized.png" alt="D&amp;A Logo" class="brand-logo">
+        <span class="brand-name">D&amp;A <span>Store</span></span>
+        <span class="brand-tag">KYIV // 2026</span>
+      </a>
+
+      <nav aria-label="Основна навігація">
+        <ul class="desktop-nav">
+          <li><a href="../index.html">Головна</a></li>
+          <li><a href="../catalog/index.html">Каталог</a></li>
+          <li><a href="../workshop/index.html">Майстерня</a></li>
+          <li><a href="../blog/index.html" class="is-active">Блог</a></li>
+          <li><a href="../about/index.html">Про нас &amp; Візитка</a></li>
+          <li><a href="../cabinet/index.html">Кабінет TG</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-action-btn" data-fx-toggle aria-label="Перемкнути CRT-ефекти" title="Перемкнути CRT-лінії та глітч">
+          <i class="fas fa-tv"></i>
+        </button>
+        <a href="../catalog/index.html" data-smart-cart-link="../catalog/index.html" class="icon-action-btn" aria-label="Кошик">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count-pill is-empty" data-cart-badge>0</span>
+        </a>
+        <div data-auth-slot data-cabinet-href="../cabinet/index.html"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="blog-main">
+    <section class="blog-hero-section">
+      <div class="blog-hero-grid">
+        <div>
+          <span class="section-kicker">Щоденник Векс // @vex_dsa_diary</span>
+          <h1 class="blog-hero-title">
+            <span class="glitch-heading" data-text="БЛОГ &amp; ІВЕНТИ D&amp;A">БЛОГ &amp; ІВЕНТИ D&amp;A</span>
+          </h1>
+          <p class="blog-hero-lead">
+            Свіжі аніме-розбори, історії з нашої майстерні на «Даринку», дропи колекційного мерчу та розклад НРІ-партій з Кумі й київських фестивалів.
+          </p>
+          <div class="blog-hero-cta">
+            <a href="https://t.me/vex_dsa_diary" target="_blank" rel="noopener" class="btn btn-primary">
+              <i class="fab fa-telegram-plane"></i> Канал Векс у Telegram
+            </a>
+            <a href="#events-section" class="btn btn-cyber">
+              <i class="fas fa-dice-d20"></i> Афіша НРІ &amp; Фестів
+            </a>
+          </div>
+        </div>
+        <div class="blog-hero-vex" id="blog-hero-vex"></div>
+      </div>
+    </section>
+
+    <section class="blog-sec" id="posts-section">
+      <div class="page-container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Свіжі публікації</span>
+            <h2 class="section-title">Дописи від Векс</h2>
+          </div>
+        </div>
+        <div class="blog-filters" id="blog-filters"></div>
+        <div class="blog-grid" id="blog-posts-grid"></div>
+      </div>
+    </section>
+
+    <section class="blog-sec blog-sec-alt" id="events-section">
+      <div class="page-container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Київ · Даринок &amp; Фестивалі</span>
+            <h2 class="section-title">Найближчі НРІ-партії та Фести</h2>
+          </div>
+          <a href="https://t.me/VEX_dsa_bot" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+            Запис у @VEX_dsa_bot <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+        <div class="events-grid" id="blog-events-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="blog-modal" id="blog-modal" role="dialog" aria-modal="true">
+    <div class="blog-modal-box">
+      <div class="blog-modal-cover">
+        <img id="bm-img" alt="">
+        <button type="button" class="blog-modal-close" id="bm-close" aria-label="Закрити"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="blog-modal-content" id="bm-content"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-links">
+      <a href="../catalog/index.html">Каталог</a>
+      <a href="../workshop/index.html">Майстерня</a>
+      <a href="index.html">Блог</a>
+      <a href="../about/index.html">Про нас &amp; Візитка</a>
+      <a href="../cabinet/index.html">Кабінет TG</a>
+      <a href="https://t.me/VEX_dsa_bot" target="_blank" rel="noopener">@VEX_dsa_bot</a>
+      <a href="https://instagram.com/magazindsa2" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p>&copy; 2026 Аніме Магазин-майстерня D&amp;A · Київ, «Даринок» (м. Лісова) · Доставка по всій Україні</p>
+  </footer>
+
+  <nav class="mobile-bottom-nav" aria-label="Мобільна навігація">
+    <a href="../index.html" class="mobile-nav-item"><i class="fas fa-house"></i><span>Головна</span></a>
+    <a href="../catalog/index.html" class="mobile-nav-item"><i class="fas fa-store"></i><span>Каталог</span></a>
+    <a href="../workshop/index.html" class="mobile-nav-item"><i class="fas fa-wand-magic-sparkles"></i><span>Майстерня</span></a>
+    <a href="index.html" class="mobile-nav-item is-active"><i class="fas fa-newspaper"></i><span>Блог</span></a>
+    <a href="../about/index.html" class="mobile-nav-item"><i class="fas fa-id-card"></i><span>Візитка</span></a>
+  </nav>
+
+  <div class="dsa-toast" id="dsa-toast"></div>
+
+  <script src="../site-config.js"></script>
+  <script src="../dsa-auth.js"></script>
+  <script src="../dsa-fx.js"></script>
+  <script src="../assets/master_assets_manifest.js"></script>
+  <script src="../modules/05-brand-chroma.js"></script>
+  <script src="../modules/06-theme-controller.js"></script>
+  <script src="../modules/07-fx-transitions.js"></script>
+  <script src="../modules/08-fx-3d-tilt.js"></script>
+  <script src="../modules/09-fx-holo-foil.js"></script>
+  <script src="../modules/10-fx-particles-v2.js"></script>
+  <script src="../modules/12-banner-rotator.js"></script>
+  <script src="../modules/13-atmosphere-studio.js"></script>
+  <script src="../modules/16-sound-haptics.js"></script>
+  <script src="../modules/17-vex-ui-reactions.js"></script>
+  <script src="../modules/21-vex-posts-data.js"></script>
+  <script src="../modules/22-blog-page.js"></script>
+  <script src="../modules/25-perf-qa-guard.js"></script>
+</body>
+</html>

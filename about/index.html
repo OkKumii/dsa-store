@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Про Аніме Магазин-майстерню DsA у Києві (Даринок): інтерактивна 3D-візитка, команда, доставка НП, фестивалі, досьє маскота Векс та контакти.">
+  <link rel="icon" type="image/png" href="../vex_logo_stylized.png">
+  <title>D&amp;A Store // Про нас, 3D-Візитка &amp; Доставка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../ui-core.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    window.DSA_BASE = '../';
+    window.DSA_PREVIEW_50_AGENTS = false;
+    if (localStorage.getItem('dsa_age_unlocked') === null) localStorage.setItem('dsa_age_unlocked', 'true');
+    window.DSA_AGE_UNLOCKED = localStorage.getItem('dsa_age_unlocked') !== 'false';
+    (function() {
+      var q = new URLSearchParams(location.search).get('theme');
+      var t = (q && ['obsidian','washi','neomanga'].indexOf(q) !== -1) ? q : (localStorage.getItem('dsa_theme') || 'obsidian');
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="../modules/01-skin-core.css">
+  <link rel="stylesheet" href="../modules/02-theme-washi.css">
+  <link rel="stylesheet" href="../modules/03-theme-neomanga.css">
+  <link rel="stylesheet" href="../modules/04-fx-3d-shaders.css">
+</head>
+<body>
+  <div class="glitch-overlay" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../index.html" class="brand-link">
+        <img src="../vex_logo_stylized.png" alt="D&amp;A Logo" class="brand-logo">
+        <span class="brand-name">D&amp;A <span>Info</span></span>
+        <span class="brand-tag">KYIV BASE</span>
+      </a>
+
+      <nav aria-label="Основна навігація">
+        <ul class="desktop-nav">
+          <li><a href="../index.html">Головна</a></li>
+          <li><a href="../catalog/index.html">Каталог</a></li>
+          <li><a href="../workshop/index.html">Майстерня</a></li>
+          <li><a href="../blog/index.html">Блог</a></li>
+          <li><a href="../about/index.html" class="is-active">Про нас &amp; Візитка</a></li>
+          <li><a href="../cabinet/index.html">Кабінет TG</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-action-btn" data-fx-toggle aria-label="Перемкнути CRT-ефекти" title="Перемкнути CRT-лінії та глітч">
+          <i class="fas fa-tv"></i>
+        </button>
+        <a href="../catalog/index.html" data-smart-cart-link="../catalog/index.html" class="icon-action-btn" aria-label="Кошик">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count-pill is-empty" data-cart-badge>0</span>
+        </a>
+        <div data-auth-slot data-cabinet-href="../cabinet/index.html"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. INTERACTIVE 3D FLIP BUSINESS CARD + STORY -->
+    <section class="about-hero">
+      <div class="page-container about-hero-grid">
+        <div>
+          <h1 class="about-title">
+            <span class="glitch-heading" data-text="ПРО D&amp;A STORE">ПРО D&amp;A STORE</span>
+          </h1>
+          <p class="about-lead">
+            <strong>Аніме Магазин-майстерня D&amp;A (DsA Store &amp; Workshop)</strong> — це креативна спільнота й живий простір на київському «Даринку». Ми збираємо оригінальний аніме-мерч, створюємо авторський хендмейд, беремо участь у фестивалях та ведемо живий двіж у Telegram.
+          </p>
+          <div class="about-checks">
+            <div class="check-row"><i class="fas fa-check-circle"></i> Офлайн-база: «Даринок» (м. Лісова), щодня 10:00–20:00</div>
+            <div class="check-row"><i class="fas fa-check-circle"></i> Спеціалізація: мерч, фігурки, TCG-картки, хендмейд, косплей і НРІ (паперові книжки/манґу та CD не продаємо)</div>
+            <div class="check-row"><i class="fas fa-check-circle"></i> Прозорий доступ: вхід через Telegram для покупців, майстрів, менеджерів і адмінів</div>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Flippable Business Card (ready for future 2-sided NB3 card!) -->
+        <div class="card-3d-wrap">
+          <div class="card-3d-scene" id="card-3d-scene" title="Натисни на візитку, щоб перевернути">
+            <div class="card-3d-inner" id="card-3d-inner">
+              <div class="card-3d-face card-3d-front">
+                <img src="../logo_business_card_dsa.jpg" alt="Лицьова сторона візитки DsA" class="card-photo">
+              </div>
+              <div class="card-3d-face card-3d-back hud-corners">
+                <span class="hud-ticks" aria-hidden="true"></span>
+                <div class="card-back-head">
+                  <img src="../vex_logo_stylized.png" alt="DsA" class="card-back-logo">
+                  <div>
+                    <strong>D&amp;A STORE &amp; WORKSHOP</strong>
+                    <span>Аніме Магазин-Майстерня · Київ</span>
+                  </div>
+                </div>
+                <div class="card-back-links">
+                  <a href="https://maps.app.goo.gl/UPBz8SkFmiz5KwFD9" target="_blank" rel="noopener"><i class="fas fa-location-dot"></i> «Даринок», вул. Я. Гніздовського, 1а</a>
+                  <a href="https://t.me/magazindsa" target="_blank" rel="noopener"><i class="fab fa-telegram-plane"></i> Замовлення: @magazindsa</a>
+                  <a href="https://t.me/VEX_dsa_bot" target="_blank" rel="noopener"><i class="fas fa-robot"></i> Цифровий гід: @VEX_dsa_bot</a>
+                  <a href="https://t.me/+-6z7kCOwj_9iZGMy" target="_blank" rel="noopener"><i class="fas fa-users"></i> Чат спільноти DsA</a>
+                  <a href="https://instagram.com/magazindsa2" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Instagram: @magazindsa2</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-cyber btn-sm" id="flip-card-btn">
+            <i class="fas fa-rotate"></i> <span id="flip-card-label">Перевернути 3D-візитку</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TEAM -->
+    <section class="about-section" id="team">
+      <div class="page-container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-kicker">Люди за брендом</span>
+            <h2 class="section-title">Команда Магазину-майстерні D&amp;A</h2>
+          </div>
+        </div>
+
+        <div class="three-col-grid">
+          <article class="info-card cyber-card accent-red" data-tilt="4" data-reveal>
+            <span class="role-badge role-admin"><i class="fas fa-crown"></i> Арт-директор &amp; Крафтер</span>
+            <h3>Кумі Семпай / KUMII</h3>
+            <p>Арт-директор, дизайнер, творець візуального стилю й офіційного маскота VEX, 3D-моделювання та майстер НРІ (водить партії по різних сетингах).</p>
+          </article>
+          <article class="info-card cyber-card accent-cyan" data-tilt="4" data-reveal data-reveal-delay="70">
+            <span class="role-badge role-manager"><i class="fas fa-star"></i> Засновниця &amp; Директорка</span>
+            <h3>Семенова Дар'я</h3>
+            <p>Керівниця бренду DsA. Прийом і супровід замовлень (@magazindsa), комунікація зі спільнотою, закупівлі та логістика.</p>
+          </article>
+          <article class="info-card cyber-card accent-amber" data-tilt="4" data-reveal data-reveal-delay="140">
+            <span class="role-badge role-master"><i class="fas fa-hammer"></i> Майстри &amp; Крафтери</span>
+            <h3>Команда студії DsA</h3>
+            <p>Авторський хендмейд, художній розпис одягу, готичні прикраси, косплей-реквізит та підготовка стендів на фестивалях і нашій базі на «Даринку».</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DELIVERY & LOCATION -->
+    <section class="about-section about-alt" id="delivery">
+      <div class="page-container" id="location">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-kicker">Логістика та локація</span>
+            <h2 class="section-title">Доставка, «Даринок» та Фестивалі</h2>
+          </div>
+        </div>
+
+        <div class="three-col-grid">
+          <article class="info-card cyber-card accent-red" data-reveal>
+            <span class="pill-mini">По всій Україні</span>
+            <h3><i class="fas fa-truck-fast"></i> Нова Пошта &amp; Укрпошта</h3>
+            <p>Відправка у відділення та поштомати. Багатошарове бронебійне пакування для крихких фігурок, акрилу й хендмейду.</p>
+          </article>
+          <article class="info-card cyber-card accent-cyan" data-reveal data-reveal-delay="70">
+            <span class="pill-mini">Київ · м. Лісова</span>
+            <h3><i class="fas fa-store"></i> Самовивіз на «Даринку»</h3>
+            <p>Маркет-молл «Даринок», вул. Якова Гніздовського, 1а (колишня Магнітогорська), поруч з «Арт-завод Платформа». Щодня 10:00–20:00.</p>
+            <a href="https://maps.app.goo.gl/UPBz8SkFmiz5KwFD9" target="_blank" rel="noopener" class="info-link">Відкрити на Google Maps →</a>
+          </article>
+          <article class="info-card cyber-card accent-amber" data-reveal data-reveal-delay="140">
+            <span class="pill-mini">Івенти</span>
+            <h3><i class="fas fa-tent"></i> Видача на фестивалях</h3>
+            <p>Зустрічай стенд DsA на FANCON, Аль Мор, Wizard Day, Miyazaki Day та київських ярмарках — можна оформити замовлення наперед і забрати на місці.</p>
+            <a href="https://t.me/+-6z7kCOwj_9iZGMy" target="_blank" rel="noopener" class="info-link">Анонси фестів у чаті →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MASCOT VEX DOSSIER -->
+    <section class="about-section" id="mascot">
+      <div class="page-container">
+        <div class="mascot-dossier cyber-card hud-corners" data-reveal>
+          <span class="hud-ticks" aria-hidden="true"></span>
+          <div class="dossier-art">
+            <div class="dossier-portal">
+              <img src="../vex_pose_front.png" alt="Маскот Векс">
+            </div>
+          </div>
+          <div class="dossier-body">
+            <span class="role-badge role-admin"><i class="fas fa-bolt"></i> Офіційний маскот &amp; гід</span>
+            <h2 class="section-title">ВЕКС (VEX)</h2>
+            <p>
+              22-річна київська панк-бунтарка, крафтерка й голос DsA. Векс веде особистий щоденник <strong>@vex_dsa_diary</strong>, розбирає аніме, ділиться музикою, кидає анімовані манга-стікери й допомагає зорієнтуватися по полицях і замовленнях прямо в Telegram.
+            </p>
+            <div class="vex-stats">
+              <div class="stat-row"><span>Панк-драйв</span><div class="stat-bar"><i style="width: 98%;"></i></div></div>
+              <div class="stat-row"><span>Аніме &amp; Данмей лор</span><div class="stat-bar"><i style="width: 95%;"></i></div></div>
+              <div class="stat-row"><span>Крафт-експертиза</span><div class="stat-bar"><i style="width: 92%;"></i></div></div>
+            </div>
+            <div class="dossier-actions">
+              <a href="https://t.me/VEX_dsa_bot" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                <i class="fab fa-telegram-plane"></i> @VEX_dsa_bot
+              </a>
+              <a href="https://t.me/vex_dsa_diary" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+                <i class="fas fa-bullhorn"></i> Щоденник Векс
+              </a>
+              <a href="https://t.me/addstickers/VEX_STICKERS_BW_MANGA_by_videokumiibot" target="_blank" rel="noopener" class="btn btn-cyber btn-sm">
+                <i class="fas fa-icons"></i> Манга-стікерпак
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONTACTS & QUICK TELEGRAM MESSAGE -->
+    <section class="about-section about-alt" id="contacts">
+      <div class="page-container contacts-grid">
+        <div data-reveal>
+          <span class="section-kicker">Зв'язок</span>
+          <h2 class="section-title">Напиши нам напряму</h2>
+          <p class="about-lead" style="margin: 10px 0 20px;">Є питання щодо наявності, доставки або партії в НРІ? Обирай канал:</p>
+          <div class="contact-stack">
+            <a href="https://t.me/magazindsa" target="_blank" rel="noopener" class="contact-tile cyber-card">
+              <i class="fab fa-telegram-plane"></i>
+              <div><strong>Замовлення та наявність</strong><span>@magazindsa</span></div>
+            </a>
+            <a href="https://t.me/+-6z7kCOwj_9iZGMy" target="_blank" rel="noopener" class="contact-tile cyber-card">
+              <i class="fas fa-users"></i>
+              <div><strong>Telegram-спільнота DsA</strong><span>Приєднатися до чату</span></div>
+            </a>
+            <a href="https://instagram.com/magazindsa2" target="_blank" rel="noopener" class="contact-tile cyber-card">
+              <i class="fab fa-instagram"></i>
+              <div><strong>Instagram</strong><span>@magazindsa2</span></div>
+            </a>
+            <a href="https://maps.app.goo.gl/UPBz8SkFmiz5KwFD9" target="_blank" rel="noopener" class="contact-tile cyber-card">
+              <i class="fas fa-map-marker-alt"></i>
+              <div><strong>Київ, «Даринок» (м. Лісова)</strong><span>вул. Якова Гніздовського, 1а · 10:00–20:00</span></div>
+            </a>
+          </div>
+        </div>
+
+        <form class="cyber-card inquiry-box" id="contact-form" data-reveal>
+          <h3>Швидкий запит у Telegram</h3>
+          <p class="form-hint">Сформує готове повідомлення та відкриє чат із <strong>@magazindsa</strong>.</p>
+          <div class="field-group">
+            <label for="inq-name">Твоє ім'я або @username</label>
+            <input type="text" id="inq-name" required placeholder="Наприклад: Олександр (@alex)">
+          </div>
+          <div class="field-group">
+            <label for="inq-topic">Тема запиту</label>
+            <select id="inq-topic">
+              <option value="Наявність товару">Наявність товару на полицях</option>
+              <option value="Індивідуальний крафт">Індивідуальний крафт / розпис</option>
+              <option value="Замовлення / доставка">Питання по замовленню або НП</option>
+              <option value="НРІ / Спільнота">Партії НРІ / Співпраця</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="inq-message">Повідомлення</label>
+            <textarea id="inq-message" rows="3" required placeholder="Напиши, що шукаєш або яке є питання..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            <i class="fab fa-telegram-plane"></i> Відправити в @magazindsa
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-links">
+      <a href="../index.html">Головна</a>
+      <a href="../catalog/index.html">Каталог</a>
+      <a href="../workshop/index.html">Майстерня</a>
+      <a href="../cabinet/index.html">Кабінет TG</a>
+      <a href="https://t.me/VEX_dsa_bot" target="_blank" rel="noopener">@VEX_dsa_bot</a>
+    </div>
+    <p>&copy; 2026 Аніме Магазин-майстерня D&amp;A · Київ, «Даринок» · Доставка по всій Україні</p>
+  </footer>
+
+  <nav class="mobile-bottom-nav" aria-label="Мобільна навігація">
+    <a href="../index.html" class="mobile-nav-item"><i class="fas fa-house"></i><span>Головна</span></a>
+    <a href="../catalog/index.html" class="mobile-nav-item"><i class="fas fa-store"></i><span>Каталог</span></a>
+    <a href="../workshop/index.html" class="mobile-nav-item"><i class="fas fa-wand-magic-sparkles"></i><span>Майстерня</span></a>
+    <a href="index.html" class="mobile-nav-item is-active"><i class="fas fa-id-card"></i><span>Візитка</span></a>
+    <a href="../cabinet/index.html" class="mobile-nav-item"><i class="fas fa-user-shield"></i><span>Кабінет</span></a>
+  </nav>
+
+  <div class="dsa-toast" id="about-toast"></div>
+
+  <script src="../site-config.js"></script>
+  <script src="../dsa-auth.js"></script>
+  <script src="../dsa-fx.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Interactive 3D Business Card Flip
+      const scene = document.getElementById("card-3d-scene");
+      const flipBtn = document.getElementById("flip-card-btn");
+      const flipLabel = document.getElementById("flip-card-label");
+      const syncFlipLabel = () => {
+        if (!flipLabel || !scene) return;
+        flipLabel.textContent = scene.classList.contains("is-flipped")
+          ? "Повернути лицьову сторону"
+          : "Перевернути 3D-візитку";
+      };
+      const toggleFlip = (e) => {
+        if (e && e.target.closest("a")) return;
+        scene?.classList.toggle("is-flipped");
+        syncFlipLabel();
+      };
+      scene?.addEventListener("click", toggleFlip);
+      flipBtn?.addEventListener("click", () => {
+        scene?.classList.toggle("is-flipped");
+        syncFlipLabel();
+      });
+
+      // Quick Telegram Inquiry Form
+      const form = document.getElementById("contact-form");
+      const nameInput = document.getElementById("inq-name");
+      const topicInput = document.getElementById("inq-topic");
+      const msgInput = document.getElementById("inq-message");
+      const toast = document.getElementById("about-toast");
+
+      const showToast = (msg) => {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2500);
+      };
+
+      const prefill = () => {
+        const u = window.DSA_AUTH?.getUser();
+        if (u && nameInput && !nameInput.value.trim()) {
+          nameInput.value = u.username ? `${u.first_name} (@${u.username})` : u.first_name;
+        }
+      };
+      prefill();
+      window.addEventListener("dsa:auth-changed", prefill);
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = (nameInput?.value || "").trim();
+        const topic = topicInput?.value || "Запит";
+        const msg = (msgInput?.value || "").trim();
+        if (!name || !msg) return;
+        const text = `Привіт, DsA! Запит із сайту:\n👤 Від: ${name}\n🏷️ Тема: ${topic}\n💬 Повідомлення:\n${msg}`;
+        const handle = window.DSA_CONFIG?.orderTelegramHandle || "magazindsa";
+        window.open(`https://t.me/${handle}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+        showToast("Відкриваємо чат @magazindsa у Telegram!");
+        msgInput.value = "";
+      });
+    });
+  </script>
+
+  <script src="../assets/master_assets_manifest.js"></script>
+  <script src="../modules/05-brand-chroma.js"></script>
+  <script src="../modules/06-theme-controller.js"></script>
+  <script src="../modules/07-fx-transitions.js"></script>
+  <script src="../modules/08-fx-3d-tilt.js"></script>
+  <script src="../modules/09-fx-holo-foil.js"></script>
+  <script src="../modules/10-fx-particles-v2.js"></script>
+  <script src="../modules/12-banner-rotator.js"></script>
+  <script src="../modules/13-atmosphere-studio.js"></script>
+  <script src="../modules/16-sound-haptics.js"></script>
+  <script src="../modules/17-vex-ui-reactions.js"></script>
+  <script src="../modules/21-vex-posts-data.js"></script>
+  <script src="../modules/14-card-3d-studio.js"></script>
+  <script src="../modules/20-about-cabinet-upgrade.js"></script>
+  <script src="../modules/25-perf-qa-guard.js"></script>
+</body>
+</html>

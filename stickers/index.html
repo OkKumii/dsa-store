@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Повна Стікер-Студія D&amp;A Store: 1,763 прозорі стікери Векс — 79 720p VP9 Alpha WebM відео, 94 1280px Pack HQ + EXTRA та 1,590 модерованих 640px WebP.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="D&amp;A Store // Стікер-Студія 1,763">
+  <meta property="og:description" content="1,763 прозорих стікерів DsA з інтерактивним Split Obsidian/Washi Alpha QA-тестером, фільтрами, копіюванням PNG і завантаженням.">
+  <meta property="og:image" content="https://okkumii.github.io/dsa-store/vex_logo_stylized.png">
+  <link rel="icon" type="image/png" href="../vex_logo_stylized.png">
+  <title>D&amp;A Store // Стікер-Студія 1,763</title>
+  <script>
+    window.DSA_BASE = "../";
+    if (typeof window.DSA_AGE_UNLOCKED === "undefined") {
+      window.DSA_AGE_UNLOCKED = localStorage.getItem("dsa_age_unlocked") !== "0";
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../ui-core.css">
+  <link rel="stylesheet" href="../modules/01-skin-core.css">
+  <link rel="stylesheet" href="../modules/02-theme-washi.css">
+  <link rel="stylesheet" href="../modules/03-theme-neomanga.css">
+  <link rel="stylesheet" href="../modules/04-fx-3d-shaders.css">
+  <style id="dsa-sticker-studio-css">
+    /* ======================================================================
+       D&A Store // Sticker Studio 1,763 (Scoped .stk-* Rules, 3-Theme Safe)
+       ====================================================================== */
+    .stk-main {
+      padding: 20px 0 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Hero Banner */
+    .stk-hero {
+      position: relative;
+      padding: 26px 26px 24px;
+      border-radius: var(--radius-lg);
+      background-color: var(--bg-elevated);
+      overflow: hidden;
+      --card-accent: var(--accent-red);
+    }
+
+    .stk-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.24;
+      pointer-events: none;
+      z-index: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .stk-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(5, 5, 10, 0.94) 15%, rgba(10, 10, 18, 0.82) 60%, rgba(18, 12, 22, 0.72) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .stk-hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
+      gap: 20px;
+      align-items: center;
+    }
+
+    .stk-hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .stk-hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stk-hero-emblem {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 12px var(--accent-red-glow));
+    }
+
+    .stk-hero h1 {
+      font-size: clamp(1.65rem, 3.6vw, 2.65rem);
+      line-height: 1.05;
+      color: #f8f9fc;
+    }
+
+    .stk-hero-lead {
+      font-size: 0.95rem;
+      color: #d2d6e6;
+      max-width: 68ch;
+      line-height: 1.55;
+    }
+
+    .stk-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stk-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8f9fc;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .stk-stat-pill i {
+      color: var(--accent-cyan);
+    }
+
+    .stk-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .stk-age-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.16);
+      color: #d1fae5;
+      transition: all var(--transition);
+    }
+
+    .stk-age-btn[aria-pressed="false"] {
+      border-color: rgba(239, 68, 68, 0.65);
+      background: rgba(239, 68, 68, 0.18);
+      color: #fee2e2;
+    }
+
+    .stk-hero-art {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 170px;
+    }
+
+    .stk-hero-mascot {
+      max-height: 195px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .stk-hero-stamp {
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      transform: rotate(8deg);
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
+      pointer-events: none;
+    }
+
+    /* Split Obsidian / Washi Alpha QA Stage */
+    .stk-qa-stage {
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+      gap: 20px;
+      align-items: stretch;
+      --card-accent: var(--accent-cyan);
+    }
+
+    .stk-qa-left {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .stk-qa-viewport {
+      --qa-split: 50%;
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #050508;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+    }
+
+    .stk-qa-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .stk-qa-layer-obsidian {
+      background-color: #050508;
+      background-image:
+        linear-gradient(rgba(0, 242, 254, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 242, 254, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .stk-qa-layer-washi {
+      background-color: #f4efe6;
+      background-image:
+        radial-gradient(rgba(20, 20, 24, 0.08) 1px, transparent 1px),
+        linear-gradient(135deg, rgba(217, 30, 54, 0.04), transparent 55%);
+      background-size: 16px 16px, 100% 100%;
+      clip-path: inset(0 0 0 var(--qa-split));
+    }
+
+    .stk-qa-viewport.is-checker .stk-qa-layer-obsidian,
+    .stk-qa-viewport.is-checker .stk-qa-layer-washi {
+      clip-path: none;
+      background-color: #1c1d24;
+      background-image:
+        linear-gradient(45deg, #2b2d38 25%, transparent 25%),
+        linear-gradient(-45deg, #2b2d38 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #2b2d38 75%),
+        linear-gradient(-45deg, transparent 75%, #2b2d38 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+
+    .stk-qa-viewport.is-checker .stk-qa-layer-washi {
+      display: none;
+    }
+
+    .stk-qa-corner-tag {
+      position: absolute;
+      top: 10px;
+      z-index: 2;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      pointer-events: none;
+      letter-spacing: 0.05em;
+    }
+
+    .stk-qa-tag-obs {
+      left: 10px;
+      background: rgba(5, 5, 10, 0.85);
+      color: #00f2fe;
+      border: 1px solid rgba(0, 242, 254, 0.4);
+    }
+
+    .stk-qa-tag-washi {
+      right: 10px;
+      background: rgba(244, 239, 230, 0.94);
+      color: #141418;
+      border: 1px solid #141418;
+    }
+
+    .stk-qa-viewport.is-checker .stk-qa-tag-obs,
+    .stk-qa-viewport.is-checker .stk-qa-tag-washi {
+      opacity: 0.25;
+    }
+
+    .stk-qa-media {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      pointer-events: none;
+    }
+
+    .stk-qa-media img,
+    .stk-qa-media video {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      transition: filter 0.22s ease;
+    }
+
+    .stk-qa-media.has-shadow img,
+    .stk-qa-media.has-shadow video {
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45));
+    }
+
+    .stk-qa-viewport.is-nsfw-locked .stk-qa-media img,
+    .stk-qa-viewport.is-nsfw-locked .stk-qa-media video {
+      filter: blur(22px) saturate(0.45);
+    }
+
+    .stk-qa-lock-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      background: rgba(8, 8, 14, 0.68);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+      padding: 16px;
+      color: #f8f9fc;
+    }
+
+    .stk-qa-viewport.is-nsfw-locked .stk-qa-lock-overlay {
+      display: flex;
+    }
+
+    .stk-qa-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--qa-split);
+      width: 2px;
+      background: var(--accent-red);
+      box-shadow: 0 0 12px var(--accent-red-glow);
+      z-index: 4;
+      pointer-events: none;
+      transform: translateX(-1px);
+    }
+
+    .stk-qa-divider::after {
+      content: "⇆";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent-red);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    .stk-qa-viewport.is-checker .stk-qa-divider {
+      display: none;
+    }
+
+    .stk-qa-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stk-qa-range {
+      flex: 1 1 150px;
+      accent-color: var(--accent-red);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .stk-qa-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stk-mini-btn {
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .stk-mini-btn:hover {
+      border-color: var(--accent-red);
+      color: var(--text-primary);
+    }
+
+    .stk-mini-btn.is-active {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #fff;
+    }
+
+    .stk-qa-meta {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .stk-qa-header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stk-qa-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .stk-qa-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 2vw, 1.48rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .stk-qa-sub {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+
+    .stk-qa-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+    }
+
+    .stk-badge-anim {
+      border-color: rgba(0, 242, 254, 0.5);
+      background: rgba(0, 242, 254, 0.14);
+      color: var(--accent-cyan);
+    }
+
+    .stk-badge-extra {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+    }
+
+    .stk-badge-nsfw {
+      border-color: rgba(239, 68, 68, 0.65);
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+    }
+
+    .stk-qa-nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .stk-qa-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stk-qa-action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Sticky Filter & Search Toolbar */
+    .stk-toolbar {
+      position: sticky;
+      top: calc(var(--header-height) + 8px);
+      z-index: 90;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .stk-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stk-search-box {
+      position: relative;
+      flex: 1 1 260px;
+      display: flex;
+      align-items: center;
+    }
+
+    .stk-search-box > i {
+      position: absolute;
+      left: 13px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .stk-search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 38px 8px 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .stk-search-input:focus {
+      border-color: var(--accent-red);
+    }
+
+    .stk-clear-btn {
+      position: absolute;
+      right: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stk-clear-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .stk-clear-btn[hidden] {
+      display: none;
+    }
+
+    .stk-style-select {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stk-count {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f8f9fc;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #14141c;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    html[data-theme="washi"] .stk-count {
+      color: #141418;
+      background: #efe7d9;
+      border-color: rgba(20, 20, 24, 0.25);
+    }
+
+    .stk-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .stk-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex-shrink: 0;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .chip.is-active {
+      background: var(--skin-btn-bg);
+      border-color: var(--accent-red);
+      color: #fff;
+      box-shadow: 0 0 16px -4px var(--accent-red-glow);
+    }
+
+    /* Sticker Grid */
+    .stk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 14px;
+    }
+
+    .stk-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+      gap: 8px;
+      cursor: pointer;
+      --card-accent: var(--accent-red);
+    }
+
+    .stk-card.is-selected {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 2px var(--accent-cyan-soft), 0 12px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .stk-card-stage {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      background-color: #161722;
+      background-image:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.04) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.04) 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .stk-card-media {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      transition: transform 0.22s ease, filter 0.22s ease;
+    }
+
+    .stk-card:hover .stk-card-media {
+      transform: scale(1.04);
+    }
+
+    .stk-card.is-nsfw-locked .stk-card-media {
+      filter: blur(16px) saturate(0.4);
+    }
+
+    .stk-card-lock-pill {
+      display: none;
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 4px;
+      background: rgba(5, 5, 10, 0.56);
+      color: #fecaca;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .stk-card.is-nsfw-locked .stk-card-lock-pill {
+      display: flex;
+    }
+
+    .stk-card-flags {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      right: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      gap: 4px;
+    }
+
+    .stk-flag {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(6, 6, 12, 0.85);
+      color: #f8f9fc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .stk-flag-webm {
+      color: #00f2fe;
+      border-color: rgba(0, 242, 254, 0.5);
+    }
+
+    .stk-flag-nsfw {
+      color: #fecaca;
+      background: rgba(185, 28, 28, 0.86);
+      border-color: rgba(239, 68, 68, 0.75);
+    }
+
+    .stk-flag-extra {
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.6);
+    }
+
+    .stk-card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .stk-card-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.32;
+      color: var(--text-primary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.12em;
+    }
+
+    .stk-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .stk-empty {
+      padding: 40px 20px;
+      text-align: center;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stk-empty[hidden] {
+      display: none;
+    }
+
+    /* Pagination */
+    .stk-pagination {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 0;
+    }
+
+    .stk-page-btn {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .stk-page-btn:hover:not(:disabled) {
+      border-color: var(--accent-red);
+      color: var(--text-primary);
+    }
+
+    .stk-page-btn.is-active {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #fff;
+    }
+
+    .stk-page-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .stk-page-ellipsis {
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      padding: 0 4px;
+    }
+
+    .stk-page-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .stk-page-jump input {
+      width: 60px;
+      min-height: 38px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      text-align: center;
+    }
+
+    /* Theme Harmonization: Washi & Neo-Manga */
+    html[data-theme="washi"] .stk-hero {
+      background: #141418;
+      border: 2px solid #141418;
+      box-shadow: 5px 5px 0 #d91e36;
+    }
+
+    html[data-theme="washi"] .stk-qa-stage,
+    html[data-theme="washi"] .stk-toolbar,
+    html[data-theme="washi"] .stk-card {
+      background: #fcf9f2;
+      border: 2px solid #141418;
+      box-shadow: 4px 4px 0 #141418;
+    }
+
+    html[data-theme="washi"] .stk-card-stage {
+      background-color: #18181f;
+      border: 2px solid #141418;
+    }
+
+    html[data-theme="washi"] .stk-badge-anim {
+      color: #0f766e;
+      border-color: #0f766e;
+      background: rgba(15, 118, 110, 0.12);
+    }
+
+    html[data-theme="washi"] .stk-badge-extra {
+      color: #b45309;
+      border-color: #b45309;
+      background: rgba(180, 83, 9, 0.12);
+    }
+
+    html[data-theme="washi"] .stk-badge-nsfw {
+      color: #b91c1c;
+      border-color: #d91e36;
+      background: rgba(217, 30, 54, 0.12);
+    }
+
+    html[data-theme="washi"] .stk-age-btn {
+      color: #065f46;
+      background: #ecfdf5;
+      border-color: #047857;
+    }
+
+    html[data-theme="washi"] .stk-age-btn[aria-pressed="false"] {
+      color: #991b1b;
+      background: #fef2f2;
+      border-color: #d91e36;
+    }
+
+    html[data-theme="neomanga"] .stk-hero {
+      border: 2px solid #111116;
+      box-shadow: 5px 5px 0 #e11d48;
+    }
+
+    html[data-theme="neomanga"] .stk-card:nth-child(even) {
+      background: #f4efe6;
+      color: #111116;
+      border: 2px solid #111116;
+      box-shadow: 4px 4px 0 #e11d48;
+    }
+
+    html[data-theme="neomanga"] .stk-card:nth-child(even) .stk-card-title {
+      color: #111116;
+    }
+
+    html[data-theme="neomanga"] .stk-card:nth-child(even) .stk-card-foot {
+      color: #3f3f4e;
+    }
+
+    /* fx-clean safety */
+    body.fx-clean .stk-card:hover .stk-card-media {
+      transform: none;
+    }
+
+    body.fx-clean .stk-card,
+    body.fx-clean .stk-qa-stage,
+    body.fx-clean .stk-hero {
+      transition: none;
+    }
+
+    /* Responsive Breakpoints (390px safe) */
+    @media (max-width: 900px) {
+      .stk-hero-grid,
+      .stk-qa-stage {
+        grid-template-columns: 1fr;
+      }
+
+      .stk-hero-art {
+        display: none;
+      }
+
+      .stk-toolbar {
+        position: static;
+      }
+
+      .mobile-bottom-nav {
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(62px, 1fr);
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .mobile-bottom-nav::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .stk-hero {
+        padding: 18px 16px;
+      }
+
+      .stk-qa-stage {
+        padding: 14px;
+      }
+
+      .stk-qa-viewport {
+        height: 240px;
+      }
+
+      .stk-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .stk-card {
+        padding: 8px;
+      }
+
+      .stk-qa-action-grid {
+        grid-template-columns: 1fr;
+      }
+
+      html[data-theme="washi"] .stk-card,
+      html[data-theme="neomanga"] .stk-card:nth-child(even) {
+        box-shadow: 3px 3px 0 #141418;
+      }
+    }
+  </style>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="glitch-overlay" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Unified Sticky Top Header -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../index.html" class="brand-link">
+        <img src="../vex_logo_stylized.png" alt="D&amp;A Logo" class="brand-logo">
+        <span class="brand-name">D&amp;A <span>Stickers</span></span>
+        <span class="brand-tag">1,763 ALPHA</span>
+      </a>
+
+      <nav aria-label="Основна навігація">
+        <ul class="desktop-nav">
+          <li><a href="../index.html">Головна</a></li>
+          <li><a href="../catalog/index.html">Каталог</a></li>
+          <li><a href="../workshop/index.html">Майстерня</a></li>
+          <li><a href="../blog/index.html">Блог</a></li>
+          <li><a href="../about/index.html">Про нас &amp; Візитка</a></li>
+          <li><a href="../cabinet/index.html">Кабінет TG</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-action-btn" data-fx-toggle aria-label="Перемкнути CRT-ефекти" title="Перемкнути CRT-лінії та глітч">
+          <i class="fas fa-tv"></i>
+        </button>
+        <a href="../catalog/index.html" data-smart-cart-link="../catalog/index.html" class="icon-action-btn" aria-label="Кошик">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count-pill is-empty" data-cart-badge>0</span>
+        </a>
+        <div data-auth-slot data-cabinet-href="../cabinet/index.html"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="stk-main" data-stickers-section>
+    <!-- 1. Hero Banner -->
+    <div class="page-container">
+      <section class="portal-banner cyber-card hud-corners stk-hero" id="stk-hero" data-tilt="3">
+        <span class="hud-ticks" aria-hidden="true"></span>
+        <div class="stk-hero-bg" id="stk-hero-bg" aria-hidden="true"></div>
+        <div class="stk-hero-scrim" aria-hidden="true"></div>
+
+        <div class="stk-hero-grid">
+          <div class="stk-hero-copy">
+            <span class="section-kicker">ALPHA STUDIO // OBSIDIAN × WASHI</span>
+            <div class="stk-hero-title-row">
+              <img src="../vex_logo_stylized.png" alt="D&amp;A Emblem" class="stk-hero-emblem" id="stk-hero-emblem">
+              <h1 class="glitch-heading" data-text="СТІКЕР-СТУДІЯ 1,763">СТІКЕР-СТУДІЯ 1,763</h1>
+            </div>
+            <p class="stk-hero-lead">
+              Повна прозора колекція маскота Векс для команди й ком'юніті DsA: 79 анімованих 720p VP9 Alpha WebM, 94 високоякісні 1280px Pack HQ + EXTRA та 1,590 модерованих 640px WebP. Перевіряй альфа-канал миттєво на Obsidian та Washi!
+            </p>
+            <div class="stk-stats-row" id="stk-stats-row">
+              <span class="stk-stat-pill"><i class="fas fa-layer-group"></i> 1,763 Прозорі</span>
+              <span class="stk-stat-pill"><i class="fas fa-film"></i> 79 720p WebM</span>
+              <span class="stk-stat-pill"><i class="fas fa-image"></i> 94 Pack HQ</span>
+              <span class="stk-stat-pill"><i class="fas fa-wand-magic-sparkles"></i> 1,590 Модеровані</span>
+            </div>
+            <div class="stk-hero-actions">
+              <a href="https://t.me/addstickers/VEX_STICKERS_BW_MANGA_by_videokumiibot" target="_blank" rel="noopener" class="btn btn-primary">
+                <i class="fab fa-telegram-plane"></i> Додати стікерпак у TG
+              </a>
+              <button type="button" class="stk-age-btn" id="stk-age-toggle" aria-pressed="true">
+                <i class="fas fa-unlock"></i>
+                <span id="stk-age-label">21+: ВІДКРИТО (207)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="stk-hero-art">
+            <img src="../vex_pose_front.png" alt="Маскот Векс 2K" class="stk-hero-mascot" id="stk-hero-mascot">
+            <img src="../vex_logo_stylized.png" alt="Gentei Stamp" class="stk-hero-stamp" id="stk-hero-stamp">
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 2. Split Obsidian / Washi Alpha QA Stage -->
+    <div class="page-container">
+      <section class="stk-qa-stage cyber-card hud-corners" id="stk-qa-stage" aria-label="Інтерактивний Alpha QA переглядач">
+        <span class="hud-ticks" aria-hidden="true"></span>
+
+        <div class="stk-qa-left">
+          <div class="stk-qa-viewport" id="stk-qa-viewport">
+            <div class="stk-qa-layer stk-qa-layer-obsidian" aria-hidden="true"></div>
+            <div class="stk-qa-layer stk-qa-layer-washi" aria-hidden="true"></div>
+            <span class="stk-qa-corner-tag stk-qa-tag-obs">OBSIDIAN #050508</span>
+            <span class="stk-qa-corner-tag stk-qa-tag-washi">WASHI #F4EFE6</span>
+
+            <div class="stk-qa-media has-shadow" id="stk-qa-media"></div>
+
+            <div class="stk-qa-lock-overlay" id="stk-qa-lock-overlay">
+              <i class="fas fa-eye-slash fa-2x"></i>
+              <strong>Стікер 21+ приховано у прев'ю-режимі</strong>
+              <button type="button" class="btn btn-primary btn-sm" id="stk-qa-unlock-btn">
+                <i class="fas fa-unlock"></i> Показати 21+
+              </button>
+            </div>
+
+            <div class="stk-qa-divider" id="stk-qa-divider" aria-hidden="true"></div>
+          </div>
+
+          <div class="stk-qa-controls">
+            <input type="range" id="stk-qa-range" class="stk-qa-range" min="0" max="100" value="50" aria-label="Розділення фону Obsidian / Washi">
+            <div class="stk-qa-presets" id="stk-qa-presets">
+              <button type="button" class="stk-mini-btn" data-qa-preset="obsidian">Obsidian 0%</button>
+              <button type="button" class="stk-mini-btn is-active" data-qa-preset="split">Split 50%</button>
+              <button type="button" class="stk-mini-btn" data-qa-preset="washi">Washi 100%</button>
+              <button type="button" class="stk-mini-btn" data-qa-preset="checker">Alpha Grid</button>
+              <button type="button" class="stk-mini-btn is-active" id="stk-shadow-btn" aria-pressed="true">Тінь</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stk-qa-meta">
+          <div class="stk-qa-header">
+            <span class="stk-qa-kicker" id="stk-qa-kicker">ALPHA QA STAGE // #1</span>
+            <h2 class="stk-qa-title" id="stk-qa-title">Завантаження стікера...</h2>
+            <div class="stk-qa-sub" id="stk-qa-sub">—</div>
+            <div class="stk-qa-badges" id="stk-qa-badges"></div>
+          </div>
+
+          <div class="stk-qa-actions">
+            <div class="stk-qa-nav-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="stk-qa-prev">
+                <i class="fas fa-arrow-left"></i> Попередній
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="stk-qa-next">
+                Наступний <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+
+            <div class="stk-qa-action-grid">
+              <button type="button" class="btn btn-primary btn-sm" id="stk-copy-btn">
+                <i class="fas fa-copy"></i> Копіювати PNG
+              </button>
+              <a href="#" download class="btn btn-cyber btn-sm" id="stk-dl-btn">
+                <i class="fas fa-download"></i> Завантажити
+              </a>
+            </div>
+
+            <button type="button" class="btn btn-ghost btn-sm" id="stk-vex-btn">
+              <i class="fas fa-bolt"></i> Реакція Векс на стікер
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. Sticky Search & Filter Toolbar -->
+    <div class="page-container">
+      <section class="stk-toolbar cyber-card" id="stk-toolbar" aria-label="Пошук та фільтри стікерів">
+        <div class="stk-search-row">
+          <div class="stk-search-box">
+            <i class="fas fa-search"></i>
+            <input type="search" id="stk-search" class="stk-search-input" placeholder="Пошук за описом, slug або тегом (напр. чари, cat, manga_bw)..." autocomplete="off">
+            <button type="button" id="stk-clear-search" class="stk-clear-btn" aria-label="Очистити пошук" hidden>
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+
+          <select id="stk-style-select" class="stk-style-select" aria-label="Фільтр за стилем">
+            <option value="all">Всі стилі</option>
+            <option value="manga_bw">manga_bw (1,425)</option>
+            <option value="punk_nana">punk_nana (163)</option>
+            <option value="chibi_kawaii">chibi_kawaii (2)</option>
+            <option value="vp9_alpha">vp9_alpha WebM (79)</option>
+            <option value="pack_hq">Pack HQ 1280px (79)</option>
+            <option value="pack_extra">EXTRA (15)</option>
+          </select>
+
+          <div class="stk-count" id="stk-count">Показано 1,763 з 1,763</div>
+        </div>
+
+        <div class="stk-tabs" role="tablist" id="stk-tabs" aria-label="Категорії стікерів">
+          <button type="button" role="tab" class="chip is-active" data-tab="all" aria-selected="true">Всі 1,763</button>
+          <button type="button" role="tab" class="chip" data-tab="anim" aria-selected="false">🎬 Відео 720p (79)</button>
+          <button type="button" role="tab" class="chip" data-tab="static" aria-selected="false">🖼️ Pack HQ + EXTRA (94)</button>
+          <button type="button" role="tab" class="chip" data-tab="sfw_text" aria-selected="false">💬 З текстом SFW (823)</button>
+          <button type="button" role="tab" class="chip" data-tab="sfw_notext" aria-selected="false">🎭 Без тексту SFW (653)</button>
+          <button type="button" role="tab" class="chip" data-tab="21plus" aria-selected="false">🔞 21+ (207)</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. Paginated Virtualized Grid -->
+    <div class="page-container">
+      <div class="stk-grid" id="stk-grid" aria-live="polite"></div>
+
+      <div class="stk-empty cyber-card" id="stk-empty" hidden>
+        <i class="fas fa-ghost fa-2x"></i>
+        <strong>Нічого не знайдено за поточним фільтром</strong>
+        <p class="stk-qa-sub">Спробуй змінити запит або скинути категорію.</p>
+        <button type="button" class="btn btn-primary btn-sm" id="stk-reset-filters">
+          <i class="fas fa-rotate-left"></i> Скинути фільтри
+        </button>
+      </div>
+
+      <nav class="stk-pagination" id="stk-pagination" aria-label="Сторінки стікерів"></nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-links">
+      <a href="../index.html">Головна</a>
+      <a href="../catalog/index.html">Каталог</a>
+      <a href="../workshop/index.html">Майстерня</a>
+      <a href="../about/index.html">Про нас &amp; Візитка</a>
+      <a href="../blog/index.html">Блог VEX</a>
+      <a href="index.html">Стікери 1,763</a>
+      <a href="../cabinet/index.html">Кабінет TG</a>
+      <a href="https://t.me/VEX_dsa_bot" target="_blank" rel="noopener">@VEX_dsa_bot</a>
+    </div>
+    <p>&copy; 2026 Аніме Магазин-майстерня D&amp;A · Київ, «Даринок» (м. Лісова) · Доставка по всій Україні</p>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Мобільна навігація">
+    <a href="../index.html" class="mobile-nav-item">
+      <i class="fas fa-house"></i>
+      <span>Головна</span>
+    </a>
+    <a href="../catalog/index.html" class="mobile-nav-item">
+      <i class="fas fa-store"></i>
+      <span>Каталог</span>
+    </a>
+    <a href="../workshop/index.html" class="mobile-nav-item">
+      <i class="fas fa-wand-magic-sparkles"></i>
+      <span>Майстерня</span>
+    </a>
+    <a href="../blog/index.html" class="mobile-nav-item">
+      <i class="fas fa-newspaper"></i>
+      <span>Блог</span>
+    </a>
+    <a href="index.html" class="mobile-nav-item is-active">
+      <i class="fas fa-face-laugh-wink"></i>
+      <span>Стікери</span>
+    </a>
+    <a href="../about/index.html" class="mobile-nav-item">
+      <i class="fas fa-id-card"></i>
+      <span>Візитка</span>
+    </a>
+    <a href="../cabinet/index.html" class="mobile-nav-item">
+      <i class="fas fa-user-shield"></i>
+      <span>Кабінет</span>
+    </a>
+  </nav>
+
+  <div class="dsa-toast" id="dsa-toast"></div>
+
+  <script src="../site-config.js"></script>
+  <script src="../dsa-auth.js"></script>
+  <script src="../dsa-store-engine.js"></script>
+  <script src="../dsa-fx.js"></script>
+  <script src="../assets/master_assets_manifest.js"></script>
+  <script src="../modules/05-brand-chroma.js"></script>
+  <script src="../modules/06-theme-controller.js"></script>
+  <script src="../modules/07-fx-transitions.js"></script>
+  <script src="../modules/08-fx-3d-tilt.js"></script>
+  <script src="../modules/09-fx-holo-foil.js"></script>
+  <script src="../modules/10-fx-particles-v2.js"></script>
+  <script src="../modules/11-hero-3d-stage.js"></script>
+  <script src="../modules/12-banner-rotator.js"></script>
+  <script src="../modules/13-atmosphere-studio.js"></script>
+  <script src="../modules/14-card-3d-studio.js"></script>
+  <script src="../modules/15-quickview-360-zoom.js"></script>
+  <script src="../modules/16-sound-haptics.js"></script>
+  <script src="../modules/17-vex-ui-reactions.js"></script>
+  <script src="../modules/23-sticker-studio.js"></script>
+  <script src="../modules/25-perf-qa-guard.js"></script>
+</body>
+</html>

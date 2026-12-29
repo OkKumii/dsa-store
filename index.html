@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Аніме Магазин-майстерня DsA у Києві (Даринок): японські фігурки, колекційні картки TCG, авторський хендмейд, готична біжутерія, косплей та НРІ.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="D&amp;A Store — Аніме Магазин-Майстерня &amp; Живий Крафт">
+  <meta property="og:description" content="Оригінальні японські фігурки, картки TCG, авторський хендмейд, готична біжутерія, косплей та НРІ. Київ «Даринок» + доставка НП.">
+  <meta property="og:image" content="https://okkumii.github.io/dsa-store/vex_pose_front.png">
+  <link rel="icon" type="image/png" href="vex_logo_stylized.png">
+  <title>D&amp;A Store — Аніме Магазин-Майстерня &amp; Хендмейд</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="ui-core.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    window.DSA_BASE = '';
+    window.DSA_PREVIEW_50_AGENTS = false;
+    if (localStorage.getItem('dsa_age_unlocked') === null) localStorage.setItem('dsa_age_unlocked', 'true');
+    window.DSA_AGE_UNLOCKED = localStorage.getItem('dsa_age_unlocked') !== 'false';
+    (function() {
+      var q = new URLSearchParams(location.search).get('theme');
+      var t = (q && ['obsidian','washi','neomanga'].indexOf(q) !== -1) ? q : (localStorage.getItem('dsa_theme') || 'obsidian');
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="modules/01-skin-core.css">
+  <link rel="stylesheet" href="modules/02-theme-washi.css">
+  <link rel="stylesheet" href="modules/03-theme-neomanga.css">
+  <link rel="stylesheet" href="modules/04-fx-3d-shaders.css">
+</head>
+<body>
+  <div class="glitch-overlay" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Unified Sticky Top Header -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="index.html" class="brand-link">
+        <img src="vex_logo_stylized.png" alt="D&amp;A Logo" class="brand-logo">
+        <span class="brand-name">D&amp;A <span>Store</span></span>
+        <span class="brand-tag">KYIV // 2026</span>
+      </a>
+
+      <nav aria-label="Основна навігація">
+        <ul class="desktop-nav">
+          <li><a href="index.html" class="is-active">Головна</a></li>
+          <li><a href="catalog/index.html">Каталог</a></li>
+          <li><a href="workshop/index.html">Майстерня</a></li>
+          <li><a href="blog/index.html">Блог</a></li>
+          <li><a href="about/index.html">Про нас &amp; Візитка</a></li>
+          <li><a href="cabinet/index.html">Кабінет TG</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-action-btn" data-fx-toggle aria-label="Перемкнути CRT-ефекти" title="Перемкнути CRT-лінії та глітч">
+          <i class="fas fa-tv"></i>
+        </button>
+        <a href="catalog/index.html" data-smart-cart-link="catalog/index.html" class="icon-action-btn" aria-label="Кошик">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count-pill is-empty" data-cart-badge>0</span>
+        </a>
+        <div data-auth-slot data-cabinet-href="cabinet/index.html"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. EXPLOSIVE CYBER-PUNK HERO PORTAL -->
+    <section class="hero" id="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="hero-hud-badge">
+            <span class="live-dot"></span>
+            <span>ONLINE // КИЇВ, «ДАРИНОК» · 10:00–20:00</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="glitch-heading" data-text="D&amp;A STORE">D&amp;A STORE</span>
+            <span class="hero-title-sub">Аніме Магазин-Майстерня <span class="slash-accent">//</span> Живий Крафт</span>
+          </h1>
+
+          <p class="hero-lead">
+            Оригінальні японські фігурки, колекційні картки TCG, авторський хендмейд, готична біжутерія, косплей та аксесуари для НРІ. Доставка НП по всій Україні.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="catalog/index.html" class="btn btn-primary">
+              <i class="fas fa-fire"></i> Відкрити каталог
+            </a>
+            <a href="workshop/index.html" class="btn btn-cyber">
+              <i class="fas fa-wand-magic-sparkles"></i> Майстерня &amp; Кастом
+            </a>
+            <a href="cabinet/index.html" class="btn btn-telegram">
+              <i class="fab fa-telegram-plane"></i> Кабінет TG
+            </a>
+          </div>
+
+          <div class="hero-mini-stats">
+            <a href="about/index.html#location" class="mini-stat-pill">
+              <i class="fas fa-location-dot"></i> м. Лісова · Даринок
+            </a>
+            <a href="about/index.html#delivery" class="mini-stat-pill">
+              <i class="fas fa-truck-fast"></i> Нова Пошта по Україні
+            </a>
+            <a href="https://t.me/+-6z7kCOwj_9iZGMy" target="_blank" rel="noopener" class="mini-stat-pill">
+              <i class="fab fa-telegram-plane"></i> Чат спільноти DsA
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Vex Cyber-Stage (Click/Tap Vex for live punk quotes!) -->
+        <div class="hero-stage hud-corners cyber-card" data-tilt="4" id="vex-stage">
+          <span class="hud-ticks" aria-hidden="true"></span>
+          <div class="stage-hud-top">
+            <span class="stage-code">MASCOT // VEX_01</span>
+            <span class="stage-pulse"><i class="fas fa-bolt"></i> KYIV PUNK</span>
+          </div>
+
+          <button type="button" class="vex-speech-bubble" id="vex-quote-btn" title="Натисни для іншої репліки Векс">
+            <span class="speech-tag">VEX:</span>
+            <span id="vex-quote-text">«Йоу! Залітай у каталог або тисни на мене — підкажу, де найжирніший мерч DsA!»</span>
+          </button>
+
+          <div class="stage-visual" id="vex-click-target">
+            <div class="mascot-stage-showcase">
+              <div class="cyber-scan-beam" aria-hidden="true"></div>
+              <img src="vex_pose_front.png" alt="Маскот Векс — DsA Store" class="hero-mascot-img">
+            </div>
+          </div>
+
+          <div class="stage-footer">
+            <div class="stage-meta">
+              <strong>ВЕКС (VEX)</strong>
+              <span>Цифровий гід &amp; голос майстерні</span>
+            </div>
+            <div class="stage-links">
+              <a href="https://t.me/VEX_dsa_bot" target="_blank" rel="noopener" class="btn btn-sm btn-primary">
+                <i class="fab fa-telegram-plane"></i> @VEX_dsa_bot
+              </a>
+              <a href="https://t.me/addstickers/VEX_STICKERS_BW_MANGA_by_videokumiibot" target="_blank" rel="noopener" class="btn btn-sm btn-secondary" title="Анімований манга-стікерпак Векс">
+                <i class="fas fa-icons"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KINETIC CYBER MARQUEE TICKER -->
+    <div class="cyber-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>⚡ ЯПОНСЬКІ ФІГУРКИ</span>
+        <span class="m-dot">◆</span>
+        <span>🃏 КОЛЕКЦІЙНІ КАРТКИ TCG</span>
+        <span class="m-dot">◆</span>
+        <span>🔨 АВТОРСЬКИЙ ХЕНДМЕЙД</span>
+        <span class="m-dot">◆</span>
+        <span>🖤 ГОТИЧНА БІЖУТЕРІЯ</span>
+        <span class="m-dot">◆</span>
+        <span>🎭 КОСПЛЕЙ &amp; ФЕСТИВАЛІ</span>
+        <span class="m-dot">◆</span>
+        <span>🎲 НРІ &amp; ПОЛІЕДРИЧНІ ДАЙСИ</span>
+        <span class="m-dot">◆</span>
+        <span>📍 КИЇВ «ДАРИНОК» · НОВА ПОШТА</span>
+        <span class="m-dot">◆</span>
+        <span>⚡ ЯПОНСЬКІ ФІГУРКИ</span>
+        <span class="m-dot">◆</span>
+        <span>🃏 КОЛЕКЦІЙНІ КАРТКИ TCG</span>
+        <span class="m-dot">◆</span>
+        <span>🔨 АВТОРСЬКИЙ ХЕНДМЕЙД</span>
+        <span class="m-dot">◆</span>
+        <span>🖤 ГОТИЧНА БІЖУТЕРІЯ</span>
+        <span class="m-dot">◆</span>
+        <span>🎭 КОСПЛЕЙ &amp; ФЕСТИВАЛІ</span>
+        <span class="m-dot">◆</span>
+        <span>🎲 НРІ &amp; ПОЛІЕДРИЧНІ ДАЙСИ</span>
+        <span class="m-dot">◆</span>
+        <span>📍 КИЇВ «ДАРИНОК» · НОВА ПОШТА</span>
+        <span class="m-dot">◆</span>
+      </div>
+    </div>
+
+    <!-- 3. INTERACTIVE PORTAL BANNERS (6 VIVID COLOR-CODED DIRECTIONS) -->
+    <section class="portal-section" id="directions">
+      <div class="page-container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-kicker">Швидкий вхід у полиці</span>
+            <h2 class="section-title">Напрями Магазину-майстерні</h2>
+          </div>
+          <a href="catalog/index.html" class="btn btn-cyber btn-sm">
+            Весь каталог <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="portal-banners-grid">
+          <a href="catalog/index.html?cat=figures" class="portal-banner cyber-card banner-figures" data-tilt="5" data-reveal>
+            <span class="banner-index">01 // FIGURES</span>
+            <div class="banner-top">
+              <span class="banner-icon"><i class="fas fa-chess-queen"></i></span>
+              <span class="banner-pill">Japan Original</span>
+            </div>
+            <h3>Японські фігурки</h3>
+            <p>Комплітки, Noodle Stopper, прайзи та чибі-набори від SEGA, Bandai, FuRyu, Taito.</p>
+            <span class="banner-cta">Відкрити полицю <i class="fas fa-arrow-right"></i></span>
+          </a>
+
+          <a href="catalog/index.html?sub=merch_cards" class="portal-banner cyber-card banner-cards" data-tilt="5" data-reveal data-reveal-delay="50">
+            <span class="banner-index">02 // TCG CARDS</span>
+            <div class="banner-top">
+              <span class="banner-icon"><i class="fas fa-clone"></i></span>
+              <span class="banner-pill">SSR / UR</span>
+            </div>
+            <h3>Колекційні картки TCG</h3>
+            <p>Запечатані бустери, Lomo-бокси та рідкісні сінгли у протекторах: Frieren, One Piece, HSR, TGCF.</p>
+            <span class="banner-cta">Відкрити полицю <i class="fas fa-arrow-right"></i></span>
+          </a>
+
+          <a href="catalog/index.html?cat=handmade" class="portal-banner cyber-card banner-handmade" data-tilt="5" data-reveal data-reveal-delay="100">
+            <span class="banner-index">03 // HANDMADE</span>
+            <div class="banner-top">
+              <span class="banner-icon"><i class="fas fa-wand-magic-sparkles"></i></span>
+              <span class="banner-pill">Авторське</span>
+            </div>
+            <h3>Авторський хендмейд</h3>
+            <p>Амігурумі, готичні корони, сумки з намистин, епоксидні брелоки, лапки та маски Оні/Кіцуне.</p>
+            <span class="banner-cta">Відкрити полицю <i class="fas fa-arrow-right"></i></span>
+          </a>
+
+          <a href="catalog/index.html?cat=cosplay" class="portal-banner cyber-card banner-cosplay" data-tilt="5" data-reveal data-reveal-delay="150">
+            <span class="banner-index">04 // ALT &amp; COSPLAY</span>
+            <div class="banner-top">
+              <span class="banner-icon"><i class="fas fa-gem"></i></span>
+              <span class="banner-pill">Gothic / Punk</span>
+            </div>
+            <h3>Біжутерія, одяг &amp; косплей</h3>
+            <p>Персні Ouroboros, каффи без проколу, чокери, фірмові худі, хаорі й аксесуари для фестів.</p>
+            <span class="banner-cta">Відкрити полицю <i class="fas fa-arrow-right"></i></span>
+          </a>
+
+          <a href="catalog/index.html?sub=merch_pins" class="portal-banner cyber-card banner-pins" data-tilt="5" data-reveal data-reveal-delay="200">
+            <span class="banner-index">05 // PINS &amp; ART</span>
+            <div class="banner-top">
+              <span class="banner-icon"><i class="fas fa-certificate"></i></span>
+              <span class="banner-pill">Limited Drop</span>
+            </div>
+            <h3>Піни, стікери &amp; декор</h3>
+            <p>Емальовані металеві значки, вінілові стікерпаки, арт-борди, килимки (playmats) і стенди.</p>
+            <span class="banner-cta">Відкрити полицю <i class="fas fa-arrow-right"></i></span>
+          </a>
+
+          <a href="catalog/index.html?sub=merch_dice" class="portal-banner cyber-card banner-dice" data-tilt="5" data-reveal data-reveal-delay="250">
+            <span class="banner-index">06 // TTRPG &amp; TEA</span>
+            <div class="banner-top">
+              <span class="banner-icon"><i class="fas fa-dice-d20"></i></span>
+              <span class="banner-pill">D20 &amp; Craft</span>
+            </div>
+            <h3>НРІ, дайси &amp; смаколики</h3>
+            <p>Поліедричні кубики, шкіряні дайстреї, крафтовий аніме-чай і печиво з передбаченнями.</p>
+            <span class="banner-cta">Відкрити полицю <i class="fas fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SUBPAGE GATEWAYS (MOVED BUSINESS CARD, WORKSHOP & COMMUNITY INTO DEDICATED SUBPAGES!) -->
+    <section class="gateways-section">
+      <div class="page-container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-kicker">Світ D&amp;A</span>
+            <h2 class="section-title">Розділи та можливості</h2>
+          </div>
+        </div>
+
+        <div class="gateways-grid">
+          <a href="workshop/index.html" class="gateway-card cyber-card gw-workshop" data-tilt="4" data-reveal>
+            <div class="gw-visual">
+              <div class="manga-sheet-frame">
+                <img src="vex_pose_jump.png" alt="Майстерня DsA" class="gw-art">
+                <span class="manga-sheet-tag">REF // VEX</span>
+              </div>
+            </div>
+            <div class="gw-body">
+              <span class="gw-tag">CUSTOM CRAFT</span>
+              <h3>Майстерня &amp; Кастом</h3>
+              <p>Художній розпис одягу, маски й реквізит для косплею, 3D-крафт SLA/DLP і подарункові бокси під твій тайтл.</p>
+              <span class="banner-cta">Перейти в майстерню <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="about/index.html" class="gateway-card cyber-card gw-about" data-tilt="4" data-reveal data-reveal-delay="80">
+            <div class="gw-visual gw-card-thumb">
+              <img src="logo_business_card_dsa.jpg" alt="Візитка DsA" class="gw-card-img">
+            </div>
+            <div class="gw-body">
+              <span class="gw-tag">3D ВІЗИТКА &amp; БАЗА</span>
+              <h3>Про нас, Даринок &amp; Команда</h3>
+              <p>Інтерактивна 3D-візитка, наша команда, як знайти нас на «Даринку», доставка НП, графік фестивалів і досьє Векс.</p>
+              <span class="banner-cta">Відкрити візитку <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a href="cabinet/index.html" class="gateway-card cyber-card gw-cabinet" data-tilt="4" data-reveal data-reveal-delay="160">
+            <div class="gw-visual gw-icon-box">
+              <span class="tg-orbit-ring" aria-hidden="true"></span>
+              <i class="fab fa-telegram-plane"></i>
+            </div>
+            <div class="gw-body">
+              <span class="gw-tag">TG AUTH · 4 РОЛІ</span>
+              <h3>Кабінет &amp; Панель ролей</h3>
+              <p>Вхід через Telegram без паролів: покупці бачать обране й замовлення, а майстри, менеджери й адміни — свою робочу панель.</p>
+              <span class="banner-cta">Увійти в кабінет <i class="fas fa-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-links">
+      <a href="catalog/index.html">Каталог</a>
+      <a href="workshop/index.html">Майстерня</a>
+      <a href="about/index.html">Про нас &amp; Візитка</a>
+      <a href="cabinet/index.html">Кабінет TG</a>
+      <a href="https://t.me/+-6z7kCOwj_9iZGMy" target="_blank" rel="noopener">Чат DsA</a>
+      <a href="https://t.me/VEX_dsa_bot" target="_blank" rel="noopener">@VEX_dsa_bot</a>
+      <a href="https://instagram.com/magazindsa2" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p>&copy; 2026 Аніме Магазин-майстерня D&amp;A · Київ, «Даринок» (м. Лісова) · Доставка по всій Україні</p>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav" aria-label="Мобільна навігація">
+    <a href="index.html" class="mobile-nav-item is-active">
+      <i class="fas fa-house"></i>
+      <span>Головна</span>
+    </a>
+    <a href="catalog/index.html" class="mobile-nav-item">
+      <i class="fas fa-store"></i>
+      <span>Каталог</span>
+    </a>
+    <a href="workshop/index.html" class="mobile-nav-item">
+      <i class="fas fa-wand-magic-sparkles"></i>
+      <span>Майстерня</span>
+    </a>
+    <a href="about/index.html" class="mobile-nav-item">
+      <i class="fas fa-id-card"></i>
+      <span>Візитка</span>
+    </a>
+    <a href="cabinet/index.html" class="mobile-nav-item">
+      <i class="fas fa-user-shield"></i>
+      <span>Кабінет</span>
+    </a>
+  </nav>
+
+  <div class="dsa-toast" id="dsa-toast"></div>
+
+  <script src="site-config.js"></script>
+  <script src="dsa-auth.js"></script>
+  <script src="dsa-fx.js"></script>
+  <script src="app.js"></script>
+
+  <script src="assets/master_assets_manifest.js"></script>
+  <script src="modules/05-brand-chroma.js"></script>
+  <script src="modules/06-theme-controller.js"></script>
+  <script src="modules/07-fx-transitions.js"></script>
+  <script src="modules/08-fx-3d-tilt.js"></script>
+  <script src="modules/09-fx-holo-foil.js"></script>
+  <script src="modules/10-fx-particles-v2.js"></script>
+  <script src="modules/12-banner-rotator.js"></script>
+  <script src="modules/13-atmosphere-studio.js"></script>
+  <script src="modules/16-sound-haptics.js"></script>
+  <script src="modules/17-vex-ui-reactions.js"></script>
+  <script src="modules/21-vex-posts-data.js"></script>
+  <script src="modules/11-hero-3d-stage.js"></script>
+  <script src="modules/14-card-3d-studio.js"></script>
+  <script src="modules/24-home-upgrade.js"></script>
+  <script src="modules/25-perf-qa-guard.js"></script>
+</body>
+</html>

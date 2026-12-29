@@ -1,0 +1,1586 @@
+/* ==========================================================================
+   D&A Store // Module 02: Washi Sumi-e Light Theme
+   Strictly scoped to html[data-theme="washi"] — zero leakage into obsidian/neomanga.
+   Preserves exact 1-to-1 live geometry, grid tracks, header (68px) & bottom nav (64px).
+   ========================================================================== */
+
+html[data-theme="washi"] {
+  color-scheme: light;
+
+  /* 1. Core Washi Paper & Sumi-e Ink Palette */
+  --bg-base: #f4efe6;
+  --bg-elevated: #fcf9f2;
+  --bg-surface: #fffdf8;
+  --bg-surface-hover: #efe8da;
+  --bg-glass: rgba(252, 249, 242, 0.94);
+
+  --text-primary: #141418;
+  --text-secondary: #3a3733;
+  --text-muted: #6e675e;
+
+  /* 2. Hanko Vermilion & Deep Jade Accents (AA/AAA on warm paper) */
+  --accent-red: #d91e36;
+  --accent-red-bright: #e11d48;
+  --accent-red-hover: #b91c1c;
+  --accent-red-soft: rgba(217, 30, 54, 0.11);
+  --accent-red-glow: rgba(217, 30, 54, 0.22);
+
+  --accent-cyan: #0f766e;
+  --accent-cyan-soft: rgba(15, 118, 110, 0.11);
+  --accent-cyan-glow: rgba(15, 118, 110, 0.22);
+
+  --accent-amber: #b45309;
+  --accent-green: #047857;
+  --accent-purple: #6d28d9;
+  --accent-pink: #be185d;
+
+  /* 3. Ink Borders & Hard Manga Shadows */
+  --border-subtle: rgba(20, 20, 24, 0.22);
+  --border-strong: #141418;
+  --border-crimson: #d91e36;
+  --border-cyan: #0f766e;
+
+  --washi-shadow: 4px 4px 0 #141418;
+  --washi-shadow-red: 4px 4px 0 #d91e36;
+  --washi-shadow-sm: 2px 2px 0 #141418;
+
+  /* 4. Skin & 3D FX Tokens */
+  --skin-hero-bg:
+    radial-gradient(ellipse 75% 58% at 78% 24%, rgba(217, 30, 54, 0.10), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 14% 82%, rgba(15, 118, 110, 0.08), transparent 62%),
+    linear-gradient(180deg, #fcf9f2 0%, #f4efe6 100%);
+  --skin-btn-bg: linear-gradient(135deg, #d91e36 0%, #b91c1c 100%);
+  --skin-scanline-opacity: 0.04;
+
+  --dock-bg: rgba(252, 249, 242, 0.95);
+  --dock-border: #141418;
+  --banner-scrim: linear-gradient(165deg, rgba(16, 16, 22, 0.48) 0%, rgba(14, 14, 20, 0.90) 76%);
+  --mood-opacity: 0.14;
+  --manga-shadow: 4px 4px 0 #141418;
+
+  --holo-blend: multiply;
+  --btn-3d-edge: #8a1022;
+  --btn-3d-glow: rgba(217, 30, 54, 0.28);
+}
+
+/* ==========================================================================
+   BASE CANVAS, PAPER GRAIN, SCROLLBAR, SELECTION & FX-CLEAN
+   ========================================================================== */
+
+html[data-theme="washi"] body {
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(rgba(20, 20, 24, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text-primary);
+}
+
+html[data-theme="washi"] #bg-canvas {
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+}
+
+html[data-theme="washi"] .glitch-overlay {
+  opacity: var(--skin-scanline-opacity);
+}
+
+html[data-theme="washi"] body.fx-clean .glitch-overlay {
+  opacity: 0;
+}
+
+html[data-theme="washi"] body.fx-clean .glitch-heading::before,
+html[data-theme="washi"] body.fx-clean .glitch-heading::after,
+html[data-theme="washi"] body.fx-clean .neon-aura-ring,
+html[data-theme="washi"] body.fx-clean .cyber-scan-beam,
+html[data-theme="washi"] body.fx-clean .voice-eq-bar {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+html[data-theme="washi"]::-webkit-scrollbar-track,
+html[data-theme="washi"] ::-webkit-scrollbar-track {
+  background: #f4efe6;
+}
+
+html[data-theme="washi"]::-webkit-scrollbar-thumb,
+html[data-theme="washi"] ::-webkit-scrollbar-thumb {
+  background: #141418;
+  border-radius: 3px;
+}
+
+html[data-theme="washi"]::-webkit-scrollbar-thumb:hover,
+html[data-theme="washi"] ::-webkit-scrollbar-thumb:hover {
+  background: #d91e36;
+}
+
+html[data-theme="washi"] ::selection {
+  background: #d91e36;
+  color: #fcf9f2;
+}
+
+/* ==========================================================================
+   GLITCH & EDITORIAL TYPOGRAPHY ON WASHI PAPER
+   ========================================================================== */
+
+html[data-theme="washi"] .glitch-heading {
+  color: #141418;
+  text-shadow: 2px 2px 0 rgba(217, 30, 54, 0.28);
+}
+
+html[data-theme="washi"] .glitch-heading::before {
+  text-shadow: -2px 0 rgba(15, 118, 110, 0.65);
+}
+
+html[data-theme="washi"] .glitch-heading::after {
+  text-shadow: 2px 0 rgba(217, 30, 54, 0.65);
+}
+
+html[data-theme="washi"] .section-kicker {
+  color: #d91e36;
+}
+
+html[data-theme="washi"] .section-kicker::before {
+  color: #0f766e;
+}
+
+html[data-theme="washi"] .section-title {
+  color: #141418;
+}
+
+html[data-theme="washi"] .slash-accent {
+  color: #d91e36;
+  text-shadow: none;
+}
+
+/* ==========================================================================
+   STICKY HEADER, NAVIGATION, STAFF BAR & MOBILE BOTTOM NAV
+   ========================================================================== */
+
+html[data-theme="washi"] .site-header {
+  background: rgba(252, 249, 242, 0.95);
+  border-bottom: 2px solid #141418;
+  box-shadow: 0 3px 0 rgba(20, 20, 24, 0.08);
+}
+
+html[data-theme="washi"] .site-header::after {
+  background: linear-gradient(90deg, transparent 5%, rgba(217, 30, 54, 0.72) 35%, rgba(15, 118, 110, 0.55) 65%, transparent 95%);
+}
+
+html[data-theme="washi"] .brand-logo {
+  filter: drop-shadow(0 2px 4px rgba(20, 20, 24, 0.16));
+}
+
+html[data-theme="washi"] .brand-name {
+  color: #141418;
+}
+
+html[data-theme="washi"] .brand-name span {
+  color: #d91e36;
+  text-shadow: none;
+}
+
+html[data-theme="washi"] .brand-tag {
+  background: rgba(15, 118, 110, 0.11);
+  border: 1.5px solid #0f766e;
+  color: #0f766e;
+  box-shadow: none;
+}
+
+html[data-theme="washi"] .desktop-nav a {
+  color: #3a3733;
+}
+
+html[data-theme="washi"] .desktop-nav a:hover {
+  color: #141418;
+  background: rgba(20, 20, 24, 0.06);
+}
+
+html[data-theme="washi"] .desktop-nav a.is-active {
+  color: #141418;
+  background: var(--accent-red-soft);
+  box-shadow: inset 0 -2px 0 #d91e36;
+}
+
+html[data-theme="washi"] .icon-action-btn {
+  background: #fffdf8;
+  border: 2px solid #141418;
+  color: #141418;
+  box-shadow: var(--washi-shadow-sm);
+}
+
+html[data-theme="washi"] .icon-action-btn:hover {
+  color: #d91e36;
+  border-color: #d91e36;
+  background: #fcf9f2;
+  box-shadow: 2px 2px 0 #d91e36;
+}
+
+html[data-theme="washi"] .icon-action-btn.is-clean {
+  color: #0f766e;
+  border-color: #0f766e;
+  box-shadow: 2px 2px 0 #0f766e;
+}
+
+html[data-theme="washi"] .cart-count-pill {
+  background: #d91e36;
+  color: #fff;
+  border-color: #fcf9f2;
+  box-shadow: 1px 1px 0 #141418;
+}
+
+html[data-theme="washi"] .auth-pill-guest {
+  background: #fffdf8;
+  border: 2px solid #0f766e;
+  color: #0f766e;
+  box-shadow: 2px 2px 0 #0f766e;
+}
+
+html[data-theme="washi"] .auth-pill-guest:hover {
+  background: rgba(15, 118, 110, 0.10);
+  box-shadow: 3px 3px 0 #0f766e;
+}
+
+html[data-theme="washi"] .auth-pill-user {
+  background: #fffdf8;
+  border: 2px solid #141418;
+  color: #141418;
+  box-shadow: var(--washi-shadow-sm);
+}
+
+html[data-theme="washi"] .auth-pill-user:hover {
+  border-color: #d91e36;
+  background: #fcf9f2;
+}
+
+html[data-theme="washi"] .auth-avatar-fallback {
+  background: rgba(217, 30, 54, 0.12);
+  color: #d91e36;
+}
+
+html[data-theme="washi"] .auth-pill-name {
+  color: #141418;
+}
+
+html[data-theme="washi"] .auth-pill-role {
+  color: #57534e;
+}
+
+html[data-theme="washi"] .staff-quick-bar {
+  background: linear-gradient(90deg, rgba(217, 30, 54, 0.11), #fcf9f2 42%, rgba(15, 118, 110, 0.08));
+  border-bottom: 2px solid #141418;
+}
+
+html[data-theme="washi"] .staff-quick-label {
+  color: #141418;
+}
+
+html[data-theme="washi"] .staff-quick-chip {
+  background: #fffdf8;
+  border: 1.5px solid #141418;
+  color: #141418;
+}
+
+html[data-theme="washi"] .staff-quick-chip:hover {
+  border-color: #d91e36;
+  background: var(--accent-red-soft);
+  color: #7f1d1d;
+}
+
+html[data-theme="washi"] .mobile-bottom-nav {
+  background: rgba(252, 249, 242, 0.96);
+  border-top: 2px solid #141418;
+}
+
+html[data-theme="washi"] .mobile-nav-item {
+  color: #57534e;
+}
+
+html[data-theme="washi"] .mobile-nav-item.is-active,
+html[data-theme="washi"] .mobile-nav-item:hover {
+  color: #d91e36;
+  text-shadow: none;
+}
+
+/* ==========================================================================
+   BUTTONS, ROLE BADGES, STATUS BANNERS, TOAST & FOOTER
+   ========================================================================== */
+
+html[data-theme="washi"] .btn-primary {
+  background: #d91e36;
+  color: #ffffff;
+  border: 2px solid #141418;
+  box-shadow: 3px 3px 0 #141418;
+}
+
+html[data-theme="washi"] .btn-primary:hover {
+  background: #b91c1c;
+  box-shadow: 4px 4px 0 #141418;
+}
+
+html[data-theme="washi"] .btn-cyber {
+  background: #fffdf8;
+  color: #141418;
+  border: 2px solid #d91e36;
+  box-shadow: 3px 3px 0 #d91e36;
+}
+
+html[data-theme="washi"] .btn-cyber:hover {
+  background: #d91e36;
+  color: #ffffff;
+  border-color: #141418;
+  box-shadow: 4px 4px 0 #141418;
+}
+
+html[data-theme="washi"] .btn-secondary {
+  background: #fcf9f2;
+  color: #141418;
+  border: 2px solid #141418;
+  box-shadow: 2px 2px 0 #141418;
+}
+
+html[data-theme="washi"] .btn-secondary:hover {
+  border-color: #d91e36;
+  background: #fffdf8;
+  box-shadow: 3px 3px 0 #d91e36;
+}
+
+html[data-theme="washi"] .btn-telegram {
+  border: 2px solid #141418;
+  box-shadow: 3px 3px 0 #141418;
+}
+
+html[data-theme="washi"] .btn-ghost {
+  background: transparent;
+  color: #3a3733;
+  border: 1.5px solid rgba(20, 20, 24, 0.28);
+}
+
+html[data-theme="washi"] .btn-ghost:hover {
+  color: #141418;
+  border-color: #141418;
+  background: rgba(20, 20, 24, 0.05);
+}
+
+/* Role Badges & Status Banners (high-contrast darkened ink on 12% paper tint) */
+html[data-theme="washi"] .role-badge {
+  border-width: 1.5px;
+}
+
+html[data-theme="washi"] .role-owner,
+html[data-theme="washi"] .role-badge.role-owner,
+html[data-theme="washi"] .role-master,
+html[data-theme="washi"] .role-badge.role-master {
+  background: rgba(180, 83, 9, 0.12);
+  border-color: #b45309;
+  color: #78350f;
+}
+
+html[data-theme="washi"] .role-admin,
+html[data-theme="washi"] .role-badge.role-admin {
+  background: rgba(217, 30, 54, 0.12);
+  border-color: #d91e36;
+  color: #7f1d1d;
+}
+
+html[data-theme="washi"] .role-manager,
+html[data-theme="washi"] .role-badge.role-manager {
+  background: rgba(15, 118, 110, 0.12);
+  border-color: #0f766e;
+  color: #115e59;
+}
+
+html[data-theme="washi"] .role-customer,
+html[data-theme="washi"] .role-badge.role-customer {
+  background: rgba(4, 120, 87, 0.12);
+  border-color: #047857;
+  color: #065f46;
+}
+
+html[data-theme="washi"] .status-banner {
+  border-width: 1.5px;
+}
+
+html[data-theme="washi"] .status-banner-amber {
+  background: rgba(180, 83, 9, 0.12);
+  border-color: #b45309;
+  color: #78350f;
+}
+
+html[data-theme="washi"] .status-banner-cyan {
+  background: rgba(15, 118, 110, 0.12);
+  border-color: #0f766e;
+  color: #115e59;
+}
+
+html[data-theme="washi"] .status-banner-red {
+  background: rgba(217, 30, 54, 0.12);
+  border-color: #d91e36;
+  color: #7f1d1d;
+}
+
+html[data-theme="washi"] .status-banner-green {
+  background: rgba(4, 120, 87, 0.12);
+  border-color: #047857;
+  color: #065f46;
+}
+
+html[data-theme="washi"] .dsa-toast {
+  background: #fcf9f2;
+  border: 2px solid #d91e36;
+  color: #141418;
+  box-shadow: var(--washi-shadow);
+}
+
+html[data-theme="washi"] .site-footer {
+  background: #fcf9f2;
+  border-top: 2px solid #141418;
+  color: #57534e;
+}
+
+html[data-theme="washi"] .site-footer-links a {
+  color: #3a3733;
+}
+
+html[data-theme="washi"] .site-footer-links a:hover {
+  color: #d91e36;
+}
+
+/* ==========================================================================
+   INK-BORDERED CARDS, SPOTLIGHT & HUD TICKS
+   ========================================================================== */
+
+html[data-theme="washi"] .cyber-card,
+html[data-theme="washi"] .gateway-card,
+html[data-theme="washi"] .product-card,
+html[data-theme="washi"] .ws-service-card,
+html[data-theme="washi"] .step-card,
+html[data-theme="washi"] .info-card,
+html[data-theme="washi"] .panel-card,
+html[data-theme="washi"] .list-card,
+html[data-theme="washi"] .brief-card,
+html[data-theme="washi"] .brief-hero,
+html[data-theme="washi"] .brief-submit-card,
+html[data-theme="washi"] .auth-card,
+html[data-theme="washi"] .kpi-card,
+html[data-theme="washi"] .blog-card,
+html[data-theme="washi"] .blog-post-card,
+html[data-theme="washi"] .radar-card,
+html[data-theme="washi"] .event-card,
+html[data-theme="washi"] .sticker-card,
+html[data-theme="washi"] .stk-card {
+  background-color: #fcf9f2;
+  border: 2px solid #141418;
+  box-shadow: var(--washi-shadow);
+  color: var(--text-primary);
+}
+
+html[data-theme="washi"] .cyber-card:hover,
+html[data-theme="washi"] .gateway-card:hover,
+html[data-theme="washi"] .product-card:hover,
+html[data-theme="washi"] .ws-service-card:hover,
+html[data-theme="washi"] .step-card:hover,
+html[data-theme="washi"] .info-card:hover,
+html[data-theme="washi"] .blog-card:hover,
+html[data-theme="washi"] .blog-post-card:hover,
+html[data-theme="washi"] .radar-card:hover,
+html[data-theme="washi"] .event-card:hover,
+html[data-theme="washi"] .sticker-card:hover,
+html[data-theme="washi"] .stk-card:hover {
+  border-color: #141418;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #d91e36;
+}
+
+/* Preserve 3D tilt hover priority where JS sets perspective transforms */
+html[data-theme="washi"] .cyber-card[data-tilt]:hover,
+html[data-theme="washi"] .dsa-3d-card:hover {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate(-2px, -2px);
+}
+
+html[data-theme="washi"] body.fx-clean .cyber-card:hover,
+html[data-theme="washi"] body.fx-clean .cyber-card[data-tilt]:hover,
+html[data-theme="washi"] body.fx-clean .product-card:hover,
+html[data-theme="washi"] body.fx-clean .stk-card:hover {
+  transform: none;
+  box-shadow: var(--washi-shadow-red);
+}
+
+/* Sumi-e / Vermilion subtle watercolor cursor wash (preserves ::before spotlight slot) */
+html[data-theme="washi"] .cyber-card::before {
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(217, 30, 54, 0.08),
+    transparent 62%
+  );
+}
+
+html[data-theme="washi"] .cyber-card::after {
+  background: linear-gradient(90deg, transparent, #d91e36, transparent);
+  opacity: 0.45;
+}
+
+html[data-theme="washi"] .hud-corners {
+  border-color: #141418;
+  box-shadow: var(--washi-shadow);
+}
+
+html[data-theme="washi"] .hud-ticks::before {
+  border-top-color: #d91e36;
+  border-left-color: #d91e36;
+}
+
+html[data-theme="washi"] .hud-ticks::after {
+  border-bottom-color: #141418;
+  border-right-color: #141418;
+}
+
+/* Remap bright neon card accents to AA-legible ink hues on paper cards */
+html[data-theme="washi"] .banner-cards,
+html[data-theme="washi"] .gw-cabinet,
+html[data-theme="washi"] .svc-3d,
+html[data-theme="washi"] .product-card.cat-cards,
+html[data-theme="washi"] .accent-cyan {
+  --card-accent: #0f766e;
+}
+
+html[data-theme="washi"] .svc-paint,
+html[data-theme="washi"] .gw-about,
+html[data-theme="washi"] .product-card.cat-figures,
+html[data-theme="washi"] .accent-red {
+  --card-accent: #d91e36;
+}
+
+html[data-theme="washi"] .svc-box,
+html[data-theme="washi"] .gw-workshop,
+html[data-theme="washi"] .product-card.cat-handmade,
+html[data-theme="washi"] .accent-amber {
+  --card-accent: #b45309;
+}
+
+html[data-theme="washi"] .svc-cosplay,
+html[data-theme="washi"] .product-card.cat-cosplay {
+  --card-accent: #6d28d9;
+}
+
+html[data-theme="washi"] .product-card.cat-pins {
+  --card-accent: #be185d;
+}
+
+html[data-theme="washi"] .product-card.cat-dice,
+html[data-theme="washi"] .product-card.cat-tea {
+  --card-accent: #047857;
+}
+
+html[data-theme="washi"] .product-card.cat-merch {
+  --card-accent: #0369a1;
+}
+
+/* ==========================================================================
+   HERO, MARQUEE & HOME PORTAL (CINEMA-POSTER FRAMING)
+   ========================================================================== */
+
+html[data-theme="washi"] .hero,
+html[data-theme="washi"] .about-hero,
+html[data-theme="washi"] .ws-hero,
+html[data-theme="washi"] .blog-hero,
+html[data-theme="washi"] .stickers-hero {
+  background: var(--skin-hero-bg);
+  border-bottom: 2px solid #141418;
+}
+
+html[data-theme="washi"] .hero-grid-bg {
+  background-image:
+    linear-gradient(rgba(20, 20, 24, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 20, 24, 0.045) 1px, transparent 1px);
+}
+
+html[data-theme="washi"] .hero-hud-badge {
+  background: #fffdf8;
+  border: 2px solid #141418;
+  color: #141418;
+  box-shadow: 3px 3px 0 #d91e36;
+}
+
+html[data-theme="washi"] .live-dot {
+  box-shadow: none;
+}
+
+html[data-theme="washi"] .hero-title-sub {
+  color: #3a3733;
+}
+
+html[data-theme="washi"] .hero-lead,
+html[data-theme="washi"] .ws-lead,
+html[data-theme="washi"] .about-lead {
+  color: #3a3733;
+}
+
+html[data-theme="washi"] .mini-stat-pill {
+  background: #fffdf8;
+  border: 1.5px solid #141418;
+  color: #141418;
+  box-shadow: 2px 2px 0 rgba(20, 20, 24, 0.16);
+}
+
+html[data-theme="washi"] .mini-stat-pill:hover {
+  border-color: #d91e36;
+  background: var(--accent-red-soft);
+  color: #141418;
+}
+
+/* Interactive Vex Stage: Washi outer frame + Obsidian Cinema-Poster inner mat */
+html[data-theme="washi"] .hero-stage {
+  background: #fcf9f2;
+  border: 2px solid #141418;
+  box-shadow: var(--washi-shadow);
+}
+
+html[data-theme="washi"] .stage-hud-top {
+  color: #57534e;
+}
+
+html[data-theme="washi"] .stage-pulse {
+  color: #0f766e;
+  text-shadow: none;
+}
+
+html[data-theme="washi"] .vex-speech-bubble {
+  background: #fffdf8;
+  border: 2px solid #141418;
+  border-left: 4px solid #d91e36;
+  color: #141418;
+  box-shadow: 3px 3px 0 #141418;
+}
+
+html[data-theme="washi"] .vex-speech-bubble:hover {
+  background: #fcf9f2;
+  border-color: #d91e36;
+  box-shadow: 3px 3px 0 #d91e36;
+}
+
+html[data-theme="washi"] .stage-visual,
+html[data-theme="washi"] .gw-visual,
+html[data-theme="washi"] .dossier-portal,
+html[data-theme="washi"] .portal-banner .banner-poster,
+html[data-theme="washi"] .banner-media-frame,
+html[data-theme="washi"] .blog-cover-frame,
+html[data-theme="washi"] #studio-cover-stage,
+html[data-theme="washi"] .sticker-stage,
+html[data-theme="washi"] .stk-qa-viewport {
+  background-color: #141418;
+  border: 2px solid #141418;
+  box-shadow: 4px 4px 0 #d91e36;
+}
+
+html[data-theme="washi"] .stage-footer {
+  border-top: 1.5px solid rgba(20, 20, 24, 0.2);
+}
+
+html[data-theme="washi"] .stage-meta strong {
+  color: #141418 !important;
+}
+
+html[data-theme="washi"] .stage-meta span {
+  color: #57534e !important;
+}
+
+html[data-theme="washi"] .stage-hud-top .stage-code {
+  color: #57534e !important;
+}
+
+/* Sumi-e Editorial Obi-Strip Marquee */
+html[data-theme="washi"] .cyber-marquee {
+  background: #141418;
+  border-top: 2px solid #141418;
+  border-bottom: 2px solid #d91e36;
+}
+
+html[data-theme="washi"] .marquee-track {
+  color: #fcf9f2;
+}
+
+html[data-theme="washi"] .m-dot {
+  color: #ff4d6d;
+}
+
+/* Portal Banners: Ink-Bordered Dark Cinema Posters (preserves 2K banner contrast!) */
+html[data-theme="washi"] .portal-banner {
+  background-color: #141418;
+  border: 2px solid #141418;
+  box-shadow: 4px 4px 0 #d91e36;
+  color: #fcf9f2;
+}
+
+html[data-theme="washi"] .portal-banner:hover {
+  border-color: #141418;
+  box-shadow: 6px 6px 0 #141418;
+}
+
+html[data-theme="washi"] .portal-banner.banner-figures { --card-accent: #ff5c72; }
+html[data-theme="washi"] .portal-banner.banner-cards { --card-accent: #5eead4; }
+html[data-theme="washi"] .portal-banner.banner-handmade { --card-accent: #fbbf24; }
+html[data-theme="washi"] .portal-banner.banner-cosplay { --card-accent: #c084fc; }
+html[data-theme="washi"] .portal-banner.banner-pins { --card-accent: #f472b6; }
+html[data-theme="washi"] .portal-banner.banner-dice { --card-accent: #34d399; }
+
+html[data-theme="washi"] .portal-banner h3 {
+  color: #fcf9f2;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.72);
+}
+
+html[data-theme="washi"] .portal-banner p {
+  color: #e7e1d5;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme="washi"] .portal-banner .banner-pill {
+  background: #fcf9f2;
+  color: #141418;
+  border: 1.5px solid #141418;
+}
+
+html[data-theme="washi"] .portal-banner .banner-index {
+  color: rgba(252, 249, 242, 0.45);
+}
+
+html[data-theme="washi"] .portal-banner .banner-cta {
+  color: var(--card-accent);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75);
+}
+
+/* Gateway Cards */
+html[data-theme="washi"] .gw-tag {
+  color: var(--card-accent);
+}
+
+html[data-theme="washi"] .gw-body h3 {
+  color: #141418;
+}
+
+html[data-theme="washi"] .gw-body p {
+  color: #3a3733;
+}
+
+html[data-theme="washi"] .gw-icon-box i {
+  color: #5eead4;
+}
+
+html[data-theme="washi"] .manga-sheet-frame,
+html[data-theme="washi"] .ws-manga-sheet {
+  background: #fcf9f2;
+  border: 2px solid #141418;
+  box-shadow: 4px 4px 0 #d91e36;
+}
+
+html[data-theme="washi"] .manga-sheet-tag,
+html[data-theme="washi"] .ws-sheet-stamp {
+  background: #d91e36;
+  color: #ffffff;
+  border: 1.5px solid #141418;
+}
+
+/* ==========================================================================
+   FORM INPUTS, SELECTS, TEXTAREAS & DRAWERS
+   ========================================================================== */
+
+html[data-theme="washi"] #search-input,
+html[data-theme="washi"] .sort-select,
+html[data-theme="washi"] .field-group input,
+html[data-theme="washi"] .field-group select,
+html[data-theme="washi"] .field-group textarea,
+html[data-theme="washi"] .field-col input,
+html[data-theme="washi"] .field-col select,
+html[data-theme="washi"] .field-col textarea,
+html[data-theme="washi"] .field-mini input,
+html[data-theme="washi"] .field-mini select,
+html[data-theme="washi"] .code-input-row input,
+html[data-theme="washi"] .q-group input,
+html[data-theme="washi"] .q-group textarea,
+html[data-theme="washi"] .roster-grid input,
+html[data-theme="washi"] .roster-grid select,
+html[data-theme="washi"] .inline-controls select,
+html[data-theme="washi"] .inline-controls input,
+html[data-theme="washi"] .blog-search-input,
+html[data-theme="washi"] .sticker-filter-select,
+html[data-theme="washi"] #stk-search,
+html[data-theme="washi"] #stk-style-select,
+html[data-theme="washi"] #studio-title-input,
+html[data-theme="washi"] #studio-caption-input,
+html[data-theme="washi"] #studio-status-select {
+  background: #fffdf8;
+  border: 2px solid #141418;
+  color: #141418;
+}
+
+html[data-theme="washi"] #search-input::placeholder,
+html[data-theme="washi"] input::placeholder,
+html[data-theme="washi"] textarea::placeholder {
+  color: #6e675e;
+}
+
+html[data-theme="washi"] #search-input:focus,
+html[data-theme="washi"] .sort-select:focus,
+html[data-theme="washi"] .field-group input:focus,
+html[data-theme="washi"] .field-group select:focus,
+html[data-theme="washi"] .field-group textarea:focus,
+html[data-theme="washi"] .field-col input:focus,
+html[data-theme="washi"] .field-col select:focus,
+html[data-theme="washi"] .field-col textarea:focus,
+html[data-theme="washi"] .field-mini input:focus,
+html[data-theme="washi"] .field-mini select:focus,
+html[data-theme="washi"] .code-input-row input:focus,
+html[data-theme="washi"] .q-group input:focus,
+html[data-theme="washi"] .q-group textarea:focus,
+html[data-theme="washi"] .roster-grid input:focus,
+html[data-theme="washi"] .roster-grid select:focus,
+html[data-theme="washi"] .blog-search-input:focus,
+html[data-theme="washi"] .sticker-filter-select:focus,
+html[data-theme="washi"] #stk-search:focus,
+html[data-theme="washi"] #stk-style-select:focus,
+html[data-theme="washi"] #studio-title-input:focus,
+html[data-theme="washi"] #studio-caption-input:focus,
+html[data-theme="washi"] #studio-status-select:focus {
+  outline: 2px solid #d91e36;
+  outline-offset: 1px;
+  border-color: #d91e36;
+}
+
+html[data-theme="washi"] .sidebar-overlay,
+html[data-theme="washi"] .qv-backdrop,
+html[data-theme="washi"] .cart-drawer-overlay {
+  background: rgba(20, 20, 24, 0.56);
+}
+
+html[data-theme="washi"] .catalog-sidebar,
+html[data-theme="washi"] .qv-dialog,
+html[data-theme="washi"] .cart-drawer-content,
+html[data-theme="washi"] #dsa-bg-drawer {
+  background: #fcf9f2;
+  border: 2px solid #141418;
+  box-shadow: 6px 6px 0 #141418;
+  color: #141418;
+}
+
+/* ==========================================================================
+   CATALOG SUBPAGE (catalog/)
+   ========================================================================== */
+
+html[data-theme="washi"] .sidebar-header,
+html[data-theme="washi"] .cart-drawer-header,
+html[data-theme="washi"] .cart-item-row,
+html[data-theme="washi"] .qv-footer,
+html[data-theme="washi"] .sidebar-mobile-footer {
+  border-color: rgba(20, 20, 24, 0.2);
+}
+
+html[data-theme="washi"] .close-sidebar,
+html[data-theme="washi"] .close-drawer,
+html[data-theme="washi"] .qv-close,
+html[data-theme="washi"] .qty-btn {
+  background: #fffdf8;
+  border: 1.5px solid #141418;
+  color: #141418;
+}
+
+html[data-theme="washi"] .menu-item,
+html[data-theme="washi"] .category-header {
+  background: #fffdf8;
+  border: 1.5px solid #141418;
+  color: #3a3733;
+}
+
+html[data-theme="washi"] .menu-item:hover,
+html[data-theme="washi"] .menu-item.active,
+html[data-theme="washi"] .category-header:hover,
+html[data-theme="washi"] .category-header.active {
+  color: #141418;
+  border-color: #d91e36;
+  background: var(--accent-red-soft);
+}
+
+html[data-theme="washi"] .sub-menu-item:hover {
+  background: rgba(20, 20, 24, 0.06);
+  color: #141418;
+}
+
+html[data-theme="washi"] .sub-menu-item.active {
+  color: #d91e36;
+}
+
+html[data-theme="washi"] .floating-sidebar-btn {
+  background: #fcf9f2;
+  border: 2px solid #141418;
+  border-left: none;
+  color: #d91e36;
+  box-shadow: 3px 3px 0 #d91e36;
+}
+
+html[data-theme="washi"] .floating-tab-label {
+  color: #141418;
+}
+
+html[data-theme="washi"] .floating-sidebar-btn:hover,
+html[data-theme="washi"] .floating-sidebar-btn:active {
+  background: #d91e36;
+  color: #ffffff;
+}
+
+html[data-theme="washi"] .floating-sidebar-btn:hover .floating-tab-label,
+html[data-theme="washi"] .floating-sidebar-btn:active .floating-tab-label {
+  color: #ffffff;
+}
+
+html[data-theme="washi"] .floating-filter-dot {
+  background: #141418;
+  color: #fcf9f2;
+}
+
+html[data-theme="washi"] .results-counter,
+html[data-theme="washi"] .toolbar {
+  background: #fcf9f2;
+  border: 2px solid #141418;
+  color: #141418;
+  box-shadow: var(--washi-shadow-sm);
+}
+
+html[data-theme="washi"] .chip {
+  background: #fffdf8;
+  border: 1.5px solid #141418;
+  color: #141418;
+}
+
+html[data-theme="washi"] .chip:hover {
+  border-color: #d91e36;
+  background: #efe8da;
+}
+
+html[data-theme="washi"] .chip.is-active {
+  background: #d91e36;
+  border-color: #141418;
+  color: #ffffff;
+  box-shadow: 2px 2px 0 #141418;
+}
+
+/* Product Media Frame & Overlays */
+html[data-theme="washi"] .card-img-wrapper {
+  background: #141418;
+  border-bottom: 2px solid #141418;
+}
+
+html[data-theme="washi"] .no-image-placeholder {
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--card-accent) 14%, transparent) 0%, transparent 66%),
+    linear-gradient(rgba(20, 20, 24, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 20, 24, 0.04) 1px, transparent 1px),
+    #efe8da;
+  background-size: 100% 100%, 22px 22px, 22px 22px, 100% 100%;
+}
+
+html[data-theme="washi"] .placeholder-emblem {
+  background: #fffdf8;
+  border: 2px solid #141418;
+  color: var(--card-accent);
+  box-shadow: 2px 2px 0 #141418;
+}
+
+html[data-theme="washi"] .placeholder-text-glitch {
+  color: #141418;
+}
+
+html[data-theme="washi"] .placeholder-subtext {
+  color: #3a3733;
+}
+
+html[data-theme="washi"] .product-cat-badge,
+html[data-theme="washi"] .photo-count-pill,
+html[data-theme="washi"] .qv-counter,
+html[data-theme="washi"] .card-tap-hint {
+  background: rgba(20, 20, 24, 0.90);
+  border: 1.5px solid #fcf9f2;
+  color: #fcf9f2;
+}
+
+html[data-theme="washi"] .fav-toggle-btn {
+  background: #fffdf8;
+  border: 1.5px solid #141418;
+  color: #141418;
+}
+
+html[data-theme="washi"] .fav-toggle-btn:hover,
+html[data-theme="washi"] .fav-toggle-btn.is-fav {
+  background: #d91e36;
+  border-color: #141418;
+  color: #ffffff;
+}
+
+html[data-theme="washi"] .product-title {
+  color: #141418;
+}
+
+html[data-theme="washi"] .product-title:hover {
+  color: #d91e36;
+}
+
+html[data-theme="washi"] .product-desc,
+html[data-theme="washi"] .cart-item-price,
+html[data-theme="washi"] .catalog-subtitle {
+  color: #3a3733;
+}
+
+html[data-theme="washi"] .product-price,
+html[data-theme="washi"] .qv-price {
+  color: #141418;
+}
+
+html[data-theme="washi"] .btn-add-to-cart {
+  background: #fffdf8;
+  border: 2px solid #141418;
+  color: #141418;
+  box-shadow: 2px 2px 0 #141418;
+}
+
+html[data-theme="washi"] .btn-add-to-cart:hover {
+  background: #d91e36;
+  border-color: #141418;
+  color: #ffffff;
+  box-shadow: 2px 2px 0 #141418;
+}
+
+html[data-theme="washi"] .empty-results,
+html[data-theme="washi"] .empty-box {
+  background: #fcf9f2;
+  border: 2px dashed #141418;
+  color: #3a3733;
+}
+
+/* Quick-View Stage + P15 360/Loupe Hooks */
+html[data-theme="washi"] .qv-stage {
+  background: #141418;
+  border: 2px solid #141418;
+  box-shadow: 3px 3px 0 #d91e36;
+}
+
+html[data-theme="washi"] .qv-stage.is-light {
+  background: #fcf9f2;
+}
+
+html[data-theme="washi"] .qv-nav-btn,
+html[data-theme="washi"] .qv-stage-toolbar button {
+  background: rgba(252, 249, 242, 0.94);
+  border: 1.5px solid #141418;
+  color: #141418;
+}
+
+html[data-theme="washi"] .qv-nav-btn:hover,
+html[data-theme="washi"] .qv-stage-toolbar button.is-active,
+html[data-theme="washi"] .qv-stage-toolbar button:hover {
+  background: #d91e36;
+  color: #ffffff;
+  border-color: #141418;
+}
+
+html[data-theme="washi"] .qv-thumb-btn {
+  background: #141418;
+  border: 2px solid rgba(20, 20, 24, 0.35);
+}
+
+html[data-theme="washi"] .qv-thumb-btn.is-active,
+html[data-theme="washi"] .qv-thumb-btn:hover {
+  border-color: #d91e36;
+}
+
+html[data-theme="washi"] .qv-tags span,
+html[data-theme="washi"] .svc-tags span {
+  background: #fffdf8;
+  border: 1.5px solid #141418;
+  color: #141418;
+}
+
+html[data-theme="washi"] .cart-drawer-footer {
+  background: #f4efe6;
+  border-top: 2px solid #141418;
+}
+
+/* ==========================================================================
+   WORKSHOP & ABOUT SUBPAGES (workshop/, about/)
+   ========================================================================== */
+
+html[data-theme="washi"] .ws-section.ws-alt,
+html[data-theme="washi"] .about-section.about-alt {
+  background: #ebe4d6;
+  border-top: 2px solid #141418;
+  border-bottom: 2px solid #141418;
+}
+
+html[data-theme="washi"] .ws-hero-art {
+  background: #fcf9f2;
+  border: 2px solid #141418;
+  box-shadow: var(--washi-shadow);
+}
+
+html[data-theme="washi"] .ws-art-caption {
+  border-top: 1.5px solid rgba(20, 20, 24, 0.22);
+}
+
+html[data-theme="washi"] .ws-art-caption span {
+  color: #b45309;
+}
+
+html[data-theme="washi"] .ws-art-caption strong {
+  color: #141418;
+}
+
+html[data-theme="washi"] .svc-icon {
+  background: #fffdf8;
+  border: 2px solid #141418;
+  color: var(--card-accent);
+  box-shadow: 2px 2px 0 #141418;
+}
+
+html[data-theme="washi"] .svc-num {
+  color: rgba(20, 20, 24, 0.2);
+}
+
+html[data-theme="washi"] .step-num {
+  color: #0f766e;
+}
+
+html[data-theme="washi"] .pill-mini {
+  background: color-mix(in srgb, var(--card-accent) 12%, #fffdf8);
+  border: 1.5px solid var(--card-accent);
+  color: #141418;
+}
+
+html[data-theme="washi"] .info-link {
+  color: var(--card-accent);
+}
+
+/* Interactive 3D Business Card */
+html[data-theme="washi"] .card-3d-face {
+  border: 2px solid #141418;
+  box-shadow: 4px 4px 0 #d91e36;
+}
+
+html[data-theme="washi"] .card-3d-front {
+  background: #f4efe6;
+}
+
+html[data-theme="washi"] .card-3d-back {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(217, 30, 54, 0.10), transparent 55%),
+    linear-gradient(145deg, #fcf9f2 0%, #efe8da 100%);
+  color: #141418;
+}
+
+html[data-theme="washi"] .card-back-logo {
+  filter: none;
+}
+
+html[data-theme="washi"] .card-back-head strong {
+  color: #141418;
+}
+
+html[data-theme="washi"] .card-back-head span {
+  color: #3a3733;
+}
+
+html[data-theme="washi"] .card-back-links a {
+  color: #141418;
+}
+
+html[data-theme="washi"] .card-back-links a i {
+  color: #d91e36;
+}
+
+html[data-theme="washi"] .card-back-links a:hover {
+  color: #d91e36;
+}
+
+/* Vex Dossier */
+html[data-theme="washi"] .mascot-dossier {
+  background: linear-gradient(135deg, rgba(217, 30, 54, 0.08), #fcf9f2 58%);
+  border: 2px solid #141418;
+  box-shadow: var(--washi-shadow);
+}
+
+html[data-theme="washi"] .dossier-portal {
+  border: 2px solid #141418;
+  box-shadow: 0 0 0 4px rgba(217, 30, 54, 0.18), 4px 4px 0 #141418;
+}
+
+html[data-theme="washi"] .dossier-body p,
+html[data-theme="washi"] .stat-row {
+  color: #3a3733;
+}
+
+html[data-theme="washi"] .stat-bar {
+  background: rgba(20, 20, 24, 0.12);
+  border: 1px solid rgba(20, 20, 24, 0.22);
+}
+
+html[data-theme="washi"] .stat-bar i {
+  background: linear-gradient(90deg, #d91e36, #0f766e);
+  box-shadow: none;
+}
+
+html[data-theme="washi"] .contact-tile i {
+  background: var(--accent-red-soft);
+  border: 1.5px solid #d91e36;
+  color: #d91e36;
+}
+
+html[data-theme="washi"] .contact-tile span,
+html[data-theme="washi"] .form-hint {
+  color: #3a3733;
+}
+
+/* ==========================================================================
+   CABINET & OWNER-BRIEF SUBPAGES (cabinet/, owner-brief/)
+   ========================================================================== */
+
+html[data-theme="washi"] .auth-method-box,
+html[data-theme="washi"] .cabinet-sidebar,
+html[data-theme="washi"] .roster-row {
+  background: #fffdf8;
+  border: 2px solid #141418;
+}
+
+html[data-theme="washi"] .auth-hint {
+  color: #3a3733;
+}
+
+html[data-theme="washi"] .auth-hint a {
+  color: #0f766e;
+}
+
+html[data-theme="washi"] .auth-hint code,
+html[data-theme="washi"] .mono-code {
+  background: #efe8da;
+  border: 1px solid #141418;
+  color: #141418;
+}
+
+html[data-theme="washi"] .auth-steps-strip span {
+  background: #fcf9f2;
+  border: 1.5px solid #141418;
+  color: #3a3733;
+}
+
+html[data-theme="washi"] .auth-steps-strip strong {
+  color: #d91e36;
+}
+
+html[data-theme="washi"] .tg-widget-surface {
+  background: #fffdf8;
+  border: 2px solid #141418;
+  color: #141418;
+}
+
+html[data-theme="washi"] .tg-widget-note {
+  background: #fcf9f2;
+  border: 1.5px dashed #141418;
+  color: #3a3733;
+}
+
+html[data-theme="washi"] .auth-divider::before {
+  background: rgba(20, 20, 24, 0.24);
+}
+
+html[data-theme="washi"] .auth-divider span {
+  background: #fffdf8;
+  color: #57534e;
+}
+
+html[data-theme="washi"] .demo-role-btn,
+html[data-theme="washi"] .choice-pill {
+  background: #fffdf8;
+  border: 2px solid #141418;
+  color: #141418;
+}
+
+html[data-theme="washi"] .demo-role-btn span:last-child {
+  color: #3a3733;
+}
+
+html[data-theme="washi"] .demo-role-btn:hover,
+html[data-theme="washi"] .choice-pill:hover {
+  border-color: #d91e36;
+  background: #fcf9f2;
+}
+
+html[data-theme="washi"] .choice-pill input {
+  accent-color: #d91e36;
+}
+
+html[data-theme="washi"] .choice-pill:has(input:checked) {
+  background: var(--accent-red-soft);
+  border-color: #d91e36;
+  color: #141418;
+  box-shadow: 2px 2px 0 #d91e36;
+}
+
+html[data-theme="washi"] .demo-ribbon {
+  background: #fffbeb;
+  border: 2px solid #b45309;
+  color: #78350f;
+}
+
+html[data-theme="washi"] .user-summary-card {
+  border-bottom: 1.5px solid rgba(20, 20, 24, 0.2);
+}
+
+html[data-theme="washi"] .user-summary-meta small,
+html[data-theme="washi"] .cab-nav-divider {
+  color: #57534e;
+}
+
+html[data-theme="washi"] .cab-tab-btn {
+  color: #3a3733;
+  border: 1.5px solid transparent;
+}
+
+html[data-theme="washi"] .cab-tab-btn:hover {
+  background: #efe8da;
+  border-color: rgba(20, 20, 24, 0.25);
+  color: #141418;
+}
+
+html[data-theme="washi"] .cab-tab-btn.is-active {
+  background: var(--accent-red-soft);
+  border-color: #d91e36;
+  color: #141418;
+  box-shadow: 2px 2px 0 #d91e36;
+}
+
+html[data-theme="washi"] .cab-tab-btn.is-active i {
+  color: #d91e36;
+}
+
+html[data-theme="washi"] .panel-card {
+  border-top: 3px solid #d91e36;
+}
+
+html[data-theme="washi"] .panel-sub,
+html[data-theme="washi"] .list-card-meta,
+html[data-theme="washi"] .field-col label,
+html[data-theme="washi"] .field-group label,
+html[data-theme="washi"] .field-mini label,
+html[data-theme="washi"] .brief-desc,
+html[data-theme="washi"] .brief-hero p,
+html[data-theme="washi"] .brief-progress-head,
+html[data-theme="washi"] .brief-submit-card p {
+  color: #3a3733;
+}
+
+html[data-theme="washi"] .brief-card {
+  border-left: 4px solid #b45309;
+}
+
+html[data-theme="washi"] .brief-card.is-filled {
+  border-left-color: #047857;
+}
+
+html[data-theme="washi"] .brief-card-num,
+html[data-theme="washi"] .brief-progress-head strong,
+html[data-theme="washi"] .roster-row-num {
+  color: #b45309;
+}
+
+html[data-theme="washi"] .brief-progress-bar {
+  background: rgba(20, 20, 24, 0.12);
+  border: 1px solid #141418;
+}
+
+html[data-theme="washi"] .gate-pill,
+html[data-theme="washi"] .filter-pill,
+html[data-theme="washi"] .acc-subtab-btn {
+  background: #fffdf8;
+  border: 1.5px solid #141418;
+  color: #141418;
+}
+
+html[data-theme="washi"] .gate-pill.is-ok,
+html[data-theme="washi"] .debt-pill.is-zero {
+  background: rgba(4, 120, 87, 0.14);
+  border-color: #047857;
+  color: #065f46;
+}
+
+html[data-theme="washi"] .gate-pill.is-pending {
+  background: rgba(180, 83, 9, 0.14);
+  border-color: #b45309;
+  color: #78350f;
+}
+
+html[data-theme="washi"] .gate-pill.is-rejected,
+html[data-theme="washi"] .debt-pill,
+html[data-theme="washi"] .note-alert {
+  background: rgba(217, 30, 54, 0.12);
+  border-color: #d91e36;
+  color: #7f1d1d;
+}
+
+html[data-theme="washi"] .gate-pill.is-live,
+html[data-theme="washi"] .filter-pill.is-active {
+  background: rgba(15, 118, 110, 0.14);
+  border-color: #0f766e;
+  color: #115e59;
+}
+
+html[data-theme="washi"] .acc-subtab-btn.is-active {
+  background: var(--accent-red-soft);
+  border-color: #d91e36;
+  color: #7f1d1d;
+}
+
+html[data-theme="washi"] .pricing-calc-box {
+  background: rgba(180, 83, 9, 0.08);
+  border: 1.5px solid #b45309;
+}
+
+html[data-theme="washi"] .markup-chip {
+  background: #fffdf8;
+  border: 1.5px solid #b45309;
+  color: #78350f;
+}
+
+html[data-theme="washi"] .margin-stat {
+  background: #fffdf8;
+  border: 1.5px solid #141418;
+}
+
+html[data-theme="washi"] .margin-stat.is-profit strong {
+  color: #047857;
+}
+
+html[data-theme="washi"] .margin-stat.is-buyer strong {
+  color: #0f766e;
+}
+
+html[data-theme="washi"] .roster-del-btn {
+  background: #fffdf8;
+  border: 1.5px solid #d91e36;
+  color: #d91e36;
+}
+
+/* ==========================================================================
+   BLOG, STICKERS STUDIO & SHARED CONTROL DOCK (blog/, stickers/, modules/)
+   ========================================================================== */
+
+html[data-theme="washi"] .dsa-studio-bar,
+html[data-theme="washi"] .dsa-control-dock,
+html[data-theme="washi"] #dsa-studio-bar,
+html[data-theme="washi"] #dsa-studio-fab {
+  background: var(--dock-bg);
+  border: 2px solid #141418;
+  color: #141418;
+  box-shadow: 3px 3px 0 #141418;
+}
+
+html[data-theme="washi"] #dsa-studio-bar [data-theme-btn="washi"],
+html[data-theme="washi"] #dsa-studio-bar .is-active {
+  background: #d91e36;
+  color: #ffffff;
+  border-color: #141418;
+}
+
+html[data-theme="washi"] .blog-tag-pill,
+html[data-theme="washi"] .radar-badge {
+  background: #fffdf8;
+  border: 1.5px solid #141418;
+  color: #141418;
+}
+
+html[data-theme="washi"] .nsfw-toggle-pill,
+html[data-theme="washi"] #stk-age-toggle {
+  background: #fffdf8;
+  border: 2px solid #d91e36;
+  color: #d91e36;
+  box-shadow: 2px 2px 0 #d91e36;
+}
+
+html[data-theme="washi"] .stk-toolbar {
+  background: #fcf9f2;
+  border: 2px solid #141418;
+  box-shadow: var(--washi-shadow-sm);
+}
+
+html[data-theme="washi"] .stk-qa-viewport.is-checker,
+html[data-theme="washi"] .sticker-stage.is-checker {
+  background-color: #141418;
+}
+
+html[data-theme="washi"] .stk-card .stk-meta,
+html[data-theme="washi"] .blog-post-card p,
+html[data-theme="washi"] .radar-card p,
+html[data-theme="washi"] .event-card p {
+  color: #3a3733;
+}
+
+html[data-theme="washi"] #voice-transcript {
+  background: #fffdf8;
+  border: 2px solid #141418;
+  border-left: 4px solid #d91e36;
+  color: #141418;
+}
+
+html[data-theme="washi"] .voice-eq-bar {
+  background: #d91e36;
+}
+
+/* ==========================================================================
+   MOBILE 390px & SMALL VIEWPORT OVERFLOW GUARDRAILS
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  html[data-theme="washi"] .cyber-card,
+  html[data-theme="washi"] .portal-banner,
+  html[data-theme="washi"] .gateway-card,
+  html[data-theme="washi"] .product-card,
+  html[data-theme="washi"] .hero-stage,
+  html[data-theme="washi"] .panel-card,
+  html[data-theme="washi"] .brief-card,
+  html[data-theme="washi"] .stk-card {
+    box-shadow: 3px 3px 0 #141418;
+  }
+
+  html[data-theme="washi"] .portal-banner,
+  html[data-theme="washi"] .stage-visual,
+  html[data-theme="washi"] .gw-visual,
+  html[data-theme="washi"] .card-3d-face {
+    box-shadow: 3px 3px 0 #d91e36;
+  }
+
+  html[data-theme="washi"] .cyber-card:hover,
+  html[data-theme="washi"] .portal-banner:hover,
+  html[data-theme="washi"] .gateway-card:hover,
+  html[data-theme="washi"] .product-card:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  html[data-theme="washi"] .hero-hud-badge {
+    box-shadow: 2px 2px 0 #d91e36;
+  }
+
+  html[data-theme="washi"] .btn-primary,
+  html[data-theme="washi"] .btn-cyber,
+  html[data-theme="washi"] .btn-secondary,
+  html[data-theme="washi"] .btn-telegram {
+    box-shadow: 2px 2px 0 #141418;
+  }
+
+  html[data-theme="washi"] .dsa-toast {
+    box-shadow: 3px 3px 0 #141418;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="washi"] .cyber-card,
+  html[data-theme="washi"] .portal-banner,
+  html[data-theme="washi"] .gateway-card,
+  html[data-theme="washi"] .product-card {
+    transition: none;
+  }
+}

@@ -1,0 +1,729 @@
+/* ==========================================================================
+   D&A Store // Module 04: 3D Shaders, Holographic Foil & Depth CSS
+   - Pure GPU-accelerated CSS (file:// & http:// safe, zero dependencies)
+   - Zero pseudo-element collisions with ui-core.css (.cyber-card, .btn)
+   - Full harmony across obsidian, washi, neomanga + fx-clean + 390px mobile
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. THEME-AWARE 3D SHADER & HOLOGRAPHIC TOKENS
+   -------------------------------------------------------------------------- */
+:root,
+html[data-theme="obsidian"] {
+  --gx: 50%;
+  --gy: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+  --holo-angle: 115deg;
+  --card-depth: 8px;
+
+  --holo-blend: color-dodge;
+  --holo-opacity: 0.48;
+  --holo-opacity-hover: 0.85;
+  --holo-scanline: rgba(255, 255, 255, 0.06);
+
+  --glare-blend: screen;
+  --glare-color: rgba(255, 255, 255, 0.34);
+
+  --lip-h: 5px;
+  --btn-3d-edge: #991b1b;
+  --btn-3d-glow: rgba(239, 68, 68, 0.52);
+  --btn-cyber-edge: #991b1b;
+  --btn-cyber-glow: rgba(239, 68, 68, 0.42);
+
+  --card-edge-rim: linear-gradient(
+    135deg,
+    rgba(239, 68, 68, 0.78) 0%,
+    rgba(245, 158, 11, 0.7) 50%,
+    rgba(0, 242, 254, 0.7) 100%
+  );
+  --veil-bg: linear-gradient(
+    125deg,
+    rgba(239, 68, 68, 0.42) 0%,
+    rgba(5, 5, 10, 0.94) 48%,
+    rgba(0, 242, 254, 0.42) 100%
+  );
+}
+
+html[data-theme="washi"] {
+  --holo-blend: multiply;
+  --holo-opacity: 0.36;
+  --holo-opacity-hover: 0.72;
+  --holo-scanline: rgba(20, 20, 24, 0.05);
+
+  --glare-blend: soft-light;
+  --glare-color: rgba(255, 248, 232, 0.5);
+
+  --btn-3d-edge: #8a1022;
+  --btn-3d-glow: rgba(217, 30, 54, 0.28);
+  --btn-cyber-edge: #141418;
+  --btn-cyber-glow: rgba(20, 20, 24, 0.16);
+
+  --card-edge-rim: linear-gradient(
+    135deg,
+    #141418 0%,
+    #d91e36 52%,
+    #b45309 100%
+  );
+  --veil-bg: radial-gradient(
+    circle at 50% 50%,
+    rgba(20, 20, 24, 0.9) 0%,
+    rgba(217, 30, 54, 0.35) 55%,
+    rgba(244, 239, 230, 0.96) 100%
+  );
+}
+
+html[data-theme="neomanga"] {
+  --holo-blend: screen;
+  --holo-opacity: 0.44;
+  --holo-opacity-hover: 0.82;
+  --holo-scanline: rgba(217, 30, 54, 0.08);
+
+  --glare-blend: screen;
+  --glare-color: rgba(255, 255, 255, 0.32);
+
+  --btn-3d-edge: #141418;
+  --btn-3d-glow: transparent;
+  --btn-cyber-edge: #d91e36;
+  --btn-cyber-glow: rgba(217, 30, 54, 0.22);
+
+  --card-edge-rim: linear-gradient(
+    135deg,
+    #d91e36 0%,
+    #141418 50%,
+    #00e5ff 100%
+  );
+  --veil-bg: linear-gradient(
+    135deg,
+    #d91e36 0%,
+    #111116 38%,
+    #f4efe6 66%,
+    #d91e36 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   2. 3D PERSPECTIVE TILT CARD & SPECULAR GLARE
+   -------------------------------------------------------------------------- */
+.dsa-3d-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+  transition: transform 0.22s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+
+.dsa-3d-card:hover,
+.dsa-3d-card.is-tilting {
+  will-change: transform;
+}
+
+.dsa-3d-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  border-radius: inherit;
+  opacity: 0;
+  mix-blend-mode: var(--glare-blend);
+  background: radial-gradient(
+    circle 240px at var(--gx) var(--gy),
+    var(--glare-color),
+    transparent 65%
+  );
+  transition: opacity 0.24s ease;
+}
+
+html[data-theme="neomanga"] .dsa-3d-glare {
+  background:
+    radial-gradient(
+      circle 240px at var(--gx) var(--gy),
+      var(--glare-color),
+      transparent 65%
+    ),
+    radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 8px 8px;
+}
+
+.dsa-3d-card:hover > .dsa-3d-glare,
+.dsa-3d-card.is-tilting > .dsa-3d-glare,
+.dsa-3d-glare.is-active {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   3. HOLOGRAPHIC RAINBOW FOIL SHADER & RARITY HOOKS
+   -------------------------------------------------------------------------- */
+.dsa-holo-foil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  border-radius: inherit;
+  overflow: hidden;
+  background-image:
+    linear-gradient(
+      var(--holo-angle),
+      rgba(255, 0, 102, 0.45) 0%,
+      rgba(255, 230, 0, 0.4) 24%,
+      rgba(0, 242, 254, 0.5) 50%,
+      rgba(168, 85, 247, 0.48) 76%,
+      rgba(255, 0, 102, 0.45) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      var(--holo-scanline) 0px,
+      var(--holo-scanline) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  background-size: 240% 240%, 100% 6px;
+  background-position: var(--gx) var(--gy), 0 0;
+  mix-blend-mode: var(--holo-blend);
+  opacity: var(--holo-opacity);
+  transition: opacity 0.24s ease, filter 0.24s ease;
+}
+
+/* Warm gold-vermilion-indigo foil balance on light washi paper */
+html[data-theme="washi"] .dsa-holo-foil {
+  background-image:
+    linear-gradient(
+      var(--holo-angle),
+      rgba(217, 30, 54, 0.34) 0%,
+      rgba(217, 119, 6, 0.36) 28%,
+      rgba(15, 118, 110, 0.34) 56%,
+      rgba(99, 102, 241, 0.32) 82%,
+      rgba(217, 30, 54, 0.34) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      var(--holo-scanline) 0px,
+      var(--holo-scanline) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* Optional JS-populated foil watermark seal from DSA_MASTER_ASSETS.brand */
+.dsa-holo-foil[data-holo-tier="ur"]::before,
+.dsa-foil-watermark {
+  content: "";
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 44px;
+  height: 44px;
+  background-image: var(--dsa-foil-stamp, none);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.dsa-holo-host:hover > .dsa-holo-foil,
+.dsa-3d-card:hover > .dsa-holo-foil,
+.cyber-card:hover > .dsa-holo-foil,
+.product-card:hover .dsa-holo-foil,
+.card-3d-scene:hover .dsa-holo-foil,
+.banner-cards:hover .dsa-holo-foil,
+.dsa-holo-foil.is-active {
+  opacity: var(--holo-opacity-hover);
+  filter: saturate(1.18) contrast(1.06);
+}
+
+/* Pure-CSS auto-hooked foil on TCG cards & rarity targets when JS hasn't injected .dsa-holo-foil */
+.product-card.cat-cards .card-img-wrapper:not([data-holo-bound="1"])::after,
+.product-card[data-rarity="SSR"] .card-img-wrapper:not([data-holo-bound="1"])::after,
+.product-card[data-rarity="UR"] .card-img-wrapper:not([data-holo-bound="1"])::after,
+[data-rarity="SSR"]:not(.cyber-card):not([data-holo-bound="1"])::after,
+[data-rarity="UR"]:not(.cyber-card):not([data-holo-bound="1"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  border-radius: inherit;
+  background-image:
+    linear-gradient(
+      var(--holo-angle),
+      rgba(255, 0, 102, 0.45) 0%,
+      rgba(255, 230, 0, 0.4) 24%,
+      rgba(0, 242, 254, 0.5) 50%,
+      rgba(168, 85, 247, 0.48) 76%,
+      rgba(255, 0, 102, 0.45) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      var(--holo-scanline) 0px,
+      var(--holo-scanline) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  background-size: 240% 240%, 100% 6px;
+  background-position: var(--gx) var(--gy), 0 0;
+  mix-blend-mode: var(--holo-blend);
+  opacity: var(--holo-opacity);
+  transition: opacity 0.24s ease;
+}
+
+.product-card.cat-cards:hover .card-img-wrapper:not([data-holo-bound="1"])::after,
+.product-card[data-rarity="SSR"]:hover .card-img-wrapper:not([data-holo-bound="1"])::after,
+.product-card[data-rarity="UR"]:hover .card-img-wrapper:not([data-holo-bound="1"])::after,
+[data-rarity="SSR"]:not(.cyber-card):not([data-holo-bound="1"]):hover::after,
+[data-rarity="UR"]:not(.cyber-card):not([data-holo-bound="1"]):hover::after {
+  opacity: var(--holo-opacity-hover);
+}
+
+/* Prismatic pill accent for SSR/UR/Limited badges */
+.banner-cards .banner-pill,
+.dsa-limited-badge {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(0, 242, 254, 0.62);
+  box-shadow: 0 0 14px -4px rgba(0, 242, 254, 0.45);
+}
+
+.banner-cards .banner-pill::after,
+.dsa-limited-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    var(--holo-angle),
+    transparent 15%,
+    rgba(255, 0, 102, 0.35) 35%,
+    rgba(255, 230, 0, 0.32) 50%,
+    rgba(0, 242, 254, 0.4) 68%,
+    transparent 88%
+  );
+  background-size: 220% 220%;
+  background-position: var(--gx) var(--gy);
+  mix-blend-mode: var(--holo-blend);
+  opacity: 0.7;
+}
+
+/* Keep interactive card controls above foil & glare */
+.card-img-wrapper .fav-toggle-btn,
+.card-img-wrapper .product-cat-badge,
+.card-img-wrapper .photo-count-pill,
+.card-tap-hint {
+  z-index: 5;
+}
+
+/* --------------------------------------------------------------------------
+   4. MECHANICAL 3D TACTILE KEYCAP BUTTONS
+   -------------------------------------------------------------------------- */
+.btn-3d-tactile,
+.hero-cta-row .btn-primary,
+.hero-cta-row .btn-cyber {
+  min-height: 44px;
+  --lip-h: 5px;
+  margin-bottom: 6px;
+  transform: translateY(0);
+  box-shadow:
+    0 var(--lip-h) 0 var(--btn-3d-edge),
+    0 12px 24px -6px var(--btn-3d-glow);
+  transition:
+    transform 0.16s cubic-bezier(0.2, 0.85, 0.25, 1),
+    box-shadow 0.16s cubic-bezier(0.2, 0.85, 0.25, 1),
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn-3d-tactile.btn-cyber,
+.hero-cta-row .btn-cyber {
+  box-shadow:
+    0 var(--lip-h) 0 var(--btn-cyber-edge),
+    inset 0 0 18px rgba(239, 68, 68, 0.16),
+    0 12px 24px -6px var(--btn-cyber-glow);
+}
+
+.btn-3d-tactile:hover,
+.hero-cta-row .btn-primary:hover {
+  --lip-h: 7px;
+  transform: translateY(-2px);
+  box-shadow:
+    0 var(--lip-h) 0 var(--btn-3d-edge),
+    0 16px 30px -6px var(--btn-3d-glow);
+}
+
+.btn-3d-tactile.btn-cyber:hover,
+.hero-cta-row .btn-cyber:hover {
+  --lip-h: 7px;
+  transform: translateY(-2px);
+  box-shadow:
+    0 var(--lip-h) 0 var(--btn-cyber-edge),
+    inset 0 0 20px rgba(239, 68, 68, 0.25),
+    0 16px 30px -6px var(--btn-cyber-glow);
+}
+
+.btn-3d-tactile:active,
+.hero-cta-row .btn-primary:active {
+  --lip-h: 1px;
+  transform: translateY(4px);
+  box-shadow:
+    0 var(--lip-h) 0 var(--btn-3d-edge),
+    0 4px 10px -4px var(--btn-3d-glow);
+}
+
+.btn-3d-tactile.btn-cyber:active,
+.hero-cta-row .btn-cyber:active {
+  --lip-h: 1px;
+  transform: translateY(4px);
+  box-shadow:
+    0 var(--lip-h) 0 var(--btn-cyber-edge),
+    0 4px 10px -4px var(--btn-cyber-glow);
+}
+
+/* --------------------------------------------------------------------------
+   5. TRUE MULTI-LAYER 3D BUSINESS CARD (about/index.html & gateway deck)
+   -------------------------------------------------------------------------- */
+.card-3d-scene {
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 1171 / 689;
+  perspective: 1200px;
+}
+
+.card-3d-inner {
+  transform-style: preserve-3d;
+}
+
+.card-3d-scene.is-flipped .card-3d-inner {
+  transform: rotateY(180deg);
+}
+
+/* Metallic 3D thickness edge plates sandwiched between front (+4px) & back (-4px) */
+.card-3d-inner::before,
+.card-3d-inner::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+  background: var(--card-edge-rim);
+}
+
+.card-3d-inner::before {
+  transform: translateZ(0px);
+  opacity: 0.85;
+}
+
+.card-3d-inner::after {
+  transform: translateZ(-2px);
+  opacity: 0.6;
+}
+
+.card-3d-front {
+  transform: translateZ(calc(var(--card-depth) * 0.5));
+  background-image: var(--dsa-card-front, none);
+  background-size: cover;
+  background-position: center;
+}
+
+.card-3d-back {
+  transform: rotateY(180deg) translateZ(calc(var(--card-depth) * 0.5));
+  background-image:
+    var(--dsa-card-back, none),
+    radial-gradient(circle at 88% 12%, rgba(0, 242, 254, 0.16), transparent 55%),
+    linear-gradient(145deg, #11111d 0%, #07070c 100%);
+  background-size: cover, 100% 100%, 100% 100%;
+  background-position: center;
+}
+
+html[data-theme="washi"] .card-3d-face {
+  border: 2px solid #141418;
+  box-shadow:
+    5px 5px 0 #d91e36,
+    0 18px 36px rgba(20, 20, 24, 0.22);
+}
+
+html[data-theme="neomanga"] .card-3d-face {
+  border: 2px solid #d91e36;
+  box-shadow:
+    4px 4px 0 #d91e36,
+    8px 8px 0 #141418;
+}
+
+/* --------------------------------------------------------------------------
+   6. FLOATING 3D PARALLAX DEPTH LAYERS
+   -------------------------------------------------------------------------- */
+.dsa-parallax-stage {
+  transform-style: preserve-3d;
+}
+
+@supports (overflow: clip) {
+  .dsa-parallax-stage,
+  .hero-stage.dsa-parallax-stage,
+  .portal-banner.dsa-parallax-stage,
+  .mascot-stage-showcase.dsa-parallax-stage,
+  .gw-visual.dsa-parallax-stage {
+    overflow: clip;
+  }
+}
+
+.dsa-layer-back,
+.dsa-layer-mid,
+.dsa-layer-front {
+  transition: transform 0.26s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+
+.dsa-layer-back {
+  transform: translate3d(
+    calc((var(--gx) - 50%) * -0.06),
+    calc((var(--gy) - 50%) * -0.06),
+    10px
+  );
+}
+
+.dsa-layer-mid {
+  transform: translate3d(
+    calc((var(--gx) - 50%) * -0.1),
+    calc((var(--gy) - 50%) * -0.1),
+    26px
+  );
+}
+
+.dsa-layer-front {
+  transform: translate3d(
+    calc((var(--gx) - 50%) * -0.14),
+    calc((var(--gy) - 50%) * -0.14),
+    44px
+  );
+}
+
+/* --------------------------------------------------------------------------
+   7. THEME TRANSITION INK / GLITCH / KATANA VEIL
+   -------------------------------------------------------------------------- */
+.dsa-theme-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--veil-bg);
+}
+
+html[data-theme-transitioning="true"] .dsa-theme-veil {
+  animation: dsaInkWipe 480ms cubic-bezier(0.22, 0.88, 0.32, 1) forwards;
+}
+
+html[data-theme="washi"][data-theme-transitioning="true"] .dsa-theme-veil {
+  animation-name: dsaSumiWipe;
+}
+
+html[data-theme="neomanga"][data-theme-transitioning="true"] .dsa-theme-veil {
+  animation-name: dsaMangaSlashWipe;
+}
+
+@keyframes dsaInkWipe {
+  0% {
+    opacity: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 0%, 0 0%);
+  }
+  28% {
+    opacity: 0.92;
+    clip-path: polygon(0 0, 100% 0, 100% 58%, 0 42%);
+  }
+  62% {
+    opacity: 0.78;
+    clip-path: polygon(0 18%, 100% 8%, 100% 100%, 0 100%);
+  }
+  100% {
+    opacity: 0;
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+  }
+}
+
+@keyframes dsaSumiWipe {
+  0% {
+    opacity: 0;
+    clip-path: circle(0% at 50% 50%);
+  }
+  38% {
+    opacity: 0.86;
+    clip-path: circle(78% at 50% 50%);
+  }
+  100% {
+    opacity: 0;
+    clip-path: circle(140% at 50% 50%);
+  }
+}
+
+@keyframes dsaMangaSlashWipe {
+  0% {
+    opacity: 0;
+    clip-path: polygon(100% 0, 100% 0, 100% 0, 100% 0);
+  }
+  35% {
+    opacity: 0.94;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 24% 100%);
+  }
+  70% {
+    opacity: 0.65;
+    clip-path: polygon(0 0, 76% 0, 100% 100%, 0 100%);
+  }
+  100% {
+    opacity: 0;
+    clip-path: polygon(0 100%, 0 100%, 0 100%, 0 100%);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. MOBILE / TOUCH PERFORMANCE & 390px SAFE RESPONSIVENESS
+   -------------------------------------------------------------------------- */
+@keyframes dsaHoloShimmer {
+  0%, 100% { background-position: 15% 20%, 0 0; }
+  50% { background-position: 85% 80%, 0 0; }
+}
+
+@media (max-width: 900px), (pointer: coarse) {
+  .dsa-3d-card {
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .dsa-layer-back,
+  .dsa-layer-mid,
+  .dsa-layer-front {
+    transform: none !important;
+  }
+
+  .dsa-3d-glare {
+    display: none;
+  }
+
+  /* Lightweight passive shimmer on SSR/UR cards & 3D card without pointer tilt */
+  .product-card[data-rarity="SSR"] .dsa-holo-foil,
+  .product-card[data-rarity="UR"] .dsa-holo-foil,
+  .banner-cards .dsa-holo-foil,
+  .card-3d-scene .dsa-holo-foil,
+  .product-card.cat-cards .card-img-wrapper:not([data-holo-bound="1"])::after {
+    animation: dsaHoloShimmer 6s ease-in-out infinite;
+    opacity: 0.36;
+  }
+
+  .btn-3d-tactile,
+  .hero-cta-row .btn-primary,
+  .hero-cta-row .btn-cyber {
+    --lip-h: 3px;
+    margin-bottom: 4px;
+  }
+
+  .btn-3d-tactile:hover,
+  .hero-cta-row .btn-primary:hover,
+  .hero-cta-row .btn-cyber:hover {
+    --lip-h: 3px;
+    transform: none;
+  }
+
+  .btn-3d-tactile:active,
+  .hero-cta-row .btn-primary:active,
+  .hero-cta-row .btn-cyber:active {
+    --lip-h: 1px;
+    transform: translateY(2px);
+  }
+}
+
+@media (max-width: 390px) {
+  .card-3d-scene {
+    max-width: 100%;
+  }
+
+  .card-3d-back {
+    padding: 14px;
+  }
+
+  .card-3d-back .card-back-links a {
+    font-size: 0.76rem;
+    gap: 6px;
+  }
+
+  .hero-cta-row .btn-3d-tactile,
+  .hero-cta-row .btn-primary,
+  .hero-cta-row .btn-cyber {
+    white-space: normal;
+    text-align: center;
+    max-width: 100%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. CLEAN MODE (body.fx-clean) & PREFERS-REDUCED-MOTION
+   -------------------------------------------------------------------------- */
+body.fx-clean .dsa-3d-card {
+  transform: none !important;
+  transition: none !important;
+  will-change: auto !important;
+}
+
+body.fx-clean .dsa-layer-back,
+body.fx-clean .dsa-layer-mid,
+body.fx-clean .dsa-layer-front {
+  transform: none !important;
+  transition: none !important;
+}
+
+body.fx-clean .dsa-3d-glare,
+body.fx-clean .dsa-holo-foil,
+body.fx-clean .dsa-theme-veil,
+body.fx-clean .banner-cards .banner-pill::after,
+body.fx-clean .dsa-limited-badge::after,
+body.fx-clean .product-card.cat-cards .card-img-wrapper::after,
+body.fx-clean .product-card[data-rarity="SSR"] .card-img-wrapper::after,
+body.fx-clean .product-card[data-rarity="UR"] .card-img-wrapper::after,
+body.fx-clean [data-rarity="SSR"]:not(.cyber-card)::after,
+body.fx-clean [data-rarity="UR"]:not(.cyber-card)::after {
+  display: none !important;
+}
+
+body.fx-clean .btn-3d-tactile,
+body.fx-clean .hero-cta-row .btn-primary,
+body.fx-clean .hero-cta-row .btn-cyber {
+  --lip-h: 2px;
+  transform: none;
+  box-shadow: 0 2px 0 var(--btn-3d-edge);
+}
+
+body.fx-clean .btn-3d-tactile.btn-cyber,
+body.fx-clean .hero-cta-row .btn-cyber {
+  box-shadow: 0 2px 0 var(--btn-cyber-edge);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dsa-3d-card {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .dsa-layer-back,
+  .dsa-layer-mid,
+  .dsa-layer-front {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .dsa-3d-glare,
+  .dsa-holo-foil,
+  .dsa-theme-veil,
+  .banner-cards .banner-pill::after,
+  .dsa-limited-badge::after,
+  .product-card.cat-cards .card-img-wrapper::after,
+  .product-card[data-rarity="SSR"] .card-img-wrapper::after,
+  .product-card[data-rarity="UR"] .card-img-wrapper::after,
+  [data-rarity="SSR"]:not(.cyber-card)::after,
+  [data-rarity="UR"]:not(.cyber-card)::after {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .btn-3d-tactile,
+  .hero-cta-row .btn-primary,
+  .hero-cta-row .btn-cyber {
+    --lip-h: 2px;
+    transform: none;
+    box-shadow: 0 2px 0 var(--btn-3d-edge);
+  }
+}

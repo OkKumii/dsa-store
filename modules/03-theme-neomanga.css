@@ -1,0 +1,1129 @@
+/* ==========================================================================
+   D&A Store v3.0 // Neo-Manga Mix Theme (modules/03-theme-neomanga.css)
+   100% scoped under html[data-theme="neomanga"] — zero impact on obsidian/washi.
+   Zero geometry distortion, zero pseudo-element collisions, 1-to-1 parity.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. DESIGN TOKENS (Obsidian Cyber Frames x Editorial Manga Paper)
+   -------------------------------------------------------------------------- */
+html[data-theme="neomanga"] {
+  --nm-obsidian: #08080e;
+  --nm-obsidian-2: #0f0f17;
+  --nm-paper: #f4efe6;
+  --nm-paper-alt: #ebe3d5;
+  --nm-ink: #111116;
+  --nm-ink-soft: #272733;
+  --nm-crimson: #e11d48;
+  --nm-cyan: #00e5ff;
+  --nm-cyan-ink: #0284c7;
+  --nm-amber-ink: #b45309;
+  --nm-halftone: radial-gradient(rgba(17, 17, 22, 0.11) 1px, transparent 1px);
+  --nm-halftone-dark: radial-gradient(rgba(244, 239, 230, 0.055) 1px, transparent 1px);
+  --nm-offset-dark: 4px 4px 0 #111116, 7px 7px 0 var(--card-accent, #e11d48);
+  --nm-offset-paper: 4px 4px 0 var(--nm-crimson), 7px 7px 0 var(--nm-cyan);
+
+  /* Override shared ui-core tokens */
+  --bg-base: #08080e;
+  --bg-elevated: #0f0f17;
+  --bg-surface: #14141f;
+  --bg-surface-hover: #1d1d2d;
+  --bg-glass: rgba(10, 10, 16, 0.92);
+
+  --border-subtle: rgba(244, 239, 230, 0.14);
+  --border-strong: rgba(244, 239, 230, 0.28);
+  --border-crimson: rgba(225, 29, 72, 0.68);
+  --border-cyan: rgba(0, 229, 255, 0.56);
+
+  --text-primary: #f8f9fc;
+  --text-secondary: #c2c6d9;
+  --text-muted: #8b90aa;
+
+  --accent-red: #e11d48;
+  --accent-red-bright: #ff2a55;
+  --accent-red-hover: #be123c;
+  --accent-red-soft: rgba(225, 29, 72, 0.18);
+  --accent-red-glow: rgba(225, 29, 72, 0.45);
+
+  --accent-cyan: #00e5ff;
+  --accent-cyan-soft: rgba(0, 229, 255, 0.14);
+  --accent-cyan-glow: rgba(0, 229, 255, 0.36);
+
+  --skin-scanline-opacity: 0.12;
+  --skin-btn-bg: linear-gradient(135deg, #e11d48 0%, #ff2a55 100%);
+  --dsa-bg-url: url("../assets/bgs_22/BG_Style_02_Manga_BW_v1.webp");
+  --skin-hero-bg:
+    radial-gradient(ellipse 75% 58% at 78% 24%, rgba(225, 29, 72, 0.24), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 14% 80%, rgba(0, 229, 255, 0.13), transparent 62%),
+    linear-gradient(180deg, rgba(8, 8, 14, 0.84) 0%, rgba(8, 8, 14, 0.96) 100%);
+
+  /* 3D / Shader & Dock hooks */
+  --holo-blend: screen;
+  --btn-3d-edge: #111116;
+  --btn-3d-glow: rgba(225, 29, 72, 0.35);
+  --dock-bg: rgba(17, 17, 22, 0.94);
+  --dock-border: #f4efe6;
+  --banner-scrim: linear-gradient(162deg, rgba(8, 8, 14, 0.46) 0%, rgba(8, 8, 14, 0.92) 78%);
+}
+
+/* --------------------------------------------------------------------------
+   2. GLOBAL BASE, SCROLLBAR, SELECTION & MANGA TOAST
+   -------------------------------------------------------------------------- */
+html[data-theme="neomanga"] body {
+  background-color: var(--nm-obsidian);
+  background-image: var(--nm-halftone-dark);
+  background-size: 22px 22px;
+  color: var(--text-primary);
+}
+
+html[data-theme="neomanga"] ::selection {
+  background: var(--nm-crimson);
+  color: var(--nm-paper);
+}
+
+html[data-theme="neomanga"] ::-webkit-scrollbar-track {
+  background: var(--nm-obsidian);
+}
+
+html[data-theme="neomanga"] ::-webkit-scrollbar-thumb {
+  background: #2b2b3d;
+  border-radius: 3px;
+}
+
+html[data-theme="neomanga"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .glitch-heading {
+  text-shadow:
+    -2px 0 rgba(225, 29, 72, 0.72),
+    2px 0 rgba(0, 229, 255, 0.62),
+    3px 3px 0 rgba(17, 17, 22, 0.85);
+}
+
+html[data-theme="neomanga"] .cyber-card::after {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--nm-crimson) 0%,
+    var(--card-accent, var(--nm-crimson)) 55%,
+    var(--nm-cyan) 100%
+  );
+  opacity: 0.85;
+}
+
+/* Manga Speech-Banner Toast */
+html[data-theme="neomanga"] .dsa-toast {
+  background: var(--nm-paper);
+  color: var(--nm-ink);
+  border: 2px solid var(--nm-ink);
+  box-shadow: 4px 4px 0 var(--nm-crimson);
+  font-weight: 700;
+}
+
+/* Tactile Buttons in Neo-Manga */
+html[data-theme="neomanga"] .btn-primary {
+  background: var(--skin-btn-bg);
+  color: #ffffff;
+  border: 2px solid var(--nm-ink);
+  box-shadow: 3px 3px 0 var(--nm-ink), 0 8px 20px -6px var(--accent-red-glow);
+}
+
+html[data-theme="neomanga"] .btn-primary:hover {
+  box-shadow: 4px 4px 0 var(--nm-cyan), 0 12px 26px -6px var(--accent-red-glow);
+}
+
+html[data-theme="neomanga"] .btn-cyber {
+  background: rgba(17, 17, 22, 0.92);
+  color: var(--nm-paper);
+  border: 2px solid var(--nm-crimson);
+  box-shadow: 3px 3px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .btn-cyber:hover {
+  background: var(--nm-crimson);
+  color: #ffffff;
+  box-shadow: 4px 4px 0 var(--nm-cyan);
+}
+
+/* Optional Panel Badge Helper (non-colliding with .cyber-card) */
+html[data-theme="neomanga"] [data-panel-badge]::before {
+  content: attr(data-panel-badge);
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--nm-ink);
+  color: var(--nm-paper);
+  border: 1px solid var(--nm-crimson);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  vertical-align: middle;
+}
+
+/* --------------------------------------------------------------------------
+   3. HEADER, DESKTOP NAV, MOBILE BOTTOM NAV & FOOTER (Obsidian Cyber Chrome)
+   -------------------------------------------------------------------------- */
+html[data-theme="neomanga"] .site-header {
+  background: rgba(8, 8, 14, 0.92);
+  border-bottom: 2px solid var(--nm-ink);
+  box-shadow: 0 2px 0 var(--nm-crimson), 0 8px 26px rgba(0, 0, 0, 0.58);
+}
+
+html[data-theme="neomanga"] .site-header::after {
+  height: 2px;
+  bottom: -2px;
+  background: linear-gradient(90deg, var(--nm-crimson) 0%, var(--nm-cyan) 50%, var(--nm-crimson) 100%);
+  opacity: 0.9;
+}
+
+html[data-theme="neomanga"] .brand-tag {
+  background: var(--nm-paper);
+  color: var(--nm-ink);
+  border: 1.5px solid var(--nm-ink);
+  box-shadow: 2px 2px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .desktop-nav a.is-active {
+  color: var(--nm-paper);
+  background: rgba(225, 29, 72, 0.22);
+  border: 1.5px solid var(--nm-crimson);
+  box-shadow: 2px 2px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .icon-action-btn {
+  background: var(--nm-obsidian-2);
+  border: 1.5px solid rgba(244, 239, 230, 0.28);
+  color: var(--nm-paper);
+}
+
+html[data-theme="neomanga"] .icon-action-btn:hover {
+  border-color: var(--nm-crimson);
+  box-shadow: 2px 2px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .staff-quick-bar {
+  background: linear-gradient(90deg, rgba(225, 29, 72, 0.18), rgba(11, 11, 18, 0.96) 45%, rgba(0, 229, 255, 0.12));
+  border-bottom: 2px solid var(--nm-ink);
+  box-shadow: 0 2px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .mobile-bottom-nav {
+  background: rgba(8, 8, 14, 0.96);
+  border-top: 2px solid var(--nm-crimson);
+  box-shadow: 0 -2px 0 var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .mobile-nav-item.is-active,
+html[data-theme="neomanga"] .mobile-nav-item:hover {
+  color: var(--nm-crimson);
+  text-shadow: 0 0 10px rgba(225, 29, 72, 0.45);
+}
+
+html[data-theme="neomanga"] .site-footer {
+  background: var(--nm-obsidian-2);
+  border-top: 2px solid var(--nm-ink);
+  box-shadow: inset 0 2px 0 var(--nm-crimson);
+  color: var(--text-secondary);
+}
+
+html[data-theme="neomanga"] .site-footer-links a:hover {
+  color: var(--nm-crimson);
+}
+
+/* --------------------------------------------------------------------------
+   4. HERO, VEX STAGE, SPEECH BALLOON & MARQUEE (Obsidian Cyber Blocks)
+   -------------------------------------------------------------------------- */
+html[data-theme="neomanga"] .hero,
+html[data-theme="neomanga"] .ws-hero,
+html[data-theme="neomanga"] .about-hero {
+  background-color: var(--nm-obsidian);
+  background-image:
+    var(--skin-hero-bg),
+    var(--dsa-bg-url);
+  background-size: cover, cover;
+  background-position: center, center;
+  border-bottom: 2px solid var(--nm-ink);
+  box-shadow: 0 2px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .hero-grid-bg {
+  background-image:
+    linear-gradient(rgba(225, 29, 72, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.06) 1px, transparent 1px);
+}
+
+html[data-theme="neomanga"] .hero-hud-badge {
+  background: var(--nm-paper);
+  color: var(--nm-ink);
+  border: 2px solid var(--nm-ink);
+  box-shadow: 3px 3px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .hero-stage.hud-corners {
+  background:
+    radial-gradient(circle at 50% 40%, rgba(225, 29, 72, 0.2), rgba(8, 8, 14, 0.96) 68%);
+  border: 2px solid var(--nm-paper);
+  box-shadow: 5px 5px 0 var(--nm-crimson), 8px 8px 0 var(--nm-cyan);
+}
+
+html[data-theme="neomanga"] .vex-speech-bubble {
+  background: var(--nm-paper);
+  color: var(--nm-ink);
+  border: 2px solid var(--nm-ink);
+  border-left: 5px solid var(--nm-crimson);
+  box-shadow: 3px 3px 0 var(--nm-crimson);
+  font-weight: 600;
+}
+
+html[data-theme="neomanga"] .vex-speech-bubble:hover {
+  background: #ffffff;
+  color: var(--nm-ink);
+  border-color: var(--nm-ink);
+  border-left-color: var(--nm-crimson);
+  box-shadow: 4px 4px 0 var(--nm-cyan);
+}
+
+html[data-theme="neomanga"] .vex-speech-bubble .speech-tag {
+  color: #be123c;
+  font-weight: 800;
+}
+
+html[data-theme="neomanga"] .mascot-stage-showcase {
+  border: none;
+}
+
+html[data-theme="neomanga"] .cyber-marquee {
+  background: var(--nm-ink);
+  border-top: 2px solid var(--nm-crimson);
+  border-bottom: 2px solid var(--nm-cyan);
+  color: var(--nm-paper);
+}
+
+html[data-theme="neomanga"] .cyber-marquee .marquee-track {
+  color: var(--nm-paper);
+}
+
+html[data-theme="neomanga"] .cyber-marquee .m-dot {
+  color: var(--nm-crimson);
+}
+
+/* --------------------------------------------------------------------------
+   5. PORTAL SECTION (.portal-section): Warm Paper + Dark Cyber Frames
+   -------------------------------------------------------------------------- */
+html[data-theme="neomanga"] .portal-section {
+  position: relative;
+  background-color: var(--nm-paper);
+  background-image: var(--nm-halftone);
+  background-size: 10px 10px;
+  border-top: 2px solid var(--nm-ink);
+  border-bottom: 2px solid var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .portal-section::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  width: 180px;
+  height: 180px;
+  background: url("../assets/brand/stamp_manga_ink.webp") center / contain no-repeat;
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-theme="neomanga"] .portal-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="neomanga"] .portal-section .section-title {
+  color: var(--nm-ink);
+  text-shadow: 2px 2px 0 rgba(225, 29, 72, 0.18);
+}
+
+html[data-theme="neomanga"] .portal-section .section-kicker {
+  color: #be123c;
+}
+
+html[data-theme="neomanga"] .portal-section .section-kicker::before {
+  color: var(--nm-cyan-ink);
+}
+
+html[data-theme="neomanga"] .portal-section .section-head .btn-secondary,
+html[data-theme="neomanga"] .portal-section .section-head .btn-ghost {
+  background: #fffdf8;
+  color: var(--nm-ink);
+  border: 2px solid var(--nm-ink);
+  box-shadow: 3px 3px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .portal-section .section-head .btn-secondary:hover,
+html[data-theme="neomanga"] .portal-section .section-head .btn-ghost:hover {
+  background: var(--nm-ink);
+  color: var(--nm-paper);
+  box-shadow: 4px 4px 0 var(--nm-cyan);
+}
+
+/* Portal Banners STAY Obsidian Dark ("CYBER FRAME") inside the paper section */
+html[data-theme="neomanga"] .portal-banner.cyber-card {
+  background-color: #0b0b13;
+  color: var(--text-primary);
+  border: 2px solid var(--nm-ink);
+  box-shadow: var(--nm-offset-dark);
+}
+
+html[data-theme="neomanga"] .portal-banner.cyber-card h3 {
+  color: #ffffff;
+}
+
+html[data-theme="neomanga"] .portal-banner.cyber-card p {
+  color: #d4d7e6;
+}
+
+html[data-theme="neomanga"] .portal-banner.cyber-card:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--nm-ink);
+  box-shadow: 6px 6px 0 var(--nm-ink), 10px 10px 0 var(--card-accent, var(--nm-crimson));
+}
+
+html[data-theme="neomanga"] .portal-banner .banner-pill {
+  background: rgba(8, 8, 14, 0.86);
+  color: var(--nm-paper);
+  border: 1.5px solid color-mix(in srgb, var(--card-accent, var(--nm-crimson)) 75%, #ffffff);
+}
+
+html[data-theme="neomanga"] .portal-banner .banner-index {
+  color: rgba(244, 239, 230, 0.72);
+}
+
+html[data-theme="neomanga"] .portal-banner .banner-index::before {
+  content: "";
+  color: var(--card-accent, var(--nm-crimson));
+}
+
+html[data-theme="neomanga"] .portal-banner.banner-21plus {
+  --card-accent: #ff2a55;
+  border-color: var(--nm-ink);
+}
+
+/* --------------------------------------------------------------------------
+   6. GATEWAYS SECTION (.gateways-section): Obsidian Grid + Paper Manga Panels
+   -------------------------------------------------------------------------- */
+html[data-theme="neomanga"] .gateways-section {
+  position: relative;
+  background-color: var(--nm-obsidian);
+  background-image: var(--nm-halftone-dark);
+  background-size: 20px 20px;
+}
+
+html[data-theme="neomanga"] .gateways-section::before {
+  content: "";
+  position: absolute;
+  bottom: 20px;
+  left: 24px;
+  width: 170px;
+  height: 170px;
+  background: url("../assets/brand/stamp_manga_white.webp") center / contain no-repeat;
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-theme="neomanga"] .gateways-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="neomanga"] .gateways-section .section-title {
+  color: #f8f9fc;
+}
+
+html[data-theme="neomanga"] .gateways-section .section-kicker {
+  color: var(--accent-red-bright);
+}
+
+html[data-theme="neomanga"] .gateways-section .section-kicker::before {
+  color: var(--nm-cyan);
+}
+
+/* Gateway Cards become Warm Manga Paper ("MANGA PANEL") */
+html[data-theme="neomanga"] .gateway-card.cyber-card {
+  background: var(--nm-paper);
+  color: var(--nm-ink);
+  border: 2px solid var(--nm-ink);
+  box-shadow: var(--nm-offset-paper);
+}
+
+html[data-theme="neomanga"] .gateway-card.cyber-card:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--nm-ink);
+  box-shadow: 6px 6px 0 var(--nm-crimson), 10px 10px 0 var(--nm-cyan);
+}
+
+html[data-theme="neomanga"] .gateway-card .gw-visual {
+  background: radial-gradient(circle at center, color-mix(in srgb, var(--card-accent, #e11d48) 20%, transparent), #0a0a12 74%);
+  border: 2px solid var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .gateway-card .gw-body h3 {
+  color: var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .gateway-card .gw-body p {
+  color: var(--nm-ink-soft);
+}
+
+html[data-theme="neomanga"] .gateway-card .gw-tag {
+  color: #be123c;
+}
+
+html[data-theme="neomanga"] .gateway-card.gw-workshop .gw-tag {
+  color: var(--nm-amber-ink);
+}
+
+html[data-theme="neomanga"] .gateway-card.gw-cabinet .gw-tag,
+html[data-theme="neomanga"] .gateway-card.gw-blog .gw-tag {
+  color: var(--nm-cyan-ink);
+}
+
+html[data-theme="neomanga"] .gateway-card .gw-tag::before {
+  content: "";
+  color: var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .gateway-card .banner-cta {
+  color: var(--nm-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--nm-crimson);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Home Showcase Cards (P24) */
+html[data-theme="neomanga"] .dsa-home-showcase .dsa-vex-post-card {
+  background: var(--nm-paper);
+  color: var(--nm-ink);
+  border: 2px solid var(--nm-ink);
+  box-shadow: var(--nm-offset-paper);
+}
+
+html[data-theme="neomanga"] .dsa-home-showcase .dsa-vex-post-card h3,
+html[data-theme="neomanga"] .dsa-home-showcase .dsa-vex-post-card p {
+  color: var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .dsa-home-showcase .dsa-mini3d-card {
+  background: var(--nm-obsidian-2);
+  color: var(--text-primary);
+  border: 2px solid var(--nm-paper);
+  box-shadow: 5px 5px 0 var(--nm-crimson), 8px 8px 0 var(--nm-cyan);
+}
+
+/* --------------------------------------------------------------------------
+   7. CATALOG PAGE (catalog/index.html)
+   -------------------------------------------------------------------------- */
+html[data-theme="neomanga"] .catalog-sidebar,
+html[data-theme="neomanga"] .toolbar {
+  background-color: var(--nm-paper);
+  background-image: var(--nm-halftone);
+  background-size: 10px 10px;
+  color: var(--nm-ink);
+  border: 2px solid var(--nm-ink);
+  box-shadow: 4px 4px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .catalog-sidebar .sidebar-header {
+  border-bottom: 2px solid var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .catalog-sidebar .sidebar-header h3,
+html[data-theme="neomanga"] .catalog-sidebar .sub-menu-item {
+  color: var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .catalog-sidebar .close-sidebar,
+html[data-theme="neomanga"] .catalog-sidebar .menu-item,
+html[data-theme="neomanga"] .catalog-sidebar .category-header {
+  background: #fffdf8;
+  color: var(--nm-ink);
+  border: 1.5px solid var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .catalog-sidebar .menu-item:hover,
+html[data-theme="neomanga"] .catalog-sidebar .menu-item.active,
+html[data-theme="neomanga"] .catalog-sidebar .category-header:hover,
+html[data-theme="neomanga"] .catalog-sidebar .category-header.active {
+  background: var(--nm-ink);
+  color: var(--nm-paper);
+  border-color: var(--nm-ink);
+  box-shadow: 2px 2px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .catalog-sidebar .sub-menu-item:hover {
+  background: rgba(17, 17, 22, 0.08);
+  color: var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .catalog-sidebar .sub-menu-item.active {
+  color: #be123c;
+}
+
+html[data-theme="neomanga"] .toolbar #search-input,
+html[data-theme="neomanga"] .toolbar .sort-select,
+html[data-theme="neomanga"] .toolbar .btn-ghost,
+html[data-theme="neomanga"] .toolbar .btn-secondary {
+  background: #fffdf8;
+  color: var(--nm-ink);
+  border: 2px solid var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .toolbar #search-input::placeholder {
+  color: #525263;
+}
+
+html[data-theme="neomanga"] .toolbar #search-input:focus {
+  border-color: var(--nm-crimson);
+  box-shadow: 3px 3px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .toolbar .search-icon {
+  color: var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .results-counter {
+  background: var(--nm-paper);
+  color: var(--nm-ink);
+  border: 2px solid var(--nm-ink);
+  box-shadow: 2px 2px 0 var(--nm-crimson);
+  font-weight: 700;
+}
+
+html[data-theme="neomanga"] .chip {
+  background: #fffdf8;
+  color: var(--nm-ink);
+  border: 1.5px solid var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .chip:hover {
+  background: var(--nm-paper-alt);
+  color: var(--nm-ink);
+  border-color: var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .chip.is-active {
+  background: var(--nm-ink);
+  color: var(--nm-paper);
+  border-color: var(--nm-ink);
+  box-shadow: 3px 3px 0 var(--nm-crimson);
+}
+
+/* Alternating Obsidian & Paper Product Cards */
+html[data-theme="neomanga"] .product-card {
+  border: 2px solid var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .product-card:nth-child(odd) {
+  background: #0c0c14;
+  color: var(--text-primary);
+  box-shadow: 4px 4px 0 var(--card-accent, var(--nm-crimson));
+}
+
+html[data-theme="neomanga"] .product-card:nth-child(even) {
+  background: var(--nm-paper);
+  color: var(--nm-ink);
+  box-shadow: 4px 4px 0 var(--nm-ink), 7px 7px 0 var(--card-accent, var(--nm-crimson));
+}
+
+html[data-theme="neomanga"] .product-card:nth-child(even) .product-title,
+html[data-theme="neomanga"] .product-card:nth-child(even) .product-price {
+  color: var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .product-card:nth-child(even) .product-desc {
+  color: var(--nm-ink-soft);
+}
+
+html[data-theme="neomanga"] .product-card:nth-child(even) .btn-add-to-cart {
+  background: var(--nm-ink);
+  color: var(--nm-paper);
+  border: 1.5px solid var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .product-card:nth-child(even) .btn-add-to-cart:hover {
+  background: var(--nm-crimson);
+  border-color: var(--nm-crimson);
+  color: #ffffff;
+}
+
+html[data-theme="neomanga"] .product-card .card-img-wrapper {
+  background: #0a0a12;
+  border-bottom: 2px solid var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .floating-sidebar-btn {
+  background: var(--nm-ink);
+  color: var(--nm-paper);
+  border: 2px solid var(--nm-crimson);
+  border-left: none;
+  box-shadow: 3px 3px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .floating-sidebar-btn .floating-tab-label {
+  color: var(--nm-paper);
+}
+
+html[data-theme="neomanga"] .qv-dialog,
+html[data-theme="neomanga"] .cart-drawer-content {
+  background: var(--nm-obsidian-2);
+  color: var(--text-primary);
+  border: 2px solid var(--nm-paper);
+  box-shadow: 6px 6px 0 var(--nm-crimson), 10px 10px 0 var(--nm-cyan);
+}
+
+html[data-theme="neomanga"] .dsa-rubric-banner,
+html[data-theme="neomanga"] .dsa-21plus-shelf {
+  border: 2px solid var(--nm-paper);
+  box-shadow: 4px 4px 0 var(--nm-crimson);
+}
+
+/* --------------------------------------------------------------------------
+   8. WORKSHOP (workshop/) & ABOUT (about/) ALTERNATING SECTIONS + 3D CARD
+   -------------------------------------------------------------------------- */
+html[data-theme="neomanga"] .ws-alt,
+html[data-theme="neomanga"] .about-alt {
+  background-color: var(--nm-paper);
+  background-image: var(--nm-halftone);
+  background-size: 10px 10px;
+  color: var(--nm-ink);
+  border-top: 2px solid var(--nm-ink);
+  border-bottom: 2px solid var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .ws-alt .section-title,
+html[data-theme="neomanga"] .about-alt .section-title,
+html[data-theme="neomanga"] .ws-alt h2,
+html[data-theme="neomanga"] .about-alt h2 {
+  color: var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .ws-alt .section-kicker,
+html[data-theme="neomanga"] .about-alt .section-kicker {
+  color: #be123c;
+}
+
+html[data-theme="neomanga"] .ws-alt .section-kicker::before,
+html[data-theme="neomanga"] .about-alt .section-kicker::before {
+  color: var(--nm-cyan-ink);
+}
+
+/* Dark Cyber Frames on Paper Alt Sections */
+html[data-theme="neomanga"] .ws-alt .cyber-card,
+html[data-theme="neomanga"] .about-alt .cyber-card {
+  background: #0c0c14;
+  color: var(--text-primary);
+  border: 2px solid var(--nm-ink);
+  box-shadow: var(--nm-offset-dark);
+}
+
+/* Paper Manga Panels on Dark Primary Sections (About info cards stay paper; Workshop 2K photo cards stay crisp dark cyber!) */
+html[data-theme="neomanga"] .about-section:not(.about-alt) .info-card.cyber-card {
+  background: var(--nm-paper);
+  color: var(--nm-ink);
+  border: 2px solid var(--nm-ink);
+  box-shadow: var(--nm-offset-paper);
+}
+
+html[data-theme="neomanga"] .ws-section:not(.ws-alt) .ws-service-card.cyber-card {
+  background: #0d0e16;
+  color: #f8f9fc;
+  border: 2px solid var(--nm-ink);
+  box-shadow: 5px 5px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .ws-section:not(.ws-alt) .ws-service-card h3 {
+  color: #f8f9fc;
+}
+
+html[data-theme="neomanga"] .ws-section:not(.ws-alt) .ws-service-card p {
+  color: #d2d7e6;
+}
+
+html[data-theme="neomanga"] .ws-section:not(.ws-alt) .ws-service-card .svc-num {
+  color: rgba(255, 255, 255, 0.22);
+}
+
+html[data-theme="neomanga"] .ws-section:not(.ws-alt) .ws-service-card .svc-tags span {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f8f9fc;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+html[data-theme="neomanga"] .about-section:not(.about-alt) .info-card h3 {
+  color: var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .about-section:not(.about-alt) .info-card p {
+  color: var(--nm-ink-soft);
+}
+
+html[data-theme="neomanga"] .about-section:not(.about-alt) .info-card .pill-mini {
+  background: #fffdf8;
+  color: var(--nm-ink);
+  border: 1.5px solid var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .about-section:not(.about-alt) .info-card .info-link {
+  color: #be123c;
+}
+
+html[data-theme="neomanga"] .ws-hero-art {
+  border: 2px solid var(--nm-paper);
+  box-shadow: 5px 5px 0 var(--nm-crimson), 8px 8px 0 var(--nm-cyan);
+}
+
+html[data-theme="neomanga"] .card-3d-face {
+  border: 2px solid var(--nm-paper);
+  box-shadow: 5px 5px 0 var(--nm-crimson), 8px 8px 0 var(--nm-cyan);
+}
+
+html[data-theme="neomanga"] .mascot-dossier {
+  border: 2px solid var(--nm-paper);
+  box-shadow: 5px 5px 0 var(--nm-crimson), 8px 8px 0 var(--nm-cyan);
+}
+
+/* --------------------------------------------------------------------------
+   9. CABINET (cabinet/), OWNER BRIEF (owner-brief/), BLOG (blog/) & STICKERS (stickers/)
+   -------------------------------------------------------------------------- */
+/* Cabinet */
+html[data-theme="neomanga"] .cabinet-sidebar {
+  background-color: var(--nm-paper);
+  background-image: var(--nm-halftone);
+  background-size: 10px 10px;
+  color: var(--nm-ink);
+  border: 2px solid var(--nm-ink);
+  box-shadow: 4px 4px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .cabinet-sidebar .user-summary-card {
+  border-bottom: 2px solid var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .cabinet-sidebar .user-summary-meta strong {
+  color: var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .cabinet-sidebar .user-summary-meta small,
+html[data-theme="neomanga"] .cabinet-sidebar .cab-nav-divider {
+  color: var(--nm-ink-soft);
+}
+
+html[data-theme="neomanga"] .cabinet-sidebar .role-badge {
+  background: var(--nm-ink);
+  color: var(--nm-paper);
+  border-color: var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .cabinet-sidebar .cab-tab-btn {
+  color: var(--nm-ink);
+  border: 1.5px solid transparent;
+}
+
+html[data-theme="neomanga"] .cabinet-sidebar .cab-tab-btn:hover {
+  background: #fffdf8;
+  color: var(--nm-ink);
+  border-color: var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .cabinet-sidebar .cab-tab-btn.is-active {
+  background: var(--nm-ink);
+  color: var(--nm-paper);
+  border-color: var(--nm-ink);
+  box-shadow: 3px 3px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .cabinet-sidebar .cab-tab-btn.is-active i {
+  color: var(--nm-cyan);
+}
+
+html[data-theme="neomanga"] .panel-card,
+html[data-theme="neomanga"] .auth-card {
+  background: var(--nm-obsidian-2);
+  color: var(--text-primary);
+  border: 2px solid var(--nm-paper);
+  border-top: 3px solid var(--nm-crimson);
+  box-shadow: 5px 5px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .demo-role-btn {
+  border: 1.5px solid rgba(244, 239, 230, 0.35);
+  box-shadow: 3px 3px 0 var(--nm-crimson);
+}
+
+/* Owner Brief */
+html[data-theme="neomanga"] .brief-hero,
+html[data-theme="neomanga"] .brief-submit-card {
+  background: var(--nm-obsidian-2);
+  border: 2px solid var(--nm-paper);
+  box-shadow: 5px 5px 0 var(--nm-crimson), 8px 8px 0 var(--nm-cyan);
+}
+
+html[data-theme="neomanga"] .brief-card:nth-child(odd) {
+  background-color: var(--nm-paper);
+  background-image: var(--nm-halftone);
+  background-size: 10px 10px;
+  color: var(--nm-ink);
+  border: 2px solid var(--nm-ink);
+  border-left: 5px solid var(--nm-crimson);
+  box-shadow: 4px 4px 0 var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .brief-card:nth-child(odd) .brief-card-num {
+  color: #be123c;
+}
+
+html[data-theme="neomanga"] .brief-card:nth-child(odd) h2,
+html[data-theme="neomanga"] .brief-card:nth-child(odd) .q-label,
+html[data-theme="neomanga"] .brief-card:nth-child(odd) .roster-row-num {
+  color: var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .brief-card:nth-child(odd) .brief-desc {
+  color: var(--nm-ink-soft);
+}
+
+html[data-theme="neomanga"] .brief-card:nth-child(odd) .choice-pill,
+html[data-theme="neomanga"] .brief-card:nth-child(odd) .roster-row,
+html[data-theme="neomanga"] .brief-card:nth-child(odd) input[type="text"],
+html[data-theme="neomanga"] .brief-card:nth-child(odd) textarea,
+html[data-theme="neomanga"] .brief-card:nth-child(odd) select {
+  background: #fffdf8;
+  color: var(--nm-ink);
+  border: 1.5px solid var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .brief-card:nth-child(odd) .choice-pill:has(input:checked) {
+  background: var(--nm-ink);
+  color: var(--nm-paper);
+  border-color: var(--nm-crimson);
+  box-shadow: 2px 2px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .brief-card:nth-child(even) {
+  background: var(--nm-obsidian-2);
+  color: var(--text-primary);
+  border: 2px solid var(--nm-paper);
+  border-left: 5px solid var(--nm-cyan);
+  box-shadow: 4px 4px 0 var(--nm-crimson);
+}
+
+/* Blog & Post Studio (blog/) */
+html[data-theme="neomanga"] .blog-hero-card,
+html[data-theme="neomanga"] #studio-cover-stage {
+  background: var(--nm-obsidian-2);
+  border: 2px solid var(--nm-paper);
+  box-shadow: 5px 5px 0 var(--nm-crimson), 8px 8px 0 var(--nm-cyan);
+}
+
+html[data-theme="neomanga"] #vex-post-studio .panel-card,
+html[data-theme="neomanga"] .radar-card.cyber-card:nth-child(even),
+html[data-theme="neomanga"] .event-card.cyber-card:nth-child(odd),
+html[data-theme="neomanga"] .blog-post-card:nth-child(even) {
+  background: var(--nm-paper);
+  color: var(--nm-ink);
+  border: 2px solid var(--nm-ink);
+  box-shadow: var(--nm-offset-paper);
+}
+
+html[data-theme="neomanga"] #vex-post-studio .panel-card h2,
+html[data-theme="neomanga"] #vex-post-studio .panel-card h3,
+html[data-theme="neomanga"] #vex-post-studio .panel-card label,
+html[data-theme="neomanga"] .radar-card.cyber-card:nth-child(even) h3,
+html[data-theme="neomanga"] .event-card.cyber-card:nth-child(odd) h3,
+html[data-theme="neomanga"] .blog-post-card:nth-child(even) h3 {
+  color: var(--nm-ink);
+}
+
+html[data-theme="neomanga"] #vex-post-studio .panel-card p,
+html[data-theme="neomanga"] .radar-card.cyber-card:nth-child(even) p,
+html[data-theme="neomanga"] .event-card.cyber-card:nth-child(odd) p,
+html[data-theme="neomanga"] .blog-post-card:nth-child(even) p {
+  color: var(--nm-ink-soft);
+}
+
+html[data-theme="neomanga"] .radar-card.cyber-card:nth-child(odd),
+html[data-theme="neomanga"] .event-card.cyber-card:nth-child(even),
+html[data-theme="neomanga"] .blog-post-card:nth-child(odd) {
+  background: #0c0c14;
+  color: var(--text-primary);
+  border: 2px solid var(--nm-paper);
+  box-shadow: var(--nm-offset-dark);
+}
+
+html[data-theme="neomanga"] #studio-rubric-tabs .chip.is-active,
+html[data-theme="neomanga"] #radar-filters .chip.is-active,
+html[data-theme="neomanga"] #events-filters .chip.is-active {
+  background: var(--nm-ink);
+  color: var(--nm-paper);
+  border-color: var(--nm-ink);
+  box-shadow: 2px 2px 0 var(--nm-crimson);
+}
+
+/* Stickers Studio (stickers/) */
+html[data-theme="neomanga"] #stk-hero,
+html[data-theme="neomanga"] #stk-qa-stage {
+  background: var(--nm-obsidian-2);
+  border: 2px solid var(--nm-paper);
+  box-shadow: 5px 5px 0 var(--nm-crimson), 8px 8px 0 var(--nm-cyan);
+}
+
+html[data-theme="neomanga"] .stk-toolbar {
+  background-color: var(--nm-paper);
+  background-image: var(--nm-halftone);
+  background-size: 10px 10px;
+  color: var(--nm-ink);
+  border: 2px solid var(--nm-ink);
+  box-shadow: 4px 4px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .stk-toolbar #stk-search,
+html[data-theme="neomanga"] .stk-toolbar .sticker-filter-select,
+html[data-theme="neomanga"] .stk-toolbar #stk-style-select {
+  background: #fffdf8;
+  color: var(--nm-ink);
+  border: 2px solid var(--nm-ink);
+}
+
+html[data-theme="neomanga"] .stk-toolbar #stk-count {
+  background: #141418;
+  color: #f8f9fc;
+  border-color: #141418;
+  font-weight: 700;
+}
+
+html[data-theme="neomanga"] .stk-card.cyber-card {
+  background: #0b0b13;
+  color: var(--text-primary);
+  border: 2px solid var(--nm-ink);
+  box-shadow: 3px 3px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .stk-card.cyber-card:hover {
+  border-color: var(--nm-paper);
+  box-shadow: 4px 4px 0 var(--nm-crimson), 7px 7px 0 var(--nm-cyan);
+}
+
+/* Control Dock (P01 / P06) */
+html[data-theme="neomanga"] .dsa-control-dock {
+  background: var(--nm-ink);
+  border: 2px solid var(--nm-paper);
+  box-shadow: 4px 4px 0 var(--nm-crimson);
+}
+
+html[data-theme="neomanga"] .dsa-dock-btn.is-active {
+  background: var(--nm-crimson);
+  color: #ffffff;
+  border-color: var(--nm-paper);
+}
+
+/* --------------------------------------------------------------------------
+   10. FX-CLEAN & PREFERS-REDUCED-MOTION OVERRIDES
+   -------------------------------------------------------------------------- */
+html[data-theme="neomanga"] body.fx-clean .hero-grid-bg,
+html[data-theme="neomanga"] body.fx-clean .cyber-scan-beam,
+html[data-theme="neomanga"] body.fx-clean .tg-orbit-ring {
+  animation: none !important;
+}
+
+html[data-theme="neomanga"] body.fx-clean .glitch-heading {
+  text-shadow: none;
+}
+
+html[data-theme="neomanga"] body.fx-clean .portal-banner.cyber-card,
+html[data-theme="neomanga"] body.fx-clean .gateway-card.cyber-card,
+html[data-theme="neomanga"] body.fx-clean .hero-stage.hud-corners,
+html[data-theme="neomanga"] body.fx-clean .product-card,
+html[data-theme="neomanga"] body.fx-clean .panel-card,
+html[data-theme="neomanga"] body.fx-clean .brief-card,
+html[data-theme="neomanga"] body.fx-clean .stk-card.cyber-card,
+html[data-theme="neomanga"] body.fx-clean .card-3d-face,
+html[data-theme="neomanga"] body.fx-clean .mascot-dossier,
+html[data-theme="neomanga"] body.fx-clean .vex-speech-bubble,
+html[data-theme="neomanga"] body.fx-clean .dsa-toast {
+  box-shadow: none;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+html[data-theme="neomanga"] body.fx-clean .portal-banner.cyber-card:hover,
+html[data-theme="neomanga"] body.fx-clean .gateway-card.cyber-card:hover,
+html[data-theme="neomanga"] body.fx-clean .product-card:hover,
+html[data-theme="neomanga"] body.fx-clean .stk-card.cyber-card:hover {
+  transform: none !important;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="neomanga"] .portal-banner.cyber-card:hover,
+  html[data-theme="neomanga"] .gateway-card.cyber-card:hover,
+  html[data-theme="neomanga"] .product-card:hover {
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. MOBILE 390px SAFE SHADOW CLAMPING & ZERO OVERFLOW
+   -------------------------------------------------------------------------- */
+@media (max-width: 600px) {
+  html[data-theme="neomanga"] .hero-stage.hud-corners,
+  html[data-theme="neomanga"] .portal-banner.cyber-card,
+  html[data-theme="neomanga"] .gateway-card.cyber-card,
+  html[data-theme="neomanga"] .product-card:nth-child(odd),
+  html[data-theme="neomanga"] .product-card:nth-child(even),
+  html[data-theme="neomanga"] .catalog-sidebar,
+  html[data-theme="neomanga"] .toolbar,
+  html[data-theme="neomanga"] .ws-alt .cyber-card,
+  html[data-theme="neomanga"] .about-alt .cyber-card,
+  html[data-theme="neomanga"] .ws-section:not(.ws-alt) .ws-service-card.cyber-card,
+  html[data-theme="neomanga"] .about-section:not(.about-alt) .info-card.cyber-card,
+  html[data-theme="neomanga"] .ws-hero-art,
+  html[data-theme="neomanga"] .card-3d-face,
+  html[data-theme="neomanga"] .mascot-dossier,
+  html[data-theme="neomanga"] .panel-card,
+  html[data-theme="neomanga"] .auth-card,
+  html[data-theme="neomanga"] .brief-hero,
+  html[data-theme="neomanga"] .brief-submit-card,
+  html[data-theme="neomanga"] .brief-card,
+  html[data-theme="neomanga"] .blog-hero-card,
+  html[data-theme="neomanga"] #studio-cover-stage,
+  html[data-theme="neomanga"] #stk-hero,
+  html[data-theme="neomanga"] #stk-qa-stage,
+  html[data-theme="neomanga"] .stk-toolbar,
+  html[data-theme="neomanga"] .stk-card.cyber-card,
+  html[data-theme="neomanga"] .qv-dialog {
+    box-shadow: 3px 3px 0 var(--card-accent, var(--nm-crimson));
+  }
+
+  html[data-theme="neomanga"] .portal-banner.cyber-card:hover,
+  html[data-theme="neomanga"] .gateway-card.cyber-card:hover {
+    transform: none;
+    box-shadow: 3px 3px 0 var(--card-accent, var(--nm-crimson));
+  }
+
+  html[data-theme="neomanga"] .portal-section::before,
+  html[data-theme="neomanga"] .gateways-section::before {
+    width: 112px;
+    height: 112px;
+    opacity: 0.045;
+  }
+
+  html[data-theme="neomanga"] .portal-banner .banner-index::before {
+    content: "";
+  }
+
+  html[data-theme="neomanga"] .gateway-card .gw-tag::before {
+    content: "";
+  }
+}

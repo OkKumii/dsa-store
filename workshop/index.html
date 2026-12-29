@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Майстерня DsA у Києві: художній розпис одягу, косплей-реквізит, маски Оні/Кіцуне, 3D-крафт SLA/DLP та персональні подарункові бокси під замовлення.">
+  <link rel="icon" type="image/png" href="../vex_logo_stylized.png">
+  <title>D&amp;A Store // Майстерня &amp; Кастомний Крафт</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../ui-core.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    window.DSA_BASE = '../';
+    window.DSA_PREVIEW_50_AGENTS = false;
+    if (localStorage.getItem('dsa_age_unlocked') === null) localStorage.setItem('dsa_age_unlocked', 'true');
+    window.DSA_AGE_UNLOCKED = localStorage.getItem('dsa_age_unlocked') !== 'false';
+    (function() {
+      var q = new URLSearchParams(location.search).get('theme');
+      var t = (q && ['obsidian','washi','neomanga'].indexOf(q) !== -1) ? q : (localStorage.getItem('dsa_theme') || 'obsidian');
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="../modules/01-skin-core.css">
+  <link rel="stylesheet" href="../modules/02-theme-washi.css">
+  <link rel="stylesheet" href="../modules/03-theme-neomanga.css">
+  <link rel="stylesheet" href="../modules/04-fx-3d-shaders.css">
+</head>
+<body>
+  <div class="glitch-overlay" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../index.html" class="brand-link">
+        <img src="../vex_logo_stylized.png" alt="D&amp;A Logo" class="brand-logo">
+        <span class="brand-name">D&amp;A <span>Workshop</span></span>
+        <span class="brand-tag">CRAFT LAB</span>
+      </a>
+
+      <nav aria-label="Основна навігація">
+        <ul class="desktop-nav">
+          <li><a href="../index.html">Головна</a></li>
+          <li><a href="../catalog/index.html">Каталог</a></li>
+          <li><a href="../workshop/index.html" class="is-active">Майстерня</a></li>
+          <li><a href="../blog/index.html">Блог</a></li>
+          <li><a href="../about/index.html">Про нас &amp; Візитка</a></li>
+          <li><a href="../cabinet/index.html">Кабінет TG</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-action-btn" data-fx-toggle aria-label="Перемкнути CRT-ефекти" title="Перемкнути CRT-лінії та глітч">
+          <i class="fas fa-tv"></i>
+        </button>
+        <a href="../catalog/index.html" data-smart-cart-link="../catalog/index.html" class="icon-action-btn" aria-label="Кошик">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-count-pill is-empty" data-cart-badge>0</span>
+        </a>
+        <div data-auth-slot data-cabinet-href="../cabinet/index.html"></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Workshop Hero -->
+    <section class="ws-hero">
+      <div class="page-container ws-hero-grid">
+        <div class="ws-hero-copy">
+          <span class="section-kicker">Індивідуальне виробництво // C2M</span>
+          <h1 class="ws-title">
+            <span class="glitch-heading" data-text="МАЙСТЕРНЯ D&amp;A">МАЙСТЕРНЯ D&amp;A</span>
+          </h1>
+          <p class="ws-lead">
+            Створюємо унікальні речі, яких немає у серійному продажі: художній розпис одягу й взуття, косплей-реквізит, готичні корони, авторський хендмейд, 3D-крафт та персональні фендом-бокси.
+          </p>
+          <div class="ws-cta-row">
+            <a href="#custom-order" class="btn btn-primary">
+              <i class="fas fa-wand-magic-sparkles"></i> Замовити кастом
+            </a>
+            <a href="../catalog/index.html?cat=handmade" class="btn btn-cyber">
+              <i class="fas fa-store"></i> Готовий хендмейд
+            </a>
+          </div>
+        </div>
+
+        <div class="ws-hero-art cyber-card hud-corners" data-tilt="4">
+          <span class="hud-ticks" aria-hidden="true"></span>
+          <div class="ws-manga-sheet">
+            <span class="ws-sheet-stamp">MANGA REF // VEX</span>
+            <img src="../vex_pose_jump.png" alt="Векс у майстерні DsA" class="ws-vex-img">
+          </div>
+          <div class="ws-art-caption">
+            <span>STUDIO // HANDMADE &amp; CUSTOM</span>
+            <strong>Кожна річ — із характером</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Core Craft Directions -->
+    <section class="ws-section">
+      <div class="page-container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-kicker">Що ми робимо</span>
+            <h2 class="section-title">Напрями крафту під замовлення</h2>
+          </div>
+        </div>
+
+        <div class="ws-services-grid">
+          <article class="ws-service-card cyber-card svc-paint" data-tilt="4" data-reveal>
+            <div class="svc-top">
+              <span class="svc-icon"><i class="fas fa-paint-brush"></i></span>
+              <span class="svc-num">01</span>
+            </div>
+            <h3>Художній розпис одягу</h3>
+            <p>Кастомний розпис кедів, джинсовок, худі та футболок професійними стійкими фарбами по тканині, які витримують носіння й прання.</p>
+            <div class="svc-tags"><span>Худі</span><span>Джинсовки</span><span>Взуття</span><span>Сумки</span></div>
+            <button type="button" class="btn btn-secondary btn-sm" data-pick-service="Художній розпис одягу">
+              Замовити розпис <i class="fas fa-arrow-down"></i>
+            </button>
+          </article>
+
+          <article class="ws-service-card cyber-card svc-cosplay" data-tilt="4" data-reveal data-reveal-delay="70">
+            <div class="svc-top">
+              <span class="svc-icon"><i class="fas fa-mask"></i></span>
+              <span class="svc-num">02</span>
+            </div>
+            <h3>Косплей &amp; Фестивальний реквізит</h3>
+            <p>Маски Оні та Кіцуне, готичні корони й ореоли (Halo Crown), плюшеві лапки, кото-шапки, вушка й аксесуари для фотосесій та сцени.</p>
+            <div class="svc-tags"><span>Маски</span><span>Halo Crown</span><span>Вушка</span><span>Сцена</span></div>
+            <button type="button" class="btn btn-secondary btn-sm" data-pick-service="Косплей-реквізит / Маска / Корона">
+              Замовити реквізит <i class="fas fa-arrow-down"></i>
+            </button>
+          </article>
+
+          <article class="ws-service-card cyber-card svc-3d" data-tilt="4" data-reveal data-reveal-delay="140">
+            <div class="svc-top">
+              <span class="svc-icon"><i class="fas fa-cube"></i></span>
+              <span class="svc-num">03</span>
+            </div>
+            <h3>3D-крафт &amp; Мініатюри НРІ</h3>
+            <p>Фотополімерний друк високої чіткості (SLA/DLP), шліфування та ручний розпис ексклюзивних фігурок і мініатюр під твого персонажа НРІ.</p>
+            <div class="svc-tags"><span>SLA/DLP</span><span>Мініатюри</span><span>Кастом-фігурки</span></div>
+            <button type="button" class="btn btn-secondary btn-sm" data-pick-service="3D-крафт / Мініатюра НРІ">
+              Замовити 3D-крафт <i class="fas fa-arrow-down"></i>
+            </button>
+          </article>
+
+          <article class="ws-service-card cyber-card svc-box" data-tilt="4" data-reveal data-reveal-delay="210">
+            <div class="svc-top">
+              <span class="svc-icon"><i class="fas fa-gift"></i></span>
+              <span class="svc-num">04</span>
+            </div>
+            <h3>Подарункові бокси &amp; Акрил</h3>
+            <p>Зберемо персональний аніме-бокс під будь-який тайтл та бюджет, або зробимо акриловий стенд, брелок чи принт за твоїм артом.</p>
+            <div class="svc-tags"><span>Фендом-бокс</span><span>Стенди</span><span>Брелоки</span></div>
+            <button type="button" class="btn btn-secondary btn-sm" data-pick-service="Подарунковий бокс / Акрил під замовлення">
+              Зібрати бокс <i class="fas fa-arrow-down"></i>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Step Pipeline -->
+    <section class="ws-section ws-alt">
+      <div class="page-container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-kicker">Процес</span>
+            <h2 class="section-title">Як народжується твій кастом</h2>
+          </div>
+        </div>
+
+        <div class="steps-grid" data-reveal>
+          <div class="step-card cyber-card">
+            <span class="step-num">01</span>
+            <h4>Ідея &amp; Референс</h4>
+            <p>Описуєш задум або кидаєш арт у Telegram — підбираємо матеріали, розмір і формат.</p>
+          </div>
+          <div class="step-card cyber-card">
+            <span class="step-num">02</span>
+            <h4>Узгодження &amp; Кошторис</h4>
+            <p>Називаємо точну ціну та термін виготовлення без прихованих сюрпризів.</p>
+          </div>
+          <div class="step-card cyber-card">
+            <span class="step-num">03</span>
+            <h4>Живий крафт</h4>
+            <p>Майстри DsA роблять твою річ вручну та скидають фото процесу (WIP).</p>
+          </div>
+          <div class="step-card cyber-card">
+            <span class="step-num">04</span>
+            <h4>Фото-чек &amp; Доставка</h4>
+            <p>Отримуєш фінальні фото, забираєш на «Даринку» або бронебійною посилкою НП.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Custom Order Form -->
+    <section class="ws-section" id="custom-order">
+      <div class="page-container ws-form-layout">
+        <div class="ws-form-info" data-reveal>
+          <span class="section-kicker">Прямий зв'язок із майстернею</span>
+          <h2 class="section-title">Оформити заявку на кастом</h2>
+          <p class="ws-lead">
+            Заповни 4 короткі поля — форма сформує чітке технічне завдання й одразу відкриє чат із <strong>@magazindsa</strong> (туди ж можна одразу прикріпити референси!).
+          </p>
+          <div class="status-banner status-banner-cyan" style="margin-top: 18px;">
+            <i class="fas fa-user-check" style="color: var(--accent-cyan); margin-top: 3px;"></i>
+            <div>
+              <strong>Ти майстер або крафтер студії DsA?</strong> Зайди в <a href="../cabinet/index.html?tab=workbench">Кабінет → Майстерня</a>, щоб додавати власні вироби прямо на вітрину!
+            </div>
+          </div>
+        </div>
+
+        <form class="cyber-card ws-order-form" id="workshop-form" data-reveal>
+          <div class="field-group">
+            <label for="ws-name">Твоє ім'я або @username</label>
+            <input type="text" id="ws-name" required placeholder="Наприклад: Олександр (@alex)">
+          </div>
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="ws-service">Напрям крафту</label>
+              <select id="ws-service">
+                <option value="Художній розпис одягу">Художній розпис одягу</option>
+                <option value="Косплей-реквізит / Маска / Корона">Косплей-реквізит / Маска / Корона</option>
+                <option value="3D-крафт / Мініатюра НРІ">3D-крафт / Мініатюра НРІ</option>
+                <option value="Подарунковий бокс / Акрил під замовлення">Подарунковий бокс / Акрил під замовлення</option>
+                <option value="Інша ідея кастому">Інша ідея кастому</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="ws-budget">Орієнтовний бюджет</label>
+              <select id="ws-budget">
+                <option value="До 800 грн">До 800 грн</option>
+                <option value="800 – 1800 грн" selected>800 – 1800 грн</option>
+                <option value="1800 – 3500 грн">1800 – 3500 грн</option>
+                <option value="3500+ грн (складний проєкт)">3500+ грн (складний проєкт)</option>
+                <option value="Потрібна оцінка майстра">Потрібна оцінка майстра</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="ws-desc">Опиши ідею, персонажа, тайтл або розмір</label>
+            <textarea id="ws-desc" rows="4" required placeholder="Наприклад: хочу розпис чорного худі (розмір L) із Джинкс з Arcane або подарунковий бокс по Frieren..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            <i class="fab fa-telegram-plane"></i> Надіслати заявку в @magazindsa
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-links">
+      <a href="../index.html">Головна</a>
+      <a href="../catalog/index.html">Каталог</a>
+      <a href="../about/index.html">Про нас &amp; Візитка</a>
+      <a href="../cabinet/index.html">Кабінет TG</a>
+      <a href="https://t.me/magazindsa" target="_blank" rel="noopener">@magazindsa</a>
+    </div>
+    <p>&copy; 2026 Аніме Магазин-майстерня D&amp;A · Київ, «Даринок» · Авторський крафт</p>
+  </footer>
+
+  <nav class="mobile-bottom-nav" aria-label="Мобільна навігація">
+    <a href="../index.html" class="mobile-nav-item"><i class="fas fa-house"></i><span>Головна</span></a>
+    <a href="../catalog/index.html" class="mobile-nav-item"><i class="fas fa-store"></i><span>Каталог</span></a>
+    <a href="index.html" class="mobile-nav-item is-active"><i class="fas fa-wand-magic-sparkles"></i><span>Майстерня</span></a>
+    <a href="../about/index.html" class="mobile-nav-item"><i class="fas fa-id-card"></i><span>Візитка</span></a>
+    <a href="../cabinet/index.html" class="mobile-nav-item"><i class="fas fa-user-shield"></i><span>Кабінет</span></a>
+  </nav>
+
+  <div class="dsa-toast" id="ws-toast"></div>
+
+  <script src="../site-config.js"></script>
+  <script src="../dsa-auth.js"></script>
+  <script src="../dsa-fx.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.getElementById("workshop-form");
+      const nameInput = document.getElementById("ws-name");
+      const svcSelect = document.getElementById("ws-service");
+      const budgetSelect = document.getElementById("ws-budget");
+      const descInput = document.getElementById("ws-desc");
+      const toast = document.getElementById("ws-toast");
+
+      const showToast = (msg) => {
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2500);
+      };
+
+      const prefill = () => {
+        const u = window.DSA_AUTH?.getUser();
+        if (u && nameInput && !nameInput.value.trim()) {
+          nameInput.value = u.username ? `${u.first_name} (@${u.username})` : u.first_name;
+        }
+      };
+      prefill();
+      window.addEventListener("dsa:auth-changed", prefill);
+
+      document.querySelectorAll("[data-pick-service]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-pick-service");
+          if (svcSelect && val) svcSelect.value = val;
+          document.getElementById("custom-order")?.scrollIntoView({ behavior: "smooth" });
+          descInput?.focus();
+        });
+      });
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = (nameInput?.value || "").trim();
+        const svc = svcSelect?.value || "Кастом";
+        const budget = budgetSelect?.value || "";
+        const desc = (descInput?.value || "").trim();
+        if (!name || !desc) return;
+
+        const text =
+          `🛠️ Заявка у Майстерню DsA:\n` +
+          `👤 Від: ${name}\n` +
+          `🎨 Напрям: ${svc}\n` +
+          `💰 Бюджет: ${budget}\n` +
+          `📝 Опис ідеї:\n${desc}`;
+        const handle = window.DSA_CONFIG?.orderTelegramHandle || "magazindsa";
+        window.open(`https://t.me/${handle}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+        showToast("Відкрито Telegram для майстерні @magazindsa!");
+        descInput.value = "";
+      });
+    });
+  </script>
+
+  <script src="../assets/master_assets_manifest.js"></script>
+  <script src="../modules/05-brand-chroma.js"></script>
+  <script src="../modules/06-theme-controller.js"></script>
+  <script src="../modules/07-fx-transitions.js"></script>
+  <script src="../modules/08-fx-3d-tilt.js"></script>
+  <script src="../modules/09-fx-holo-foil.js"></script>
+  <script src="../modules/10-fx-particles-v2.js"></script>
+  <script src="../modules/12-banner-rotator.js"></script>
+  <script src="../modules/13-atmosphere-studio.js"></script>
+  <script src="../modules/16-sound-haptics.js"></script>
+  <script src="../modules/17-vex-ui-reactions.js"></script>
+  <script src="../modules/21-vex-posts-data.js"></script>
+  <script src="../modules/19-workshop-upgrade.js"></script>
+  <script src="../modules/25-perf-qa-guard.js"></script>
+</body>
+</html>

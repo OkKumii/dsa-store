@@ -1,0 +1,318 @@
+/* ==========================================================================
+   DsA Store v2.5 // Workshop & Custom Craft Subpage
+   ========================================================================== */
+
+.ws-hero {
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 25%, rgba(245, 158, 11, 0.18), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 15% 85%, rgba(239, 68, 68, 0.14), transparent 60%);
+  padding: 46px 0 42px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ws-hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.ws-title .glitch-heading {
+  font-size: clamp(1.75rem, 6.2vw, 4.1rem);
+  line-height: 1.04;
+  margin-bottom: 14px;
+  max-width: 100%;
+}
+
+.ws-lead {
+  color: var(--text-secondary);
+  font-size: 1.02rem;
+  max-width: 580px;
+}
+
+.ws-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.ws-hero-art {
+  --card-accent: #f59e0b;
+  padding: 24px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(245, 158, 11, 0.18), transparent 64%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    rgba(10, 10, 18, 0.94);
+  background-size: 100% 100%, 24px 24px, 24px 24px, 100% 100%;
+}
+
+.ws-manga-sheet {
+  position: relative;
+  background: #f5f2eb;
+  padding: 8px;
+  border-radius: 10px;
+  border: 2px solid #14141f;
+  box-shadow:
+    6px 6px 0 rgba(245, 158, 11, 0.72),
+    0 18px 34px rgba(0, 0, 0, 0.72);
+  transform: rotate(-1.5deg);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ws-hero-art:hover .ws-manga-sheet {
+  transform: rotate(0deg) scale(1.03);
+  box-shadow:
+    8px 8px 0 var(--accent-amber),
+    0 20px 38px rgba(0, 0, 0, 0.78);
+}
+
+.ws-sheet-stamp {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  background: var(--accent-red);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.ws-vex-img {
+  max-height: 245px;
+  width: auto;
+  border-radius: 5px;
+}
+
+.ws-art-caption {
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ws-art-caption span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent-amber);
+  font-weight: 700;
+}
+
+.ws-art-caption strong {
+  font-size: 0.88rem;
+}
+
+.ws-section {
+  padding: 60px 0;
+}
+
+.ws-alt {
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ws-services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.ws-service-card {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.svc-paint { --card-accent: #ef4444; }
+.svc-cosplay { --card-accent: #a855f7; }
+.svc-3d { --card-accent: #00f2fe; }
+.svc-box { --card-accent: #f59e0b; }
+
+.svc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.svc-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--card-accent) 18%, rgba(0, 0, 0, 0.5));
+  border: 1px solid color-mix(in srgb, var(--card-accent) 55%, transparent);
+  color: var(--card-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+}
+
+.svc-num {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.14);
+}
+
+.ws-service-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 900;
+}
+
+.ws-service-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  flex-grow: 1;
+}
+
+.svc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.svc-tags span {
+  font-size: 0.73rem;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.step-card {
+  --card-accent: #00f2fe;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.step-num {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+}
+
+.step-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.step-card p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.ws-form-layout {
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.ws-order-form {
+  --card-accent: #ef4444;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.field-group input,
+.field-group select,
+.field-group textarea {
+  width: 100%;
+  background: var(--bg-base);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+}
+
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus {
+  outline: none;
+  border-color: var(--accent-red);
+}
+
+@media (max-width: 1080px) {
+  .ws-services-grid,
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .ws-hero { padding: 26px 0 30px; }
+  .ws-section { padding: 40px 0; }
+  .ws-hero-grid,
+  .ws-form-layout,
+  .field-row-2 {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .ws-hero-grid > *,
+  .ws-form-layout > *,
+  .field-row-2 > * {
+    min-width: 0;
+  }
+  .ws-vex-img { max-height: 200px; }
+}
+
+@media (max-width: 560px) {
+  .ws-services-grid,
+  .steps-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ws-order-form { padding: 18px; }
+  .ws-order-form .btn-block {
+    padding: 11px 14px;
+    font-size: 0.88rem;
+  }
+}

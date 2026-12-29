@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="../vex_logo_stylized.png">
+  <title>D&amp;A Store // Анкета власниці (Даші) — Раунд 1: Правила, Облік та Майстри</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../ui-core.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    window.DSA_BASE = '../';
+    window.DSA_PREVIEW_50_AGENTS = false;
+    if (localStorage.getItem('dsa_age_unlocked') === null) localStorage.setItem('dsa_age_unlocked', 'true');
+    window.DSA_AGE_UNLOCKED = localStorage.getItem('dsa_age_unlocked') !== 'false';
+    (function() {
+      var q = new URLSearchParams(location.search).get('theme');
+      var t = (q && ['obsidian','washi','neomanga'].indexOf(q) !== -1) ? q : (localStorage.getItem('dsa_theme') || 'obsidian');
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="../modules/01-skin-core.css">
+  <link rel="stylesheet" href="../modules/02-theme-washi.css">
+  <link rel="stylesheet" href="../modules/03-theme-neomanga.css">
+  <link rel="stylesheet" href="../modules/04-fx-3d-shaders.css">
+</head>
+<body>
+  <div class="glitch-overlay" aria-hidden="true"></div>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="../index.html" class="brand-link">
+        <img src="../vex_logo_stylized.png" alt="D&amp;A Logo" class="brand-logo">
+        <span class="brand-name">D&amp;A <span>Owner Brief</span></span>
+        <span class="brand-tag">ROUND 1</span>
+      </a>
+      <div class="header-actions">
+        <a href="../cabinet/index.html" class="btn btn-secondary btn-sm"><i class="fas fa-user-shield"></i> У кабінет</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="brief-page">
+    <section class="brief-hero cyber-card">
+      <span class="role-badge role-owner">👑 Персональний бриф власниці D&amp;A · Раунд 1</span>
+      <h1>Налаштування правил магазину D&amp;A, обліку та списку майстрів</h1>
+      <p>
+        Привіт, Дашо! Це <strong>Раунд 1</strong> нашої анкети (~5 хвилин з телефону) — він допоможе налаштувати кабінет DsA під твої реальні процеси й одразу зібрати <strong>приблизний список майстрів і менеджерів</strong>. Пізніше ми доповнюватимемо бриф новими раундами (світла тема, акції, блог Векс). Усе автоматично зберігається в браузері — можна заповнювати частинами!
+      </p>
+      <div class="brief-progress-wrap">
+        <div class="brief-progress-head">
+          <span>Прогрес заповнення (Раунд 1)</span>
+          <strong id="brief-progress-text">0 / 10 блоків</strong>
+        </div>
+        <div class="brief-progress-bar"><div id="brief-progress-fill" style="width: 0%;"></div></div>
+      </div>
+    </section>
+
+    <form id="owner-brief-form" class="brief-form">
+      <!-- BLOCK 1 -->
+      <section class="brief-card" data-block="1">
+        <div class="brief-card-num">01 / 10</div>
+        <h2>💰 Реалізація та націнка («ДО / ПІСЛЯ»)</h2>
+        <p class="brief-desc">Як зазвичай формується ціна на товари від майстрів?</p>
+
+        <div class="q-group">
+          <label class="q-label">Яка базова модель націнки тобі найзручніша?</label>
+          <div class="choice-grid">
+            <label class="choice-pill"><input type="radio" name="markup_model" value="Фіксований % (наприклад, +40% або +50%)"> <span>Фіксований % (напр. +40% / +50%)</span></label>
+            <label class="choice-pill"><input type="radio" name="markup_model" value="Різний % по категоріях (хендмейд / фігурки / біжутерія)"> <span>Різний % по категоріях</span></label>
+            <label class="choice-pill"><input type="radio" name="markup_model" value="Вручну на кожну позицію індивідуально"> <span>Вручну на кожен товар окремо</span></label>
+            <label class="choice-pill"><input type="radio" name="markup_model" value="Комісія % від кінцевої ціни (напр. 70/30 або 65/35)"> <span>Комісія від кінцевої ціни (70/30)</span></label>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label class="q-label">Чи потрібно автоматично заокруглювати ціну на сайті?</label>
+          <div class="choice-grid">
+            <label class="choice-pill"><input type="radio" name="price_rounding" value="До 10 грн (напр. 450, 460)"> <span>До 10 грн (450, 460)</span></label>
+            <label class="choice-pill"><input type="radio" name="price_rounding" value="До 5 грн (напр. 455)"> <span>До 5 грн (455)</span></label>
+            <label class="choice-pill"><input type="radio" name="price_rounding" value="Без заокруглення — як введу"> <span>Без заокруглення</span></label>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label class="q-label" for="markup_notes">Які приблизні % націнки ставиш зараз (або уточнення по категоріях)?</label>
+          <textarea id="markup_notes" name="markup_notes" rows="2" placeholder="Наприклад: на хендмейд +40-50%, на фігурки +30%, на піни фікс 200 грн..."></textarea>
+        </div>
+      </section>
+
+      <!-- BLOCK 2 -->
+      <section class="brief-card" data-block="2">
+        <div class="brief-card-num">02 / 10</div>
+        <h2>🏷️ Знижки, акції та комісії оплати</h2>
+        <p class="brief-desc">Як правильно рахувати різницю, коли клієнту дається знижка або є комісія банку?</p>
+
+        <div class="q-group">
+          <label class="q-label">Якщо робимо знижку клієнту на товар під реалізацію — за чий вона рахунок?</label>
+          <div class="choice-grid">
+            <label class="choice-pill"><input type="radio" name="discount_split" value="Повністю з націнки магазину (майстер отримує 100% своєї ціни ДО)"> <span>Із націнки магазину (майстру 100% ДО)</span></label>
+            <label class="choice-pill"><input type="radio" name="discount_split" value="За узгодженням з майстром (пропорційно / 50 на 50)"> <span>Узгоджуємо з майстром (пропорційно)</span></label>
+            <label class="choice-pill"><input type="radio" name="discount_split" value="На товари майстрів знижки не діють"> <span>На реалізацію знижки не діють</span></label>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label class="q-label">Чи потрібно в обліку окремо віднімати комісію банку / ФОП / терміналу?</label>
+          <div class="choice-grid">
+            <label class="choice-pill"><input type="radio" name="bank_fee_track" value="Так, хочеться бачити комісію картки/терміналу"> <span>Так, враховувати комісію</span></label>
+            <label class="choice-pill"><input type="radio" name="bank_fee_track" value="Ні, достатньо простої різниці ПІСЛЯ − ДО"> <span>Ні, просто ПІСЛЯ − ДО</span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOCK 3 -->
+      <section class="brief-card" data-block="3">
+        <div class="brief-card-num">03 / 10</div>
+        <h2>🤝 Графік і прозорість виплат майстрам</h2>
+        <p class="brief-desc">Як організуємо розрахунки та що бачить майстер у своєму Telegram-кабінеті?</p>
+
+        <div class="q-group">
+          <label class="q-label">Як часто плануєш робити виплати майстрам?</label>
+          <div class="choice-grid">
+            <label class="choice-pill"><input type="radio" name="payout_schedule" value="Раз на тиждень"> <span>Раз на тиждень</span></label>
+            <label class="choice-pill"><input type="radio" name="payout_schedule" value="Раз на 2 тижні"> <span>Раз на 2 тижні</span></label>
+            <label class="choice-pill"><input type="radio" name="payout_schedule" value="Раз на місяць (наприкінці місяця)"> <span>Раз на місяць</span></label>
+            <label class="choice-pill"><input type="radio" name="payout_schedule" value="По факту продажу / за запитом майстра"> <span>По факту / за запитом</span></label>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label class="q-label">Чи може майстер у своєму кабінеті бачити скільки його товарів продано та суму до виплати?</label>
+          <div class="choice-grid">
+            <label class="choice-pill"><input type="radio" name="master_visibility" value="Так, нехай бачить кількість продажів і свій баланс ДО (без маржі магазину)"> <span>Так, свої продажі й баланс «ДО»</span></label>
+            <label class="choice-pill"><input type="radio" name="master_visibility" value="Тільки статуси схвалення товарів, а виплати я повідомляю особисто"> <span>Тільки статуси товарів (виплати вручну)</span></label>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label class="q-label" for="payout_notes">Чи є особливі умови з окремими майстрами?</label>
+          <input type="text" id="payout_notes" name="payout_notes" placeholder="Наприклад: мінімальна сума виплати 300 грн, або виплата після отримання НП...">
+        </div>
+      </section>
+
+      <!-- BLOCK 4 -->
+      <section class="brief-card" data-block="4">
+        <div class="brief-card-num">04 / 10</div>
+        <h2>🏪 Синхронізація Даринок (офлайн) ↔ Сайт (онлайн)</h2>
+        <p class="brief-desc">Найважливіше, щоб не продати один і той самий унікальний хендмейд двічі.</p>
+
+        <div class="q-group">
+          <label class="q-label">Як зручніше списувати товар, куплений вживу на Даринку?</label>
+          <div class="choice-grid">
+            <label class="choice-pill"><input type="radio" name="offline_sync" value="Одразу з телефону через кнопку «Швидкий продаж» у кабінеті"> <span>Одразу з телефону («Швидкий продаж»)</span></label>
+            <label class="choice-pill"><input type="radio" name="offline_sync" value="Вносити продажі пачкою ввечері після закриття зміни"> <span>Вносити пачкою ввечері</span></label>
+            <label class="choice-pill"><input type="radio" name="offline_sync" value="Через швидку команду боту Векс у Telegram"> <span>Швидкою командою в Telegram-боті</span></label>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label class="q-label">Що робити, коли залишок товару доходить до 0 шт.?</label>
+          <div class="choice-grid">
+            <label class="choice-pill"><input type="radio" name="zero_stock_rule" value="Показувати на вітрині з бейджем «Під замовлення / Немає»"> <span>Залишати з бейджем «Під замовлення»</span></label>
+            <label class="choice-pill"><input type="radio" name="zero_stock_rule" value="Одразу приховувати з каталогу"> <span>Одразу приховувати з каталогу</span></label>
+            <label class="choice-pill"><input type="radio" name="zero_stock_rule" value="Для хендмейду — «Під замовлення», для фігурок/карток — ховати"> <span>Залежно від категорії</span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOCK 5 -->
+      <section class="brief-card" data-block="5">
+        <div class="brief-card-num">05 / 10</div>
+        <h2>📦 Оплата, передплата та повернення</h2>
+        <p class="brief-desc">Правила, які ми чітко пропишемо клієнтам у кошику та в боті Векс.</p>
+
+        <div class="q-group">
+          <label class="q-label">Умови відправки Новою Поштою:</label>
+          <div class="choice-grid">
+            <label class="choice-pill"><input type="checkbox" name="delivery_rules" value="Повна оплата на картку/ФОП"> <span>Повна оплата на картку / ФОП</span></label>
+            <label class="choice-pill"><input type="checkbox" name="delivery_rules" value="Наложка з передплатою (100-200 грн)"> <span>Наложка з передплатою (100–200 грн)</span></label>
+            <label class="choice-pill"><input type="checkbox" name="delivery_rules" value="Наложка без передплати"> <span>Наложка без передплати</span></label>
+            <label class="choice-pill"><input type="checkbox" name="delivery_rules" value="Передплата 50% на індивідуальний крафт"> <span>50% передплата на кастомний крафт</span></label>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label class="q-label" for="refund_notes">Уточнення по передплаті / поверненнях / обміну:</label>
+          <input type="text" id="refund_notes" name="refund_notes" placeholder="Наприклад: передплата на НП 150 грн, обмін протягом 14 днів...">
+        </div>
+      </section>
+
+      <!-- BLOCK 6 -->
+      <section class="brief-card" data-block="6">
+        <div class="brief-card-num">06 / 10</div>
+        <h2>🔐 Права команди та двоетапна публікація</h2>
+        <p class="brief-desc">Зараз налаштовано так: Майстер/Менеджер додає товар → Даша схвалює ціну → Кумі схвалює фото → Товар на сайті.</p>
+
+        <div class="q-group">
+          <label class="q-label">Чи підходить такий «подвійний ключ» публікації?</label>
+          <div class="choice-grid">
+            <label class="choice-pill"><input type="radio" name="two_key_ok" value="Ідеально! Нічого не вийде без моєї ціни та фото від Кумі"> <span>Ідеально! Обидва схвалення обов'язкові</span></label>
+            <label class="choice-pill"><input type="radio" name="two_key_ok" value="Так, але хочу мати кнопку терміново опублікувати і самій"> <span>Так + можливість мені самій іноді схвалити фото</span></label>
+            <label class="choice-pill"><input type="radio" name="two_key_ok" value="Потрібно спростити для окремих товарів (напр. бустери/піни)"> <span>Спростити для простих товарів (бустери/піни)</span></label>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label class="q-label" for="staff_list_notes">Хто ще в команді має отримати доступ (Менеджери / Майстри — можна ніки в Telegram)?</label>
+          <textarea id="staff_list_notes" name="staff_list_notes" rows="2" placeholder="Наприклад: @nik1 — продавець на Даринку, @nik2 — майстер амігурумі..."></textarea>
+        </div>
+      </section>
+
+      <!-- BLOCK 7 -->
+      <section class="brief-card" data-block="7">
+        <div class="brief-card-num">07 / 10</div>
+        <h2>📊 Облік, закупівлі та звіти</h2>
+        <p class="brief-desc">Які цифри тобі реально потрібні щодня й раз на місяць?</p>
+
+        <div class="q-group">
+          <label class="q-label">Які статті витрат хочеш вести в обліку на сайті?</label>
+          <div class="choice-grid">
+            <label class="choice-pill"><input type="checkbox" name="expense_types" value="Закупівля товару / Опт"> <span>Закупівля товару / Опт</span></label>
+            <label class="choice-pill"><input type="checkbox" name="expense_types" value="Матеріали для майстерні"> <span>Матеріали майстерні</span></label>
+            <label class="choice-pill"><input type="checkbox" name="expense_types" value="Пакування, коробки, бірки"> <span>Пакування, бірки</span></label>
+            <label class="choice-pill"><input type="checkbox" name="expense_types" value="Оренда точки / Фестивалі"> <span>Оренда / Фестивалі</span></label>
+            <label class="choice-pill"><input type="checkbox" name="expense_types" value="Реклама / Просування"> <span>Реклама</span></label>
+            <label class="choice-pill"><input type="checkbox" name="expense_types" value="Зарплата / Зміни продавців"> <span>Зміни продавців</span></label>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label class="q-label">Чи потрібен експорт таблиць у Excel / Google Таблиці (CSV)?</label>
+          <div class="choice-grid">
+            <label class="choice-pill"><input type="radio" name="need_csv" value="Так, дуже корисно для звітів"> <span>Так, обов'язково</span></label>
+            <label class="choice-pill"><input type="radio" name="need_csv" value="Не критично, вистачить прямо на сайті"> <span>Достатньо на сайті</span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLOCK 8 -->
+      <section class="brief-card" data-block="8">
+        <div class="brief-card-num">08 / 10</div>
+        <h2>💡 Твої побажання та головні «болі» зараз</h2>
+        <p class="brief-desc">Напиши своїми словами все, що хотілося б автоматизувати або додати на сайт чи в бота!</p>
+
+        <div class="q-group">
+          <label class="q-label" for="biggest_pain">Що зараз найбільше забирає час або дратує у щоденній роботі?</label>
+          <textarea id="biggest_pain" name="biggest_pain" rows="3" placeholder="Наприклад: постійно перепитують ціни, складно зводити скільки кому з майстрів віддати, губляться фото..."></textarea>
+        </div>
+
+        <div class="q-group">
+          <label class="q-label" for="dream_features">Які функції на сайті чи в кабінеті були б прям «вау» для тебе?</label>
+          <textarea id="dream_features" name="dream_features" rows="3" placeholder="Будь-які ідеї: сертифікати, сповіщення в ТГ при замовленні, бірки з QR, промокоди..."></textarea>
+        </div>
+      </section>
+
+      <!-- BLOCK 9: DYNAMIC MASTERS & MANAGERS ROSTER -->
+      <section class="brief-card" data-block="9">
+        <div class="brief-card-num">09 / 10</div>
+        <h2>🛠️ Приблизний список майстрів та менеджерів D&amp;A</h2>
+        <p class="brief-desc">Вкажи, хто орієнтовно буде брати участь (майстри на реалізації + продавці/менеджери). Можна додати стільки рядків, скільки потрібно — для них ми потім підготуємо окремі короткі анкети та видамо доступи в Telegram!</p>
+
+        <div id="roster-list" class="roster-list"></div>
+
+        <div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-add-roster">
+            <i class="fas fa-user-plus"></i> Додати ще майстра / менеджера
+          </button>
+        </div>
+      </section>
+
+      <!-- BLOCK 10: LAUNCH PRIORITIES, NOTIFICATIONS & NEXT BRIEF ROUNDS -->
+      <section class="brief-card" data-block="10">
+        <div class="brief-card-num">10 / 10</div>
+        <h2>🚀 Пріоритети запуску, сповіщення та наступні раунди брифу</h2>
+        <p class="brief-desc">З чого стартуємо інвентаризацію та які сповіщення мають приходити тобі в Telegram?</p>
+
+        <div class="q-group">
+          <label class="q-label">Які категорії товарів хочеш завести на сайт у ПЕРШУ чергу?</label>
+          <div class="choice-grid">
+            <label class="choice-pill"><input type="checkbox" name="launch_priority" value="Авторський хендмейд майстрів"> <span>Авторський хендмейд майстрів</span></label>
+            <label class="choice-pill"><input type="checkbox" name="launch_priority" value="Аніме-фігурки"> <span>Аніме-фігурки</span></label>
+            <label class="choice-pill"><input type="checkbox" name="launch_priority" value="Колекційні картки TCG / Lomo"> <span>Колекційні картки TCG / Lomo</span></label>
+            <label class="choice-pill"><input type="checkbox" name="launch_priority" value="Готична та альт-біжутерія"> <span>Готична / альт-біжутерія</span></label>
+            <label class="choice-pill"><input type="checkbox" name="launch_priority" value="Піни, стікери, акрилові стенди"> <span>Піни, стікери, стенди</span></label>
+            <label class="choice-pill"><input type="checkbox" name="launch_priority" value="НРІ / кубики / мерч Векс"> <span>НРІ / кубики / мерч Векс</span></label>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label class="q-label">Які сповіщення в Telegram (через @VEX_dsa_bot) тобі корисні?</label>
+          <div class="choice-grid">
+            <label class="choice-pill"><input type="checkbox" name="tg_alerts" value="Нове замовлення від клієнта"> <span>Нове замовлення від клієнта</span></label>
+            <label class="choice-pill"><input type="checkbox" name="tg_alerts" value="Майстер подав новий товар (чекає мою ціну)"> <span>Майстер подав товар (чекає ціну)</span></label>
+            <label class="choice-pill"><input type="checkbox" name="tg_alerts" value="Вечірня зводка продажів за день"> <span>Вечірня зводка продажів за день</span></label>
+            <label class="choice-pill"><input type="checkbox" name="tg_alerts" value="Нагадування коли залишок товару = 0"> <span>Алерт коли товар закінчився</span></label>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <label class="q-label" for="next_round_topics">Що ще хочеш обговорити в наступних раундах брифу (дизайн, світла тема, акції, фестивалі, блог Векс)?</label>
+          <textarea id="next_round_topics" name="next_round_topics" rows="2" placeholder="Будь-які думки чи питання, які варто винести в Раунд 2..."></textarea>
+        </div>
+      </section>
+
+      <!-- SUBMIT / EXPORT ACTIONS -->
+      <section class="brief-submit-card cyber-card">
+        <h2>Готово! Передай відповіді Кумі у 1 клік</h2>
+        <p>Натисни кнопку нижче — відкриється Telegram із красиво оформленим звітом, або скопіюй текст і надішли в будь-який чат.</p>
+        <div class="brief-actions">
+          <button type="submit" class="btn btn-telegram">
+            <i class="fab fa-telegram-plane"></i> Надіслати відповіді Кумі в Telegram
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-copy-report">
+            <i class="fas fa-copy"></i> Скопіювати текстовий звіт
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-download-json">
+            <i class="fas fa-download"></i> Зберегти JSON
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-brief">
+            <i class="fas fa-rotate-left"></i> Очистити
+          </button>
+        </div>
+      </section>
+    </form>
+  </main>
+
+  <div class="dsa-toast" id="brief-toast"></div>
+
+  <script src="../site-config.js"></script>
+  <script src="../dsa-auth.js"></script>
+  <script src="../dsa-fx.js"></script>
+  <script src="brief.js"></script>
+
+  <script src="../assets/master_assets_manifest.js"></script>
+  <script src="../modules/05-brand-chroma.js"></script>
+  <script src="../modules/06-theme-controller.js"></script>
+  <script src="../modules/07-fx-transitions.js"></script>
+  <script src="../modules/08-fx-3d-tilt.js"></script>
+  <script src="../modules/09-fx-holo-foil.js"></script>
+  <script src="../modules/10-fx-particles-v2.js"></script>
+  <script src="../modules/12-banner-rotator.js"></script>
+  <script src="../modules/13-atmosphere-studio.js"></script>
+  <script src="../modules/16-sound-haptics.js"></script>
+  <script src="../modules/17-vex-ui-reactions.js"></script>
+  <script src="../modules/21-vex-posts-data.js"></script>
+  <script src="../modules/25-perf-qa-guard.js"></script>
+</body>
+</html>
