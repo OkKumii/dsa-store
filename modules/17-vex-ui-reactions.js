@@ -68,15 +68,15 @@
       }
       .dsa-empty-cart-vex {
         display: block;
-        width: min(236px, 76%);
-        height: auto;
-        aspect-ratio: 1 / 1;
-        margin: 0 auto 10px;
+        width: clamp(164px, 24vh, 256px);
+        height: clamp(164px, 24vh, 256px);
+        max-width: 78%;
+        margin: 0 auto 8px;
         object-fit: contain;
         filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.22));
       }
       .empty-cart-message.has-vex-sticker {
-        padding: 12px 18px 18px;
+        padding: 8px 16px 14px;
       }
       .empty-cart-message.has-vex-sticker > i.fa-shopping-bag {
         display: none;
