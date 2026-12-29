@@ -981,6 +981,11 @@ body.fx-clean .dsa-studio-scene .card-3d-face {
       rotY = onBack ? baseTurn : baseTurn + 180;
       renderTransform(true);
       updateSheenVars(onBack ? 24 : 76, 38, isFxClean() ? 0 : 0.65);
+      window.dispatchEvent(
+        new CustomEvent("dsa:vex-react", {
+          detail: { type: "card-flip", onBack: !onBack, skinId: currentSkinId },
+        })
+      );
       flipTimerId = setTimeout(() => {
         isAnimatingFlip = false;
         normalizeRestAngle();

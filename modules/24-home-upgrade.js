@@ -187,14 +187,42 @@
         mediaEl.setAttribute("aria-label", "Векс — До зустрічі!");
       }
       if (mediaEl) {
-        if (lite && altByeStatic) {
-          let toggled = false;
-          mediaEl.title = "Натисни на Векс!";
-          mediaEl.addEventListener("click", () => {
-            toggled = !toggled;
-            mediaEl.src = toggled ? altByeStatic : waveStatic;
-          });
-        }
+        const farewellModes = [
+          { stem: "20_VEX_DO_ZUSTRICHI", uiKey: "", text: "До зустрічі на «Даринку» або в Telegram! Заходь ще!", fx: "hearts" },
+          { stem: "22_VEX_NAKAMA", uiKey: "bye_peace", text: "Накама! Залітай у наш чат спільноти D&A — там завжди живий двіж!", fx: "impact" },
+          { stem: "18_VEX_OBIIMAYU", uiKey: "", text: "Обіймаю! Дякую, що заглянув у D&A Store!", fx: "hearts", badge: "ОБІЙМАЮ!" },
+          { stem: "26_VEX_ROK_N_ROL", uiKey: "", text: "Рок-н-рол! Зустрінемось на наступному аніме-фесті у Києві!", fx: "crit" },
+        ];
+        let fIdx = 0;
+        mediaEl.title = "Натисни на Векс!";
+        mediaEl.addEventListener("click", () => {
+          fIdx = (fIdx + 1) % farewellModes.length;
+          const m = farewellModes[fIdx];
+          if (lite) {
+            const nextSrc = (m.uiKey && ASSETS.ui_stickers?.[m.uiKey] ? `${BASE}${ASSETS.ui_stickers[m.uiKey]}` : "") || findStatic(m.stem);
+            if (nextSrc) mediaEl.src = nextSrc;
+          } else {
+            const nextAnim = findAnim(m.stem);
+            if (nextAnim) {
+              mediaEl.src = nextAnim;
+              const p = findStatic(m.stem);
+              if (p) mediaEl.poster = p;
+              mediaEl.play?.().catch(() => {});
+            }
+          }
+          window.dispatchEvent(
+            new CustomEvent("dsa:vex-react", {
+              detail: {
+                stem: m.stem,
+                role: "Векс // Гід D&A Store",
+                text: m.text,
+                fx: m.fx,
+                badge: m.badge || "",
+                duration: 3800,
+              },
+            })
+          );
+        });
         wrap.appendChild(mediaEl);
       }
       const copy = document.createElement("div");
