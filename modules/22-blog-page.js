@@ -35,11 +35,24 @@
     const bmClose = document.getElementById("bm-close");
     if (!grid) return;
 
-    // Live animated VEX reading/chatting in Blog Hero
+    // Live animated VEX on PC, crisp transparent WebP on Telegram/mobile WebView
     const vexSlot = document.getElementById("blog-hero-vex");
     const diaryAnim = (ASSETS.pack_anim || []).find((a) => a.stem === "27_VEX_ZAPYSALA") || (ASSETS.pack_anim || [])[0];
-    if (vexSlot && diaryAnim) {
-      vexSlot.innerHTML = `<video src="${resolve(diaryAnim.file)}" autoplay loop muted playsinline aria-label="Векс веде щоденник"></video>`;
+    const diaryStatic = (ASSETS.pack_static || []).find((a) => a.stem === "27_VEX_ZAPYSALA") || (ASSETS.pack_static || [])[0];
+    const ua = navigator.userAgent || "";
+    const lite = Boolean(
+      window.DSA_TG_WEBVIEW ||
+      document.documentElement.classList.contains("is-tg-webview") ||
+      /iPhone|iPad|iPod|Telegram|AyuGram|;\s*wv\)/i.test(ua) ||
+      (window.matchMedia?.("(pointer: coarse)").matches && window.innerWidth <= 900)
+    );
+    if (vexSlot) {
+      if (lite && diaryStatic) {
+        vexSlot.innerHTML = `<img src="${resolve(diaryStatic.file)}" alt="Векс веде щоденник" style="width:100%;height:100%;object-fit:contain;">`;
+      } else if (diaryAnim) {
+        const posterAttr = diaryStatic ? ` poster="${resolve(diaryStatic.file)}"` : "";
+        vexSlot.innerHTML = `<video src="${resolve(diaryAnim.file)}"${posterAttr} autoplay loop muted playsinline preload="none" aria-label="Векс веде щоденник"></video>`;
+      }
     }
 
     const blogData = window.DSA_VEX_BLOG_DATA || {};

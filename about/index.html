@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="../ui-core.css">
   <link rel="stylesheet" href="style.css">
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
   <script>
     window.DSA_BASE = '../';
     window.DSA_PREVIEW_50_AGENTS = false;
@@ -22,6 +22,16 @@
       var q = new URLSearchParams(location.search).get('theme');
       var t = (q && ['obsidian','washi','neomanga'].indexOf(q) !== -1) ? q : (localStorage.getItem('dsa_theme') || 'obsidian');
       document.documentElement.dataset.theme = t;
+      var ua = navigator.userAgent || '';
+      var isTg = !!(
+        window.TelegramWebviewProxy || window.TelegramWebview || window.TelegramWebviewProxyProto ||
+        /Telegram|TGWebApp|AyuGram|;\s*wv\)/i.test(ua) ||
+        (/Android/i.test(ua) && /Version\/[\d.]+/i.test(ua))
+      );
+      if (isTg) {
+        document.documentElement.classList.add('is-tg-webview');
+        window.DSA_TG_WEBVIEW = true;
+      }
     })();
   </script>
   <link rel="stylesheet" href="../modules/01-skin-core.css">
@@ -35,8 +45,12 @@
 
   <header class="site-header">
     <div class="site-header-inner">
-      <a href="../index.html" class="brand-link">
-        <img src="../vex_logo_stylized.png" alt="D&amp;A Logo" class="brand-logo">
+      <a href="../index.html" class="brand-link" data-dsa-crest-wired="1">
+        <span class="dsa-header-crest">
+          <img src="../assets/brand/logo_emblem_dark.webp" alt="D&amp;A Emblem" class="dsa-header-crest-emblem dsa-theme-only-dark" loading="eager" decoding="sync">
+          <img src="../assets/brand/logo_emblem_ink.webp" alt="D&amp;A Emblem" class="dsa-header-crest-emblem dsa-theme-only-light" loading="eager" decoding="sync">
+          <img src="../assets/brand/logo_da_crimson.webp" alt="D&amp;A" class="dsa-header-crest-da" loading="eager" decoding="sync">
+        </span>
         <span class="brand-name">D&amp;A <span>Info</span></span>
         <span class="brand-tag">KYIV BASE</span>
       </a>
@@ -355,7 +369,7 @@
     });
   </script>
 
-  <script src="../assets/master_assets_manifest.js"></script>
+  <script src="../assets/core_assets_manifest.js"></script>
   <script src="../modules/05-brand-chroma.js"></script>
   <script src="../modules/06-theme-controller.js"></script>
   <script src="../modules/07-fx-transitions.js"></script>

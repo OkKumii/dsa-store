@@ -17,6 +17,21 @@
     return hit ? `${BASE}${hit.file}` : "";
   }
 
+  function staticUrl(stem) {
+    const hit = (ASSETS.pack_static || []).find((a) => a.stem === stem);
+    return hit ? `${BASE}${hit.file}` : "";
+  }
+
+  function isLiteMedia() {
+    const ua = navigator.userAgent || "";
+    return Boolean(
+      window.DSA_TG_WEBVIEW ||
+      document.documentElement.classList.contains("is-tg-webview") ||
+      /iPhone|iPad|iPod|Telegram|AyuGram|;\s*wv\)/i.test(ua) ||
+      (window.matchMedia?.("(pointer: coarse)").matches && window.innerWidth <= 900)
+    );
+  }
+
   function injectStyles() {
     if (document.getElementById("dsa-vex-story-css")) return;
     const s = document.createElement("style");
@@ -33,7 +48,8 @@
         border: 1.5px solid var(--accent-red, #ef4444);
         box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
       }
-      .dsa-manga-easter-egg video {
+      .dsa-manga-easter-egg video,
+      .dsa-manga-easter-egg img {
         width: 96px;
         height: 96px;
         object-fit: contain;
@@ -52,10 +68,18 @@
       }
       .dsa-empty-cart-vex {
         display: block;
-        width: 124px;
-        height: 124px;
+        width: min(236px, 76%);
+        height: auto;
+        aspect-ratio: 1 / 1;
         margin: 0 auto 10px;
         object-fit: contain;
+        filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.22));
+      }
+      .empty-cart-message.has-vex-sticker {
+        padding: 12px 18px 18px;
+      }
+      .empty-cart-message.has-vex-sticker > i.fa-shopping-bag {
+        display: none;
       }
       .dsa-story-toast {
         position: fixed;
@@ -82,7 +106,8 @@
         opacity: 1;
         transform: translateY(0);
       }
-      .dsa-story-toast video {
+      .dsa-story-toast video,
+      .dsa-story-toast img {
         width: 62px;
         height: 62px;
         object-fit: contain;
@@ -104,17 +129,20 @@
   let toastTimer = null;
 
   function showStoryToast(stem, text) {
-    const src = animUrl(stem);
+    const lite = isLiteMedia();
+    const src = lite ? staticUrl(stem) : animUrl(stem);
     if (!src) return;
     if (!toastEl) {
       toastEl = document.createElement("div");
       toastEl.className = "dsa-story-toast";
-      toastEl.innerHTML = `<video autoplay loop muted playsinline></video><span></span>`;
+      toastEl.innerHTML = lite
+        ? `<img alt=""><span></span>`
+        : `<video autoplay loop muted playsinline></video><span></span>`;
       document.body.appendChild(toastEl);
     }
-    const v = toastEl.querySelector("video");
-    if (v.getAttribute("src") !== src) v.src = src;
-    v.play().catch(() => {});
+    const media = toastEl.querySelector(lite ? "img" : "video");
+    if (media && media.getAttribute("src") !== src) media.src = src;
+    if (!lite && media && typeof media.play === "function") media.play().catch(() => {});
     toastEl.querySelector("span").textContent = text;
     toastEl.classList.add("is-open");
     clearTimeout(toastTimer);
@@ -132,10 +160,14 @@
       const hit = /(манг|манґ|комікс|комикс|manga)/.test(q);
       if (hit) {
         if (!box) {
+          const lite = isLiteMedia();
+          const mediaHtml = lite
+            ? `<img src="${staticUrl("05_VEX_MANGY_NEMA")}" alt="">`
+            : `<video src="${animUrl("05_VEX_MANGY_NEMA")}" autoplay loop muted playsinline></video>`;
           box = document.createElement("div");
           box.className = "dsa-manga-easter-egg";
           box.innerHTML = `
-            <video src="${animUrl("05_VEX_MANGY_NEMA")}" autoplay loop muted playsinline></video>
+            ${mediaHtml}
             <div>
               <strong>Манґи й книжок немає — зате є жирний аніме-мерч!</strong>
               <p>У D&amp;A спеціалізуємося на японських фігурках, картках TCG, авторському хендмейді, косплеї та НРІ.</p>
@@ -157,16 +189,24 @@
     const inject = () => {
       const empty = cartItems.querySelector(".empty-cart-message");
       if (!empty || empty.querySelector(".dsa-empty-cart-vex")) return;
-      const src = animUrl("14_VEX_CHEKAYU");
+      const lite = isLiteMedia();
+      const src = lite ? staticUrl("14_VEX_CHEKAYU") : animUrl("14_VEX_CHEKAYU");
       if (!src) return;
-      const v = document.createElement("video");
-      v.className = "dsa-empty-cart-vex";
-      v.src = src;
-      v.autoplay = true;
-      v.loop = true;
-      v.muted = true;
-      v.playsInline = true;
-      empty.prepend(v);
+      let el;
+      if (lite) {
+        el = document.createElement("img");
+        el.alt = "";
+      } else {
+        el = document.createElement("video");
+        el.autoplay = true;
+        el.loop = true;
+        el.muted = true;
+        el.playsInline = true;
+      }
+      el.className = "dsa-empty-cart-vex";
+      el.src = src;
+      empty.classList.add("has-vex-sticker");
+      empty.prepend(el);
     };
     inject();
     new MutationObserver(inject).observe(cartItems, { childList: true, subtree: true });

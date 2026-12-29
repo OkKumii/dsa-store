@@ -17,6 +17,21 @@
     return hit ? `${BASE}${hit.file}` : "";
   }
 
+  function findStatic(stem) {
+    const hit = (ASSETS.pack_static || []).find((a) => a.stem === stem);
+    return hit ? `${BASE}${hit.file}` : "";
+  }
+
+  function isLiteMedia() {
+    const ua = navigator.userAgent || "";
+    return Boolean(
+      window.DSA_TG_WEBVIEW ||
+      document.documentElement.classList.contains("is-tg-webview") ||
+      /iPhone|iPad|iPod|Telegram|AyuGram|;\s*wv\)/i.test(ua) ||
+      (window.matchMedia?.("(pointer: coarse)").matches && window.innerWidth <= 900)
+    );
+  }
+
   function pickThemeCardFront() {
     const t = document.documentElement.dataset.theme || "obsidian";
     const cards = ASSETS.cards_12 || [];
@@ -52,7 +67,8 @@
         gap: 12px;
         margin: 0 auto 14px;
       }
-      .dsa-footer-vex-story video {
+      .dsa-footer-vex-story video,
+      .dsa-footer-vex-story img {
         width: 82px;
         height: 82px;
         object-fit: contain;
@@ -65,20 +81,29 @@
   function boot() {
     if (!document.getElementById("hero")) return;
     injectStyles();
+    const lite = isLiteMedia();
 
-    // 1. Workshop Gateway: animate Vex crafting live inside the manga-sheet frame
+    // 1. Workshop Gateway: live animated Vex on desktop, crisp transparent WebP on Telegram/mobile WebView
     const gwWorkshopArt = document.querySelector(".gw-workshop .gw-art");
     const craftAnim = findAnim("08_VEX_KRAFTYMO");
-    if (gwWorkshopArt && craftAnim) {
-      const v = document.createElement("video");
-      v.className = "dsa-gw-vex-video";
-      v.src = craftAnim;
-      v.autoplay = true;
-      v.loop = true;
-      v.muted = true;
-      v.playsInline = true;
-      v.setAttribute("aria-label", "Майстерня D&A");
-      gwWorkshopArt.replaceWith(v);
+    const craftStatic = findStatic("08_VEX_KRAFTYMO");
+    if (gwWorkshopArt) {
+      if (lite) {
+        if (craftStatic) gwWorkshopArt.src = craftStatic;
+        gwWorkshopArt.classList.add("dsa-gw-vex-video");
+      } else if (craftAnim) {
+        const v = document.createElement("video");
+        v.className = "dsa-gw-vex-video";
+        v.src = craftAnim;
+        if (craftStatic) v.poster = craftStatic;
+        v.autoplay = true;
+        v.loop = true;
+        v.muted = true;
+        v.playsInline = true;
+        v.preload = "none";
+        v.setAttribute("aria-label", "Майстерня D&A");
+        gwWorkshopArt.replaceWith(v);
+      }
     }
 
     // 2. About Gateway: live theme-matched real Business Card front preview
@@ -91,20 +116,32 @@
     syncCardThumb();
     window.addEventListener("dsa:theme-change", syncCardThumb);
 
-    // 3. Subtle narrative animated VEX waving goodbye above footer links
+    // 3. Subtle narrative VEX waving goodbye above footer links
     const footer = document.querySelector("footer.site-footer");
     const waveAnim = findAnim("20_VEX_DO_ZUSTRICHI");
-    if (footer && waveAnim && !footer.querySelector(".dsa-footer-vex-story")) {
+    const waveStatic = findStatic("20_VEX_DO_ZUSTRICHI");
+    if (footer && (waveAnim || waveStatic) && !footer.querySelector(".dsa-footer-vex-story")) {
       const wrap = document.createElement("div");
       wrap.className = "dsa-footer-vex-story";
-      const v = document.createElement("video");
-      v.src = waveAnim;
-      v.autoplay = true;
-      v.loop = true;
-      v.muted = true;
-      v.playsInline = true;
-      v.setAttribute("aria-hidden", "true");
-      wrap.appendChild(v);
+      if (lite && waveStatic) {
+        const img = document.createElement("img");
+        img.src = waveStatic;
+        img.alt = "";
+        img.loading = "lazy";
+        img.setAttribute("aria-hidden", "true");
+        wrap.appendChild(img);
+      } else if (waveAnim) {
+        const v = document.createElement("video");
+        v.src = waveAnim;
+        if (waveStatic) v.poster = waveStatic;
+        v.autoplay = true;
+        v.loop = true;
+        v.muted = true;
+        v.playsInline = true;
+        v.preload = "none";
+        v.setAttribute("aria-hidden", "true");
+        wrap.appendChild(v);
+      }
       footer.prepend(wrap);
     }
   }

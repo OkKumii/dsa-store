@@ -646,6 +646,19 @@
   };
 
   document.addEventListener("DOMContentLoaded", () => {
+    try {
+      const tgApp = window.Telegram?.WebApp;
+      if (tgApp) {
+        if (typeof tgApp.ready === "function") tgApp.ready();
+        if (typeof tgApp.expand === "function") tgApp.expand();
+        if (tgApp.initData || (tgApp.platform && tgApp.platform !== "unknown")) {
+          document.documentElement.classList.add("is-tg-webview");
+          window.DSA_TG_WEBVIEW = true;
+        }
+      }
+    } catch {
+      // ignore non-Telegram environments
+    }
     initEffectsToggle();
     syncHeaderAuthUI();
     syncCartBadges();

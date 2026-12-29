@@ -62,6 +62,20 @@
     return hit ? `${BASE}${hit.file}` : "";
   }
 
+  function findStatic(stem) {
+    const list = ASSETS.pack_static || [];
+    const hit = list.find((a) => a.stem === stem) || list[0];
+    return hit ? `${BASE}${hit.file}` : "";
+  }
+
+  function isWebViewOrLiteMedia() {
+    const ua = navigator.userAgent || "";
+    const tg = Boolean(window.DSA_TG_WEBVIEW || document.documentElement.classList.contains("is-tg-webview"));
+    const ios = /iPhone|iPad|iPod/i.test(ua);
+    const mobileCoarse = Boolean(window.matchMedia?.("(pointer: coarse)").matches && window.innerWidth <= 900);
+    return tg || ios || mobileCoarse;
+  }
+
   function injectStyles() {
     if (document.getElementById("dsa-hero-3d-clean-css")) return;
     const s = document.createElement("style");
@@ -85,7 +99,7 @@
         object-position: center 22%;
         opacity: 0.24;
         filter: saturate(1.08);
-        transform: translate3d(var(--hpx, 0px), var(--hpy, 0px), 0);
+        transform: translate(var(--hpx, 0px), var(--hpy, 0px));
         transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
       }
       .dsa-hero-photo-backdrop::after {
@@ -103,35 +117,6 @@
         background:
           linear-gradient(92deg, rgba(244, 239, 230, 0.96) 0%, rgba(244, 239, 230, 0.85) 56%, rgba(244, 239, 230, 0.62) 100%),
           linear-gradient(180deg, rgba(244, 239, 230, 0.3) 0%, rgba(244, 239, 230, 0.95) 100%);
-      }
-
-      /* Clean 3D Stage for Transparent Animated VEX */
-      #vex-stage .mascot-stage-showcase {
-        position: relative;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 290px;
-        perspective: 800px;
-        transform-style: preserve-3d;
-        background: radial-gradient(circle at 50% 56%, rgba(239, 68, 68, 0.16), transparent 68%);
-        border-radius: 16px;
-      }
-      #vex-stage .dsa-vex-live-video {
-        width: min(290px, 100%);
-        height: min(290px, 72vw);
-        object-fit: contain;
-        transform: translateZ(34px);
-        filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.58));
-        cursor: pointer;
-        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-      }
-      #vex-stage .dsa-vex-live-video:hover {
-        transform: translateZ(44px) scale(1.03);
-      }
-      #vex-stage .dsa-vex-live-video.is-switching {
-        opacity: 0.35;
-        transform: translateZ(20px) scale(0.96);
       }
       body.fx-clean .dsa-hero-photo-backdrop img {
         transform: none !important;
@@ -156,39 +141,57 @@
       const img = document.createElement("img");
       img.src = `${BASE}${heroBgFile}`;
       img.alt = "";
+      img.loading = "lazy";
       bgWrap.appendChild(img);
       hero.prepend(bgWrap);
     }
 
-    // 2. Replace static vex_pose_front.png with LIVE 720p transparent animated VEX
+    // 2. Interactive VEX: VP9 Alpha WebM on Desktop PC; crisp transparent WebP poses on Telegram/Android WebView & iOS (zero GPU crash!)
     const showcase = stage.querySelector(".mascot-stage-showcase");
-    const oldImg = showcase && showcase.querySelector("img.hero-mascot-img");
+    const oldImg = showcase && showcase.querySelector("img.hero-mascot-img, img.dsa-vex-static-img");
     const quoteText = document.getElementById("vex-quote-text");
     const quoteBtn = document.getElementById("vex-quote-btn");
     if (!showcase) return;
 
     let storyIdx = 0;
-    const video = document.createElement("video");
-    video.className = "dsa-vex-live-video";
-    video.autoplay = true;
-    video.loop = true;
-    video.muted = true;
-    video.playsInline = true;
-    video.setAttribute("aria-label", "Маскот Векс — D&A Store");
-    video.src = findAnim(STORY_STATES[0].stem);
+    const lite = isWebViewOrLiteMedia();
+    let mediaEl;
 
-    if (oldImg) oldImg.replaceWith(video);
-    else showcase.appendChild(video);
+    if (lite) {
+      mediaEl = oldImg || document.createElement("img");
+      mediaEl.className = "dsa-vex-static-img";
+      mediaEl.alt = "Маскот Векс — D&A Store";
+      mediaEl.loading = "eager";
+      mediaEl.decoding = "sync";
+      const initSrc = findStatic(STORY_STATES[0].stem);
+      if (initSrc && mediaEl.getAttribute("src") !== initSrc) mediaEl.src = initSrc;
+      if (!oldImg) showcase.appendChild(mediaEl);
+    } else {
+      const video = document.createElement("video");
+      video.className = "dsa-vex-live-video";
+      video.autoplay = true;
+      video.loop = true;
+      video.muted = true;
+      video.playsInline = true;
+      video.preload = "metadata";
+      video.poster = findStatic(STORY_STATES[0].stem);
+      video.setAttribute("aria-label", "Маскот Векс — D&A Store");
+      video.src = findAnim(STORY_STATES[0].stem);
+      if (oldImg) oldImg.replaceWith(video);
+      else showcase.appendChild(video);
+      mediaEl = video;
+    }
 
     function setStory(stem, quote) {
-      const src = findAnim(stem);
-      if (src && video.getAttribute("src") !== src) {
-        video.classList.add("is-switching");
+      const src = lite ? findStatic(stem) : findAnim(stem);
+      if (src && mediaEl.getAttribute("src") !== src) {
+        mediaEl.classList.add("is-switching");
         setTimeout(() => {
-          video.src = src;
-          video.play().catch(() => {});
-          video.classList.remove("is-switching");
-        }, 120);
+          if (!lite) mediaEl.poster = findStatic(stem);
+          mediaEl.src = src;
+          if (!lite && typeof mediaEl.play === "function") mediaEl.play().catch(() => {});
+          mediaEl.classList.remove("is-switching");
+        }, 110);
       }
       if (quoteText && quote) {
         quoteText.textContent = quote;
@@ -200,7 +203,7 @@
       setStory(STORY_STATES[storyIdx].stem, STORY_STATES[storyIdx].quote);
     }
 
-    video.addEventListener("click", nextStory);
+    mediaEl.addEventListener("click", nextStory);
     if (quoteBtn) {
       quoteBtn.addEventListener("click", (e) => {
         e.stopImmediatePropagation();
@@ -208,15 +211,17 @@
       }, true);
     }
 
-    // 3. Organic CTA hover storytelling (Vex reacts to which shelf you point at!)
-    HOVER_TRIGGERS.forEach((tr) => {
-      const el = document.querySelector(tr.sel);
-      if (!el) return;
-      el.addEventListener("mouseenter", () => setStory(tr.stem, tr.quote));
-    });
+    // 3. Organic CTA hover storytelling (desktop pointer)
+    if (!lite) {
+      HOVER_TRIGGERS.forEach((tr) => {
+        const el = document.querySelector(tr.sel);
+        if (!el) return;
+        el.addEventListener("mouseenter", () => setStory(tr.stem, tr.quote));
+      });
+    }
 
-    // 4. Subtle mouse parallax on Hero backdrop
-    if (!window.matchMedia?.("(pointer: coarse)").matches) {
+    // 4. Subtle mouse parallax on Hero backdrop (desktop only)
+    if (!lite && !window.matchMedia?.("(pointer: coarse)").matches) {
       hero.addEventListener("pointermove", (e) => {
         if (document.body.classList.contains("fx-clean")) return;
         const r = hero.getBoundingClientRect();

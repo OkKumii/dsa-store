@@ -802,6 +802,9 @@
   }
 
   function init() {
+    if (window.DSA_TG_WEBVIEW || document.documentElement.classList.contains("is-tg-webview")) {
+      return;
+    }
     injectStyles();
     scanAll();
     initPointerPhysics();

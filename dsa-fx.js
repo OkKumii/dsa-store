@@ -72,7 +72,7 @@
 
   // 3. Ambient Cyber Particle Web Canvas (#bg-canvas)
   function initParticles() {
-    if (window.__DSA_PARTICLES_V2__) return;
+    if (window.__DSA_PARTICLES_V2__ || window.DSA_TG_WEBVIEW || document.documentElement.classList.contains("is-tg-webview")) return;
     const canvas = document.getElementById("bg-canvas");
     if (!canvas || prefersReduced) return;
 

@@ -69,19 +69,35 @@
     if (!hero) return;
     injectStyles();
 
-    // 1. Live animated VEX crafting inside Hero manga-sheet
+    // 1. Live animated VEX crafting on PC, crisp transparent WebP on Telegram/mobile WebView
     const oldVex = document.querySelector(".ws-manga-sheet img.ws-vex-img");
     const craftSrc = findAnim("08_VEX_KRAFTYMO");
-    if (oldVex && craftSrc) {
-      const v = document.createElement("video");
-      v.className = "dsa-ws-vex-video";
-      v.src = craftSrc;
-      v.autoplay = true;
-      v.loop = true;
-      v.muted = true;
-      v.playsInline = true;
-      v.setAttribute("aria-label", "Векс у майстерні D&A");
-      oldVex.replaceWith(v);
+    const craftStaticHit = (ASSETS.pack_static || []).find((a) => a.stem === "08_VEX_KRAFTYMO");
+    const craftStatic = craftStaticHit ? `${BASE}${craftStaticHit.file}` : "";
+    const ua = navigator.userAgent || "";
+    const lite = Boolean(
+      window.DSA_TG_WEBVIEW ||
+      document.documentElement.classList.contains("is-tg-webview") ||
+      /iPhone|iPad|iPod|Telegram|AyuGram|;\s*wv\)/i.test(ua) ||
+      (window.matchMedia?.("(pointer: coarse)").matches && window.innerWidth <= 900)
+    );
+    if (oldVex) {
+      if (lite) {
+        if (craftStatic) oldVex.src = craftStatic;
+        oldVex.classList.add("dsa-ws-vex-video");
+      } else if (craftSrc) {
+        const v = document.createElement("video");
+        v.className = "dsa-ws-vex-video";
+        v.src = craftSrc;
+        if (craftStatic) v.poster = craftStatic;
+        v.autoplay = true;
+        v.loop = true;
+        v.muted = true;
+        v.playsInline = true;
+        v.preload = "none";
+        v.setAttribute("aria-label", "Векс у майстерні D&A");
+        oldVex.replaceWith(v);
+      }
     }
 
     // 2. Clean textless top-framed artwork on the 4 original service cards (ZERO debug badges or cropped text!)

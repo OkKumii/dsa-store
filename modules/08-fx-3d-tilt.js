@@ -587,38 +587,9 @@ body.fx-clean .dsa-tilt-ready[data-dsa-tilt] > .dsa-tilt-glare {
   }
 
   function initGyro() {
-    const isCoarse = Boolean(coarsePointerMql && coarsePointerMql.matches);
-    const isFine = Boolean(finePointerMql && finePointerMql.matches);
-    if (!isCoarse || isFine) return;
-    if (typeof window.DeviceOrientationEvent === "undefined") return;
-
-    if ("IntersectionObserver" in window) {
-      intersectionObserver = new IntersectionObserver(
-        (entries) => {
-          for (let i = 0; i < entries.length; i++) {
-            const entry = entries[i];
-            const el = entry.target;
-            if (entry.isIntersecting) {
-              visibleGyroCards.add(el);
-            } else {
-              visibleGyroCards.delete(el);
-              const s = cardStates.get(el);
-              if (s && s.isGyroActive) {
-                resetCardTargets(s);
-              }
-            }
-          }
-        },
-        { threshold: 0.15 }
-      );
-
-      trackedElements.forEach((el) => intersectionObserver.observe(el));
-    }
-
-    // Never auto-prompt iOS 13+ requestPermission on load; bind directly only where allowed.
-    if (typeof window.DeviceOrientationEvent.requestPermission !== "function") {
-      bindGyroListener();
-    }
+    // Disable background 60fps DeviceOrientation 3D gyro on Telegram/Android WebView & mobile
+    // to prevent Android System WebView GPU renderer crashes and battery drain.
+    return;
   }
 
   function setupObservers() {
@@ -682,6 +653,13 @@ body.fx-clean .dsa-tilt-ready[data-dsa-tilt] > .dsa-tilt-glare {
   }
 
   function init() {
+    const isWebView = Boolean(
+      window.DSA_TG_WEBVIEW || document.documentElement.classList.contains("is-tg-webview")
+    );
+    const isTouchOnly = Boolean(
+      coarsePointerMql && coarsePointerMql.matches && !(finePointerMql && finePointerMql.matches)
+    );
+    if (isWebView || isTouchOnly) return;
     injectStyles();
     initGyro();
     refresh();

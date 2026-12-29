@@ -56,6 +56,13 @@
       window.__DSA_LEGACY_PARTICLES_RAF__ = 0;
     }
 
+    // Skip continuous 60fps Canvas 2D loop in Telegram / Android WebView to prevent GPU OOM crashes
+    if (window.DSA_TG_WEBVIEW || document.documentElement.classList.contains("is-tg-webview")) {
+      const c = document.getElementById("bg-canvas");
+      if (c) c.style.display = "none";
+      return;
+    }
+
     let canvas = document.getElementById("bg-canvas");
     if (!canvas) return;
 

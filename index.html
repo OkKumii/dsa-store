@@ -16,16 +16,30 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="ui-core.css">
   <link rel="stylesheet" href="style.css">
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
   <script>
     window.DSA_BASE = '';
     window.DSA_PREVIEW_50_AGENTS = false;
-    if (localStorage.getItem('dsa_age_unlocked') === null) localStorage.setItem('dsa_age_unlocked', 'true');
-    window.DSA_AGE_UNLOCKED = localStorage.getItem('dsa_age_unlocked') !== 'false';
+    try {
+      if (localStorage.getItem('dsa_age_unlocked') === null) localStorage.setItem('dsa_age_unlocked', 'true');
+      window.DSA_AGE_UNLOCKED = localStorage.getItem('dsa_age_unlocked') !== 'false';
+    } catch (_) { window.DSA_AGE_UNLOCKED = true; }
     (function() {
       var q = new URLSearchParams(location.search).get('theme');
-      var t = (q && ['obsidian','washi','neomanga'].indexOf(q) !== -1) ? q : (localStorage.getItem('dsa_theme') || 'obsidian');
+      var saved = '';
+      try { saved = localStorage.getItem('dsa_theme') || ''; } catch (_) {}
+      var t = (q && ['obsidian','washi','neomanga'].indexOf(q) !== -1) ? q : (saved || 'obsidian');
       document.documentElement.dataset.theme = t;
+      var ua = navigator.userAgent || '';
+      var isTg = !!(
+        window.TelegramWebviewProxy || window.TelegramWebview || window.TelegramWebviewProxyProto ||
+        /Telegram|TGWebApp|AyuGram|;\s*wv\)/i.test(ua) ||
+        (/Android/i.test(ua) && /Version\/[\d.]+/i.test(ua))
+      );
+      if (isTg) {
+        document.documentElement.classList.add('is-tg-webview');
+        window.DSA_TG_WEBVIEW = true;
+      }
     })();
   </script>
   <link rel="stylesheet" href="modules/01-skin-core.css">
@@ -40,8 +54,12 @@
   <!-- Unified Sticky Top Header -->
   <header class="site-header">
     <div class="site-header-inner">
-      <a href="index.html" class="brand-link">
-        <img src="vex_logo_stylized.png" alt="D&amp;A Logo" class="brand-logo">
+      <a href="index.html" class="brand-link" data-dsa-crest-wired="1">
+        <span class="dsa-header-crest">
+          <img src="assets/brand/logo_emblem_dark.webp" alt="D&amp;A Emblem" class="dsa-header-crest-emblem dsa-theme-only-dark" loading="eager" decoding="sync">
+          <img src="assets/brand/logo_emblem_ink.webp" alt="D&amp;A Emblem" class="dsa-header-crest-emblem dsa-theme-only-light" loading="eager" decoding="sync">
+          <img src="assets/brand/logo_da_crimson.webp" alt="D&amp;A" class="dsa-header-crest-da" loading="eager" decoding="sync">
+        </span>
         <span class="brand-name">D&amp;A <span>Store</span></span>
         <span class="brand-tag">KYIV // 2026</span>
       </a>
@@ -82,7 +100,16 @@
           </div>
 
           <h1 class="hero-title">
-            <span class="glitch-heading" data-text="D&amp;A STORE">D&amp;A STORE</span>
+            <div class="dsa-hero-crest-lockup" id="dsa-hero-crest-lockup">
+              <div class="dsa-crest-3d-badge">
+                <img src="assets/brand/logo_emblem_dark.webp" alt="Емблема Векс D&amp;A" class="dsa-crest-3d-emblem dsa-theme-only-dark" loading="eager" decoding="sync">
+                <img src="assets/brand/logo_emblem_ink.webp" alt="Емблема Векс D&amp;A" class="dsa-crest-3d-emblem dsa-theme-only-light" loading="eager" decoding="sync">
+                <img src="assets/brand/logo_da_crimson.webp" alt="D&amp;A" class="dsa-crest-3d-da" loading="eager" decoding="sync">
+              </div>
+              <img src="assets/brand/title_anime_magazyn_white.webp" alt="Аніме Магазин" class="dsa-crest-3d-calligraphy dsa-theme-only-dark" loading="eager" decoding="sync">
+              <img src="assets/brand/title_anime_magazyn_ink.webp" alt="Аніме Магазин" class="dsa-crest-3d-calligraphy dsa-theme-only-light" loading="eager" decoding="sync">
+            </div>
+            <span class="glitch-heading dsa-sr-only" data-text="D&amp;A STORE">D&amp;A STORE</span>
             <span class="hero-title-sub">Аніме Магазин-Майстерня <span class="slash-accent">//</span> Живий Крафт</span>
           </h1>
 
@@ -131,7 +158,7 @@
           <div class="stage-visual" id="vex-click-target">
             <div class="mascot-stage-showcase">
               <div class="cyber-scan-beam" aria-hidden="true"></div>
-              <img src="vex_pose_front.png" alt="Маскот Векс — DsA Store" class="hero-mascot-img">
+              <img src="assets/stickers_pack_static/SFW_01_VEX_PRYVIT.webp" alt="Маскот Векс — DsA Store" class="dsa-vex-static-img" loading="eager" decoding="sync">
             </div>
           </div>
 
@@ -201,7 +228,8 @@
         </div>
 
         <div class="portal-banners-grid">
-          <a href="catalog/index.html?cat=figures" class="portal-banner cyber-card banner-figures" data-tilt="5" data-reveal>
+          <a href="catalog/index.html?cat=figures" class="portal-banner cyber-card banner-figures has-editorial-art" data-tilt="5" data-reveal>
+            <div class="dsa-banner-art-layer" aria-hidden="true"><img src="assets/banners_2k/cat_figures.webp" alt="" loading="lazy" style="object-position: 76% 18%;"></div>
             <span class="banner-index">01 // FIGURES</span>
             <div class="banner-top">
               <span class="banner-icon"><i class="fas fa-chess-queen"></i></span>
@@ -212,7 +240,8 @@
             <span class="banner-cta">Відкрити полицю <i class="fas fa-arrow-right"></i></span>
           </a>
 
-          <a href="catalog/index.html?sub=merch_cards" class="portal-banner cyber-card banner-cards" data-tilt="5" data-reveal data-reveal-delay="50">
+          <a href="catalog/index.html?sub=merch_cards" class="portal-banner cyber-card banner-cards has-editorial-art" data-tilt="5" data-reveal data-reveal-delay="50">
+            <div class="dsa-banner-art-layer" aria-hidden="true"><img src="assets/banners_2k/cat_tcg_cards_clean.webp" alt="" loading="lazy" style="object-position: 78% 16%;"></div>
             <span class="banner-index">02 // TCG CARDS</span>
             <div class="banner-top">
               <span class="banner-icon"><i class="fas fa-clone"></i></span>
@@ -223,7 +252,8 @@
             <span class="banner-cta">Відкрити полицю <i class="fas fa-arrow-right"></i></span>
           </a>
 
-          <a href="catalog/index.html?cat=handmade" class="portal-banner cyber-card banner-handmade" data-tilt="5" data-reveal data-reveal-delay="100">
+          <a href="catalog/index.html?cat=handmade" class="portal-banner cyber-card banner-handmade has-editorial-art" data-tilt="5" data-reveal data-reveal-delay="100">
+            <div class="dsa-banner-art-layer" aria-hidden="true"><img src="assets/banners_2k/cat_handmade_crown.webp" alt="" loading="lazy" style="object-position: 75% 18%;"></div>
             <span class="banner-index">03 // HANDMADE</span>
             <div class="banner-top">
               <span class="banner-icon"><i class="fas fa-wand-magic-sparkles"></i></span>
@@ -234,7 +264,8 @@
             <span class="banner-cta">Відкрити полицю <i class="fas fa-arrow-right"></i></span>
           </a>
 
-          <a href="catalog/index.html?cat=cosplay" class="portal-banner cyber-card banner-cosplay" data-tilt="5" data-reveal data-reveal-delay="150">
+          <a href="catalog/index.html?cat=cosplay" class="portal-banner cyber-card banner-cosplay has-editorial-art" data-tilt="5" data-reveal data-reveal-delay="150">
+            <div class="dsa-banner-art-layer" aria-hidden="true"><img src="assets/banners_2k/cat_cosplay_1.webp" alt="" loading="lazy" style="object-position: 78% 20%;"></div>
             <span class="banner-index">04 // ALT &amp; COSPLAY</span>
             <div class="banner-top">
               <span class="banner-icon"><i class="fas fa-gem"></i></span>
@@ -245,7 +276,8 @@
             <span class="banner-cta">Відкрити полицю <i class="fas fa-arrow-right"></i></span>
           </a>
 
-          <a href="catalog/index.html?sub=merch_pins" class="portal-banner cyber-card banner-pins" data-tilt="5" data-reveal data-reveal-delay="200">
+          <a href="catalog/index.html?sub=merch_pins" class="portal-banner cyber-card banner-pins has-editorial-art" data-tilt="5" data-reveal data-reveal-delay="200">
+            <div class="dsa-banner-art-layer" aria-hidden="true"><img src="assets/banners_2k/cat_pins_merch.webp" alt="" loading="lazy" style="object-position: 78% 18%;"></div>
             <span class="banner-index">05 // PINS &amp; ART</span>
             <div class="banner-top">
               <span class="banner-icon"><i class="fas fa-certificate"></i></span>
@@ -256,7 +288,8 @@
             <span class="banner-cta">Відкрити полицю <i class="fas fa-arrow-right"></i></span>
           </a>
 
-          <a href="catalog/index.html?sub=merch_dice" class="portal-banner cyber-card banner-dice" data-tilt="5" data-reveal data-reveal-delay="250">
+          <a href="catalog/index.html?sub=merch_dice" class="portal-banner cyber-card banner-dice has-editorial-art" data-tilt="5" data-reveal data-reveal-delay="250">
+            <div class="dsa-banner-art-layer" aria-hidden="true"><img src="assets/banners_2k/cat_dice_nri.webp" alt="" loading="lazy" style="object-position: 75% 18%;"></div>
             <span class="banner-index">06 // TTRPG &amp; TEA</span>
             <div class="banner-top">
               <span class="banner-icon"><i class="fas fa-dice-d20"></i></span>
@@ -284,7 +317,7 @@
           <a href="workshop/index.html" class="gateway-card cyber-card gw-workshop" data-tilt="4" data-reveal>
             <div class="gw-visual">
               <div class="manga-sheet-frame">
-                <img src="vex_pose_jump.png" alt="Майстерня DsA" class="gw-art">
+                <img src="assets/stickers_pack_static/SFW_08_VEX_KRAFTYMO.webp" alt="Майстерня DsA" class="gw-art dsa-gw-vex-video" loading="lazy">
                 <span class="manga-sheet-tag">REF // VEX</span>
               </div>
             </div>
@@ -369,7 +402,7 @@
   <script src="dsa-fx.js"></script>
   <script src="app.js"></script>
 
-  <script src="assets/master_assets_manifest.js"></script>
+  <script src="assets/core_assets_manifest.js"></script>
   <script src="modules/05-brand-chroma.js"></script>
   <script src="modules/06-theme-controller.js"></script>
   <script src="modules/07-fx-transitions.js"></script>

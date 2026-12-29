@@ -268,9 +268,8 @@
   }
 
   function build3DHeroLockup() {
-    // Only on Home Hero: replace redundant plain-text "D&A STORE" visually with the iconic
-    // 3D business-card overlapping lockup (VEX Emblem + 3D Crimson D&A + "Аніме Магазин"),
-    // keeping original release subtitle & text intact!
+    // Only on Home Hero: ensure 3D business-card overlapping lockup is present (already SSR-rendered
+    // in index.html for 0 ms FOUC!) and wire interactive 3D pointer parallax on desktop.
     const heroTitle = document.querySelector("#hero .hero-title");
     if (!heroTitle || heroTitle.dataset.dsaCrestWired === "1") return;
     heroTitle.dataset.dsaCrestWired = "1";
@@ -280,47 +279,53 @@
       glitchSpan.classList.add("dsa-sr-only");
     }
 
-    const lockup = document.createElement("div");
-    lockup.className = "dsa-hero-crest-lockup";
-    lockup.id = "dsa-hero-crest-lockup";
+    let lockup = document.getElementById("dsa-hero-crest-lockup");
+    if (!lockup) {
+      lockup = document.createElement("div");
+      lockup.className = "dsa-hero-crest-lockup";
+      lockup.id = "dsa-hero-crest-lockup";
 
-    const badge = document.createElement("div");
-    badge.className = "dsa-crest-3d-badge";
+      const badge = document.createElement("div");
+      badge.className = "dsa-crest-3d-badge";
 
-    const emb = document.createElement("img");
-    emb.className = "dsa-crest-3d-emblem";
-    emb.alt = "Емблема Векс D&A";
-    emb.loading = "eager";
-    emb.decoding = "sync";
-    emb.dataset.brandKey = "emblem";
-    emb.src = pickInkOrWhite("emblem");
+      const emb = document.createElement("img");
+      emb.className = "dsa-crest-3d-emblem";
+      emb.alt = "Емблема Векс D&A";
+      emb.loading = "eager";
+      emb.decoding = "sync";
+      emb.dataset.brandKey = "emblem";
+      emb.src = pickInkOrWhite("emblem");
 
-    const da = document.createElement("img");
-    da.className = "dsa-crest-3d-da";
-    da.alt = "D&A";
-    da.loading = "eager";
-    da.decoding = "sync";
-    da.dataset.brandKey = "logo_da_crimson";
-    da.src = pickInkOrWhite("logo_da_crimson");
+      const da = document.createElement("img");
+      da.className = "dsa-crest-3d-da";
+      da.alt = "D&A";
+      da.loading = "eager";
+      da.decoding = "sync";
+      da.dataset.brandKey = "logo_da_crimson";
+      da.src = pickInkOrWhite("logo_da_crimson");
 
-    badge.appendChild(emb);
-    badge.appendChild(da);
+      badge.appendChild(emb);
+      badge.appendChild(da);
 
-    const calli = document.createElement("img");
-    calli.className = "dsa-crest-3d-calligraphy";
-    calli.alt = "Аніме Магазин";
-    calli.loading = "eager";
-    calli.decoding = "sync";
-    calli.dataset.brandKey = "title_anime_magazyn";
-    calli.src = pickInkOrWhite("title_anime_magazyn");
+      const calli = document.createElement("img");
+      calli.className = "dsa-crest-3d-calligraphy";
+      calli.alt = "Аніме Магазин";
+      calli.loading = "eager";
+      calli.decoding = "sync";
+      calli.dataset.brandKey = "title_anime_magazyn";
+      calli.src = pickInkOrWhite("title_anime_magazyn");
 
-    lockup.appendChild(badge);
-    lockup.appendChild(calli);
-    heroTitle.prepend(lockup);
+      lockup.appendChild(badge);
+      lockup.appendChild(calli);
+      heroTitle.prepend(lockup);
+    }
 
-    // Subtle 3D interactive parallax on the Hero crest as cursor moves over Hero!
+    // Subtle 3D interactive parallax on the Hero crest as cursor moves over Hero (desktop only)
     const hero = document.getElementById("hero");
-    if (hero && !window.matchMedia?.("(pointer: coarse)").matches) {
+    const isWebView = Boolean(
+      window.DSA_TG_WEBVIEW || document.documentElement.classList.contains("is-tg-webview")
+    );
+    if (hero && !isWebView && !window.matchMedia?.("(pointer: coarse)").matches) {
       hero.addEventListener("pointermove", (e) => {
         if (document.body.classList.contains("fx-clean")) return;
         const r = hero.getBoundingClientRect();

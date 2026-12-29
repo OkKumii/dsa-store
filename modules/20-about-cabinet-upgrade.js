@@ -15,6 +15,21 @@
     return hit ? `${BASE}${hit.file}` : "";
   }
 
+  function findStatic(stem) {
+    const hit = (ASSETS.pack_static || []).find((a) => a.stem === stem);
+    return hit ? `${BASE}${hit.file}` : "";
+  }
+
+  function isLiteMedia() {
+    const ua = navigator.userAgent || "";
+    return Boolean(
+      window.DSA_TG_WEBVIEW ||
+      document.documentElement.classList.contains("is-tg-webview") ||
+      /iPhone|iPad|iPod|Telegram|AyuGram|;\s*wv\)/i.test(ua) ||
+      (window.matchMedia?.("(pointer: coarse)").matches && window.innerWidth <= 900)
+    );
+  }
+
   function injectStyles() {
     if (document.getElementById("dsa-about-clean-css")) return;
     const s = document.createElement("style");
@@ -66,19 +81,27 @@
       card.prepend(box);
     });
 
-    // Live animated VEX in About mascot dossier (if present)
+    // Live animated VEX on desktop, crisp transparent WebP on Telegram/mobile WebView
     const dossierImg = document.querySelector(".mascot-dossier img, #mascot img");
     const rockSrc = findAnim("26_VEX_ROK_N_ROL");
-    if (dossierImg && rockSrc) {
-      const v = document.createElement("video");
-      v.className = "dsa-dossier-vex-video";
-      v.src = rockSrc;
-      v.autoplay = true;
-      v.loop = true;
-      v.muted = true;
-      v.playsInline = true;
-      v.setAttribute("aria-label", "Маскот Векс");
-      dossierImg.replaceWith(v);
+    const rockStatic = findStatic("26_VEX_ROK_N_ROL");
+    if (dossierImg) {
+      if (isLiteMedia()) {
+        if (rockStatic) dossierImg.src = rockStatic;
+        dossierImg.classList.add("dsa-dossier-vex-video");
+      } else if (rockSrc) {
+        const v = document.createElement("video");
+        v.className = "dsa-dossier-vex-video";
+        v.src = rockSrc;
+        if (rockStatic) v.poster = rockStatic;
+        v.autoplay = true;
+        v.loop = true;
+        v.muted = true;
+        v.playsInline = true;
+        v.preload = "none";
+        v.setAttribute("aria-label", "Маскот Векс");
+        dossierImg.replaceWith(v);
+      }
     }
   }
 
