@@ -12,8 +12,8 @@
 
 .about-hero-grid {
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  gap: 36px;
+  grid-template-columns: 0.84fr 1.16fr;
+  gap: 38px;
   align-items: center;
 }
 
@@ -60,7 +60,7 @@
 
 .card-3d-scene {
   width: 100%;
-  max-width: 460px;
+  max-width: 560px;
   aspect-ratio: 1171 / 689;
   perspective: 1200px;
   cursor: pointer;
@@ -251,14 +251,14 @@
   text-decoration: underline;
 }
 
-/* Mascot Dossier */
+/* Mascot Dossier + Side-by-Side Manga BW Secondary 3D Card */
 .mascot-dossier {
   --card-accent: #ef4444;
   background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(10, 10, 18, 0.94) 55%);
-  padding: 32px;
+  padding: 28px 30px;
   display: grid;
-  grid-template-columns: 270px 1fr;
-  gap: 32px;
+  grid-template-columns: 224px minmax(0, 1fr) minmax(300px, 390px);
+  gap: 28px;
   align-items: center;
 }
 
@@ -268,25 +268,85 @@
 }
 
 .dossier-portal {
-  width: 244px;
-  height: 244px;
+  width: 214px;
+  height: 214px;
   border-radius: 50%;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
   border: 2px solid rgba(239, 68, 68, 0.62);
   box-shadow:
     0 0 0 4px rgba(0, 242, 254, 0.14),
     0 16px 36px rgba(0, 0, 0, 0.72),
     0 0 28px -6px var(--accent-red-glow);
-  background: #0a0914;
+  background: radial-gradient(circle at 50% 45%, rgba(239, 68, 68, 0.18), #0a0914 72%);
 }
 
-.dossier-portal img {
+.dossier-portal img,
+.dossier-portal video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 64% 38%;
-  transform-origin: 64% 38%;
-  transform: scale(1.66);
+  object-fit: contain;
+  transform: none;
+}
+
+.dossier-manga-card-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  width: 100%;
+}
+
+.dossier-manga-card-slot > [data-card-3d-mount] {
+  width: 100%;
+}
+
+.dossier-manga-card-slot .dsa-studio-wrap,
+.dossier-manga-card-slot .dsa-studio-scene {
+  max-width: 390px;
+}
+
+.dossier-card-caption {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.dossier-card-caption i {
+  color: var(--accent-red);
+  margin-right: 4px;
+}
+
+.inquiry-vex-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.inquiry-vex-sticker {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
+}
+
+@media (max-width: 1120px) {
+  .mascot-dossier {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .dossier-manga-card-slot {
+    grid-column: 1 / -1;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-subtle);
+  }
 }
 
 .dossier-body {

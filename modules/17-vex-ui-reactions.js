@@ -68,18 +68,71 @@
       }
       .dsa-empty-cart-vex {
         display: block;
-        width: clamp(164px, 24vh, 256px);
-        height: clamp(164px, 24vh, 256px);
+        width: clamp(168px, 24vh, 256px);
+        height: clamp(168px, 24vh, 256px);
         max-width: 78%;
         margin: 0 auto 8px;
         object-fit: contain;
+        cursor: pointer;
         filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.22));
+        transition: transform 0.22s ease;
+      }
+      .dsa-empty-cart-vex:hover {
+        transform: scale(1.04);
+      }
+      .dsa-empty-role-tag {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        background: var(--accent-red-soft, rgba(239, 68, 68, 0.12));
+        border: 1px solid var(--border-crimson, rgba(239, 68, 68, 0.36));
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        color: var(--accent-red, #ef4444);
+        margin: 0 auto 8px;
+      }
+      .dsa-empty-role-tag i,
+      .dsa-empty-role-tag svg {
+        font-size: 0.78rem !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        display: inline-block !important;
+        opacity: 1 !important;
+        color: inherit !important;
       }
       .empty-cart-message.has-vex-sticker {
         padding: 8px 16px 14px;
       }
       .empty-cart-message.has-vex-sticker > i.fa-shopping-bag {
         display: none;
+      }
+      /* Empty search / empty favorites / empty cabinet state stickers */
+      .dsa-empty-state-vex {
+        display: block;
+        width: clamp(168px, 22vw, 218px);
+        height: clamp(168px, 22vw, 218px);
+        margin: 0 auto 10px;
+        object-fit: contain;
+        cursor: pointer;
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.24));
+        transition: transform 0.22s ease;
+      }
+      .dsa-empty-state-vex:hover {
+        transform: scale(1.05);
+      }
+      .empty-results.has-vex-sticker > i,
+      .empty-box.has-vex-sticker > i {
+        display: none;
+      }
+      .empty-box .dsa-empty-state-vex {
+        width: 156px;
+        height: 156px;
       }
       .dsa-story-toast {
         position: fixed;
@@ -128,25 +181,33 @@
   let toastEl = null;
   let toastTimer = null;
 
-  function showStoryToast(stem, text) {
+  function uiUrl(key) {
+    const f = ASSETS.ui_stickers && ASSETS.ui_stickers[key];
+    return f ? `${BASE}${f}` : "";
+  }
+
+  function showStoryToast(stem, text, uiKey = "") {
     const lite = isLiteMedia();
-    const src = lite ? staticUrl(stem) : animUrl(stem);
+    const customUi = uiKey ? uiUrl(uiKey) : "";
+    const useImg = lite || Boolean(customUi);
+    const src = customUi || (lite ? staticUrl(stem) : animUrl(stem));
     if (!src) return;
     if (!toastEl) {
       toastEl = document.createElement("div");
       toastEl.className = "dsa-story-toast";
-      toastEl.innerHTML = lite
-        ? `<img alt=""><span></span>`
-        : `<video autoplay loop muted playsinline></video><span></span>`;
       document.body.appendChild(toastEl);
     }
-    const media = toastEl.querySelector(lite ? "img" : "video");
-    if (media && media.getAttribute("src") !== src) media.src = src;
-    if (!lite && media && typeof media.play === "function") media.play().catch(() => {});
+    toastEl.innerHTML = useImg
+      ? `<img src="${src}" alt=""><span></span>`
+      : `<video src="${src}" autoplay loop muted playsinline></video><span></span>`;
+    if (!useImg) {
+      const v = toastEl.querySelector("video");
+      if (v) v.play().catch(() => {});
+    }
     toastEl.querySelector("span").textContent = text;
     toastEl.classList.add("is-open");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("is-open"), 3200);
+    toastTimer = setTimeout(() => toastEl.classList.remove("is-open"), 3400);
   }
 
   function wireMangaSearchEasterEgg() {
@@ -186,41 +247,152 @@
   function wireEmptyCartAnimation() {
     const cartItems = document.getElementById("cart-items");
     if (!cartItems) return;
+
+    const cartModes = [
+      { type: "anim", stem: "14_VEX_CHEKAYU", quote: "Твій кошик порожній. Векс чекає — обери щось круте в каталозі!" },
+      { type: "ui", key: "empty_basket_porozhno", quote: "Порожньо! Перевернула весь кошик — залітай на полиці DsA!" },
+      { type: "ui", key: "empty_basket_doday", quote: "Додай щось! Фігурки, картки TCG або авторський хендмейд вже чекають." },
+      { type: "ui", key: "empty_cart_porozhno", quote: "Візок пустий — натисни на мене ще раз або гайда обирати мерч!" },
+      { type: "ui", key: "empty_cart_de_tovary", quote: "Де товари?! Обери щось на полицях або замов кастом у майстерні!" },
+    ];
+    let modeIdx = 0;
+
     const inject = () => {
       const empty = cartItems.querySelector(".empty-cart-message");
       if (!empty || empty.querySelector(".dsa-empty-cart-vex")) return;
       const lite = isLiteMedia();
-      const src = lite ? staticUrl("14_VEX_CHEKAYU") : animUrl("14_VEX_CHEKAYU");
-      if (!src) return;
-      let el;
-      if (lite) {
-        el = document.createElement("img");
-        el.alt = "";
-      } else {
-        el = document.createElement("video");
-        el.autoplay = true;
-        el.loop = true;
-        el.muted = true;
-        el.playsInline = true;
-      }
-      el.className = "dsa-empty-cart-vex";
-      el.src = src;
+
+      const renderMode = (idx) => {
+        const m = cartModes[idx % cartModes.length];
+        const prev = empty.querySelector(".dsa-empty-cart-vex");
+        if (prev) prev.remove();
+        let el;
+        const src = m.type === "ui" ? uiUrl(m.key) : (lite ? staticUrl(m.stem) : animUrl(m.stem));
+        if (!src) return;
+        if (m.type === "ui" || lite) {
+          el = document.createElement("img");
+          el.alt = "Векс — кошик порожній";
+        } else {
+          el = document.createElement("video");
+          el.autoplay = true;
+          el.loop = true;
+          el.muted = true;
+          el.playsInline = true;
+          el.poster = staticUrl(m.stem);
+        }
+        el.className = "dsa-empty-cart-vex";
+        el.title = "Натисни на Векс для іншої емоції!";
+        el.src = src;
+        el.addEventListener("click", () => {
+          modeIdx = (modeIdx + 1) % cartModes.length;
+          renderMode(modeIdx);
+        });
+        empty.prepend(el);
+        const p = empty.querySelector("p");
+        if (p) p.textContent = m.quote;
+      };
+
       empty.classList.add("has-vex-sticker");
-      empty.prepend(el);
+      if (!empty.querySelector(".dsa-empty-role-tag")) {
+        const tag = document.createElement("div");
+        tag.className = "dsa-empty-role-tag";
+        tag.innerHTML = `<i class="fas fa-headset"></i> Векс // Менеджерка полиць`;
+        const p = empty.querySelector("p");
+        if (p) empty.insertBefore(tag, p);
+      }
+      renderMode(modeIdx);
     };
     inject();
     new MutationObserver(inject).observe(cartItems, { childList: true, subtree: true });
   }
 
+  function wireEmptySearchStickers() {
+    const grid = document.getElementById("products-grid");
+    if (!grid) return;
+    const searchPool = [
+      { key: "empty_search_binoculars", quote: "Векс шукала з біноклем — за цим запитом порожньо! Спробуй інший запит або замов кастом." },
+      { key: "empty_search_loupe", quote: "Заглянула з лупою — нічого не знайшлось! Скинь фільтри або напиши нам у @magazindsa." },
+      { key: "empty_frame_pusto", quote: "Тут пусто! Але наші майстри можуть скрафтити річ під твій улюблений тайтл." },
+    ];
+    let sIdx = 0;
+
+    const decorate = () => {
+      const box = grid.querySelector(".empty-results");
+      if (!box || box.querySelector(".dsa-empty-state-vex")) return;
+      const p = box.querySelector("p");
+      const isFav = p && /Обраному|❤️/i.test(p.textContent || "");
+      const img = document.createElement("img");
+      img.className = "dsa-empty-state-vex";
+      if (isFav) {
+        img.src = uiUrl("empty_fav_obrane") || uiUrl("empty_frame_pusto");
+        img.alt = "Векс — Обране порожнє";
+      } else {
+        const pick = searchPool[sIdx % searchPool.length];
+        img.src = uiUrl(pick.key) || uiUrl("empty_frame_pusto");
+        img.alt = "Векс — нічого не знайдено";
+        img.title = "Натисни на Векс!";
+        if (p) p.textContent = pick.quote;
+        img.addEventListener("click", () => {
+          sIdx = (sIdx + 1) % searchPool.length;
+          const next = searchPool[sIdx];
+          img.src = uiUrl(next.key);
+          if (p) p.textContent = next.quote;
+        });
+      }
+      if (!img.src) return;
+      box.classList.add("has-vex-sticker");
+      const tag = document.createElement("div");
+      tag.className = "dsa-empty-role-tag";
+      tag.innerHTML = isFav
+        ? `<i class="fas fa-heart"></i> Векс // Твоє Обране`
+        : `<i class="fas fa-headset"></i> Векс // Менеджерка пошуку`;
+      box.prepend(tag);
+      box.prepend(img);
+    };
+    decorate();
+    new MutationObserver(decorate).observe(grid, { childList: true, subtree: true });
+  }
+
+  function wireCabinetEmptyBoxes() {
+    const main = document.getElementById("cabinet-main");
+    if (!main) return;
+    const decorate = () => {
+      main.querySelectorAll(".empty-box").forEach((box) => {
+        if (box.querySelector(".dsa-empty-state-vex")) return;
+        const txt = (box.textContent || "").toLowerCase();
+        let key = "empty_bag_pusto";
+        if (/обран|сердеч|улюблен/.test(txt)) key = "empty_fav_obrane";
+        else if (/замовлен|історі/.test(txt)) key = "empty_folder_pusto";
+        else if (/цін|до\/після|поданих|фото|студі/.test(txt)) key = "mgr_do_pislya";
+        else if (/черз|немає|порожн/.test(txt)) key = "empty_frame_pusto";
+        const src = uiUrl(key);
+        if (!src) return;
+        const img = document.createElement("img");
+        img.className = "dsa-empty-state-vex";
+        img.src = src;
+        img.alt = "Векс — тут поки порожньо";
+        img.loading = "lazy";
+        box.classList.add("has-vex-sticker");
+        box.prepend(img);
+      });
+    };
+    decorate();
+    new MutationObserver(decorate).observe(main, { childList: true, subtree: true });
+  }
+
   function wireActionReactions() {
     document.addEventListener("click", (e) => {
       if (e.target.closest?.("[data-add-id], .add-to-cart-btn, .qv-add-btn")) {
-        showStoryToast("02_VEX_VOHON", "Додано до кошика! Векс схвалює вибір.");
+        showStoryToast("02_VEX_VOHON", "Додано до кошика! Менеджерка Векс схвалює вибір.");
+      } else if (e.target.closest?.("#btn-checkout")) {
+        showStoryToast("10_VEX_DYAKUYU", "НП вже їде! Передаємо замовлення в @magazindsa.", "mgr_np_yide");
+      } else if (e.target.closest?.(".fav-btn, [data-fav-id]")) {
+        showStoryToast("15_VEX_KHOCHU", "Збережено в Обране! Не загубиться.", "empty_fav_obrane");
       }
     });
     window.addEventListener("dsa:vex-react", (e) => {
       const d = e.detail || {};
-      if (d.text) showStoryToast(d.stem || "10_VEX_DYAKUYU", d.text);
+      if (d.text) showStoryToast(d.stem || "10_VEX_DYAKUYU", d.text, d.uiKey || "");
     });
   }
 
@@ -228,6 +400,8 @@
     injectStyles();
     wireMangaSearchEasterEgg();
     wireEmptyCartAnimation();
+    wireEmptySearchStickers();
+    wireCabinetEmptyBoxes();
     wireActionReactions();
   }
 

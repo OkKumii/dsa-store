@@ -60,6 +60,49 @@
         background: linear-gradient(180deg, transparent, rgba(10, 10, 18, 0.72));
         pointer-events: none;
       }
+      /* Animated / Interactive VEX Crafter Companion in Custom Order Section */
+      .ws-vex-crafter-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 18px;
+        padding: 14px 16px;
+        border-radius: 16px;
+        background: var(--bg-surface, rgba(19, 19, 30, 0.85));
+        border: 1.5px solid var(--border-crimson, rgba(239, 68, 68, 0.42));
+      }
+      .ws-vex-crafter-card img {
+        width: 112px;
+        height: 112px;
+        object-fit: contain;
+        flex-shrink: 0;
+        filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3));
+        transition: transform 0.22s ease, opacity 0.18s ease;
+      }
+      .ws-vex-crafter-card img.is-swap {
+        opacity: 0.35;
+        transform: scale(0.92);
+      }
+      .ws-vex-crafter-role {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: var(--accent-red, #ef4444);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .ws-vex-crafter-copy strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 0.98rem;
+        margin: 2px 0 4px;
+      }
+      .ws-vex-crafter-copy p {
+        margin: 0;
+        font-size: 0.84rem;
+        color: var(--text-secondary);
+        line-height: 1.42;
+      }
     `;
     document.head.appendChild(s);
   }
@@ -119,6 +162,50 @@
       frame.innerHTML = `<img src="${BASE}${sp.file}" alt="" loading="lazy">`;
       card.prepend(frame);
     });
+
+    // 3. Living VEX Crafter companion reactive to #ws-service selection
+    const formInfo = document.querySelector(".ws-form-info");
+    const svcSelect = document.getElementById("ws-service");
+    const ui = ASSETS.ui_stickers || {};
+    if (formInfo && svcSelect && !formInfo.querySelector(".ws-vex-crafter-card")) {
+      const craftReactions = [
+        { match: /розпис/i, key: "craft_farbuy", title: "Фарбуємо навічно!", text: "Працюємо стійким текстильним акрилом із термозакріпленням — худі та джинсовка переживуть десятки прань." },
+        { match: /косплей|маска|корона/i, key: "craft_aerograf", title: "Аерограф і EVA-foam готові!", text: "Підгонимо посадку під твоє обличчя, додамо патину й матовий лак — витримає весь фест без тиску." },
+        { match: /3d|мініатюр/i, key: "craft_druk", title: "Фотополімерний 3D-друк SLA/DLP", text: "Надрукуємо фігурку або мініатюру для НРІ у 8K-деталізації, зашліфуємо та за бажанням зробимо ручний покрас." },
+        { match: /бокс|акрил/i, key: "mgr_pakuyu", title: "Зберемо ідеальний подарунок!", text: "Підберемо фігурку, картки, піни й авторський декор під улюблений фендом + бронебійне пакування НП." },
+        { match: /.*/, key: "craft_kastom", title: "Нестандартний кастом? Обожнюю!", text: "Опиши ідею або скинь референси — Кумі й команда майстерні розкладуть усе по матеріалах і строках." },
+      ];
+      const pick = (val) => craftReactions.find((r) => r.match.test(val || "")) || craftReactions[0];
+      const initR = pick(svcSelect.value);
+      const card = document.createElement("div");
+      card.className = "ws-vex-crafter-card";
+      card.innerHTML = `
+        <img src="${ui[initR.key] ? `${BASE}${ui[initR.key]}` : ""}" alt="Векс-Крафтерка" loading="lazy">
+        <div class="ws-vex-crafter-copy">
+          <span class="ws-vex-crafter-role"><i class="fas fa-hammer"></i> Векс // Крафтерка майстерні</span>
+          <strong>${initR.title}</strong>
+          <p>${initR.text}</p>
+        </div>
+      `;
+      formInfo.appendChild(card);
+
+      const imgEl = card.querySelector("img");
+      const titleEl = card.querySelector("strong");
+      const textEl = card.querySelector("p");
+      svcSelect.addEventListener("change", () => {
+        const next = pick(svcSelect.value);
+        const src = ui[next.key] ? `${BASE}${ui[next.key]}` : "";
+        if (src && imgEl) {
+          imgEl.classList.add("is-swap");
+          setTimeout(() => {
+            imgEl.src = src;
+            imgEl.classList.remove("is-swap");
+          }, 120);
+        }
+        if (titleEl) titleEl.textContent = next.title;
+        if (textEl) textEl.textContent = next.text;
+      });
+    }
   }
 
   if (document.readyState === "loading") {

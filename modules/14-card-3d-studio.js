@@ -65,7 +65,7 @@
 /* === DsA 3D Metallic Business Card Studio (Module 14) === */
 .dsa-studio-wrap {
   width: 100%;
-  max-width: 480px;
+  max-width: 580px;
   min-width: 0;
   margin-inline: auto;
   display: flex;
@@ -75,14 +75,14 @@
 }
 
 .dsa-studio-wrap.is-compact {
-  max-width: 420px;
+  max-width: 400px;
   gap: 10px;
 }
 
 .dsa-studio-scene {
   position: relative;
   width: 100%;
-  max-width: 460px;
+  max-width: 560px;
   aspect-ratio: 1171 / 689;
   perspective: 1320px;
   cursor: grab;
@@ -1354,7 +1354,12 @@ body.fx-clean .dsa-studio-scene .card-3d-face {
     // 1. Upgrade existing About-page 3D business card in place
     document.querySelectorAll(".card-3d-wrap").forEach((wrap) => {
       if (wrap.dataset.dsaStudioMounted === "1") return;
-      mount3DCard(wrap, { compact: false, showStrip: true, autoThemeSync: true });
+      mount3DCard(wrap, {
+        compact: wrap.dataset.compact === "true",
+        skinId: wrap.dataset.defaultSkin || wrap.dataset.skinId || undefined,
+        showStrip: wrap.dataset.showStrip !== "false",
+        autoThemeSync: wrap.dataset.autoThemeSync !== "false",
+      });
     });
 
     // 2. Auto-mount any declarative widget slots (e.g. on index.html)

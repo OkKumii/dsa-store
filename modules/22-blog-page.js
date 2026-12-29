@@ -17,12 +17,31 @@
   }
 
   function coverForPost(post) {
-    const r = ASSETS.rubrics && ASSETS.rubrics[post.rubricCode];
-    if (r && r.items && r.items.length) return resolve(r.items[0].file);
     if (post.banner2kKey && ASSETS.banners_2k && ASSETS.banners_2k[post.banner2kKey]) {
       return resolve(ASSETS.banners_2k[post.banner2kKey]);
     }
+    const r = ASSETS.rubrics && ASSETS.rubrics[post.rubricCode];
+    if (r && r.items && r.items.length) return resolve(r.items[0].file);
     return resolve((ASSETS.banners_2k && ASSETS.banners_2k.blog_vex_diary) || "vex_pose_front.png");
+  }
+
+  function stickerForPost(post) {
+    const ui = ASSETS.ui_stickers || {};
+    const statics = ASSETS.pack_static || [];
+    const byStem = (stem) => {
+      const h = statics.find((s) => s.stem === stem);
+      return h ? resolve(h.file) : "";
+    };
+    const code = String(post.rubricCode || "");
+    if (code === "01") return resolve(ui.blog_svizhi || ui.blog_stylus) || byStem("06_VEX_ZATSYNY");
+    if (code === "02") return resolve(ui.craft_aerograf || ui.craft_mayster) || byStem("08_VEX_KRAFTYMO");
+    if (code === "04") return resolve(ui.blog_strim || ui.blog_laptop) || byStem("26_VEX_ROK_N_ROL");
+    if (code === "05") return resolve(ui.blog_novyny || ui.blog_ideya) || byStem("09_VEX_KHMM");
+    if (code === "06") return resolve(ui.nri_talant || ui.nri_d20_bakh) || byStem("03_VEX_KRYT_D20");
+    if (code === "09") return resolve(ui.mgr_do_pislya || ui.craft_kastom) || byStem("13_VEX_BAZA");
+    if (code === "15") return resolve(ui.mgr_limitka || ui.mgr_zamovlyay) || byStem("02_VEX_VOHON");
+    if (code === "16") return byStem("06_VEX_OY_ZAYSHOV") || byStem("04_VEX_HARYACHE");
+    return resolve(ui.blog_stylus || ui.blog_laptop) || byStem("27_VEX_ZAPYSALA");
   }
 
   function boot() {
@@ -35,7 +54,7 @@
     const bmClose = document.getElementById("bm-close");
     if (!grid) return;
 
-    // Live animated VEX on PC, crisp transparent WebP on Telegram/mobile WebView
+    // Live animated VEX Blogger on PC, crisp transparent WebP on Telegram/mobile WebView
     const vexSlot = document.getElementById("blog-hero-vex");
     const diaryAnim = (ASSETS.pack_anim || []).find((a) => a.stem === "27_VEX_ZAPYSALA") || (ASSETS.pack_anim || [])[0];
     const diaryStatic = (ASSETS.pack_static || []).find((a) => a.stem === "27_VEX_ZAPYSALA") || (ASSETS.pack_static || [])[0];
@@ -48,7 +67,7 @@
     );
     if (vexSlot) {
       if (lite && diaryStatic) {
-        vexSlot.innerHTML = `<img src="${resolve(diaryStatic.file)}" alt="Векс веде щоденник" style="width:100%;height:100%;object-fit:contain;">`;
+        vexSlot.innerHTML = `<img src="${resolve(diaryStatic.file)}" alt="Векс — редакторка блогу" style="width:100%;height:100%;object-fit:contain;">`;
       } else if (diaryAnim) {
         const posterAttr = diaryStatic ? ` poster="${resolve(diaryStatic.file)}"` : "";
         vexSlot.innerHTML = `<video src="${resolve(diaryAnim.file)}"${posterAttr} autoplay loop muted playsinline preload="none" aria-label="Векс веде щоденник"></video>`;
@@ -60,12 +79,13 @@
     const events = typeof blogData.getEvents === "function" ? blogData.getEvents() : (blogData.events || []);
 
     const cats = [
-      { id: "all", label: "Усі дописи" },
-      { id: "01", label: "Аніме-розбір" },
-      { id: "02", label: "Майстерня" },
-      { id: "06", label: "НРІ & Івенти" },
-      { id: "15", label: "Дропи мерчу" },
-      { id: "16", label: "Колекція 21+" },
+      { id: "all", label: "Усі дописи", codes: null },
+      { id: "anime", label: "Аніме & Холівар", codes: ["01", "05"] },
+      { id: "craft", label: "Майстерня & Ціни", codes: ["02", "09"] },
+      { id: "music", label: "Музика", codes: ["04"] },
+      { id: "nri", label: "НРІ & Івенти", codes: ["06"] },
+      { id: "drops", label: "Дропи мерчу", codes: ["15"] },
+      { id: "ecchi", label: "Колекція 21+", codes: ["16"] },
     ];
     let activeCat = "all";
 
@@ -73,31 +93,68 @@
       if (!modal || !bmContent) return;
       bmImg.src = coverForPost(post);
       const p = post.passport || {};
-      const blocks = (post.bodyBlocks || []).map((b) => `<p>${b}</p>`).join("");
-      const voiceText = post.voiceScript
-        ? (Array.isArray(post.voiceScript.segments)
-            ? post.voiceScript.segments.map((s) => `${s.time || ""} ${s.line || s.text || ""}`).join(" ")
-            : (post.voiceScript.fullText || post.voiceScript.hook || ""))
+      const cleanRubric = (post.rubricTitle || "").replace(/^\d+\.\s*/, "");
+      const stickerSrc = stickerForPost(post);
+      const rawBlocks = Array.isArray(post.bodyBlocks) ? post.bodyBlocks : [];
+      const leadBlock = rawBlocks[0] ? `<p class="vex-post-lead">${rawBlocks[0]}</p>` : "";
+      const restBlocks = rawBlocks.slice(1).map((b) => `<p class="vex-post-para">${b}</p>`).join("");
+
+      const voiceArr = Array.isArray(post.voiceScript14s) ? post.voiceScript14s : [];
+      const voiceHtml = voiceArr.length
+        ? `<div class="blog-voice-card">
+            <strong><i class="fas fa-microphone-lines"></i> Голосове від Векс у каналі (0:14)</strong>
+            <div class="vex-voice-lines">
+              ${voiceArr
+                .map(
+                  (seg) =>
+                    `<div class="vex-voice-row"><span class="vex-voice-sec">${seg.sec || ""}</span><span>«${seg.line || ""}»</span></div>`
+                )
+                .join("")}
+            </div>
+          </div>`
         : "";
-      const ctaUrl = (post.cta && post.cta.url) || "https://t.me/VEX_dsa_bot";
+
+      const rawHref = (post.cta && (post.cta.href || post.cta.url)) || "https://t.me/VEX_dsa_bot";
+      const isExternal = /^https?:\/\//i.test(rawHref);
+      const ctaHref = isExternal ? rawHref : resolve(rawHref);
       const ctaLabel = (post.cta && post.cta.label) || "Написати Векс у Telegram";
+      const footerLinksHtml = Array.isArray(post.footerLinks) && post.footerLinks.length
+        ? `<div class="vex-post-footer-links">
+            ${post.footerLinks
+              .map((lnk) => `<a href="${lnk.href}" target="_blank" rel="noopener"><i class="fab fa-telegram-plane"></i> ${lnk.label}</a>`)
+              .join("")}
+          </div>`
+        : "";
 
       bmContent.innerHTML = `
-        <span class="section-kicker">${(post.rubricTitle || "").replace(/^\d+\.\s*/, "")} · ${post.publishedLabel || ""}</span>
-        <h2 style="font-family:var(--font-display);font-size:1.35rem;line-height:1.25;">${post.title}</h2>
-        ${p.infopovid ? `<div class="blog-passport-box"><strong>Деталі:</strong> ${p.infopovid}${p.sourceType ? `<br><strong>Джерело:</strong> ${p.sourceType}` : ""}</div>` : ""}
-        ${blocks}
-        ${voiceText ? `<div class="blog-voice-card"><strong><i class="fas fa-microphone"></i> Голосове від Векс у каналі (0:14)</strong>${voiceText}</div>` : ""}
-        <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:6px;">
-          <a href="${ctaUrl}" target="_blank" rel="noopener" class="btn btn-primary">${ctaLabel}</a>
-          <a href="../catalog/index.html" class="btn btn-secondary">Перейти у каталог</a>
+        <div class="vex-post-author-bar">
+          ${stickerSrc ? `<img src="${stickerSrc}" alt="Векс-блогерка" class="vex-post-author-sticker">` : ""}
+          <div class="vex-post-author-meta">
+            <span class="section-kicker">${cleanRubric} · ${post.publishedLabel || "Щоденник Векс"}</span>
+            <div class="vex-post-author-line"><strong>ВЕКС</strong> · Редакторка &amp; Блогерка @vex_dsa_diary</div>
+          </div>
         </div>
+        <h2 class="vex-post-modal-title">${post.title}</h2>
+        ${leadBlock}
+        ${restBlocks}
+        ${p.infopovid ? `<div class="blog-passport-box"><strong>📌 Інфопривід:</strong> ${p.infopovid}${p.targetAudience ? `<br><strong>🎯 Для кого:</strong> ${p.targetAudience}` : ""}</div>` : ""}
+        ${voiceHtml}
+        <div class="vex-post-cta-bar">
+          <a href="${ctaHref}" ${isExternal ? 'target="_blank" rel="noopener"' : ""} class="btn btn-primary">${ctaLabel} <i class="fas fa-arrow-right"></i></a>
+          <a href="../catalog/index.html" class="btn btn-secondary">Увесь каталог</a>
+        </div>
+        ${footerLinksHtml}
       `;
       modal.classList.add("is-open");
     }
 
     if (bmClose) bmClose.addEventListener("click", () => modal.classList.remove("is-open"));
     if (modal) modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("is-open"); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal && modal.classList.contains("is-open")) {
+        modal.classList.remove("is-open");
+      }
+    });
 
     function renderPosts() {
       filters.innerHTML = cats
@@ -110,25 +167,37 @@
         });
       });
 
-      const list = activeCat === "all" ? posts : posts.filter((p) => p.rubricCode === activeCat);
+      const activeDef = cats.find((c) => c.id === activeCat) || cats[0];
+      const list = !activeDef.codes ? posts : posts.filter((p) => activeDef.codes.includes(p.rubricCode));
       grid.innerHTML = "";
+      if (!list.length) {
+        const emptyImg = resolve((ASSETS.ui_stickers || {}).empty_frame_pusto || "");
+        grid.innerHTML = `<div class="blog-empty-box">${emptyImg ? `<img src="${emptyImg}" alt="Тут пусто">` : ""}<p>У цій рубриці поки порожньо — Векс вже готує новий допис!</p></div>`;
+        return;
+      }
       list.forEach((post) => {
         const card = document.createElement("article");
         card.className = "blog-article-card cyber-card";
         card.setAttribute("data-tilt", "3");
         const cleanRubric = (post.rubricTitle || "").replace(/^\d+\.\s*/, "");
         const excerpt = (post.bodyBlocks && post.bodyBlocks[0]) || "";
+        const stickerSrc = stickerForPost(post);
+        const hasVoice = Array.isArray(post.voiceScript14s) && post.voiceScript14s.length > 0;
         card.innerHTML = `
           <div class="blog-card-media">
             <img src="${coverForPost(post)}" alt="${post.title}" loading="lazy">
             <span class="blog-card-tag">${cleanRubric}</span>
+            ${stickerSrc ? `<img src="${stickerSrc}" alt="" class="blog-card-vex-sticker" loading="lazy" aria-hidden="true">` : ""}
           </div>
           <div class="blog-card-body">
-            <span class="blog-card-meta">${post.publishedLabel || "Щоденник Векс"}</span>
+            <div class="blog-card-meta-row">
+              <span class="blog-card-meta"><i class="fas fa-pen-nib"></i> Векс · ${post.publishedLabel || "Щоденник"}</span>
+              ${hasVoice ? `<span class="blog-voice-pill"><i class="fas fa-microphone"></i> 0:14</span>` : ""}
+            </div>
             <h3>${post.title}</h3>
             <p>${excerpt}</p>
             <div class="blog-card-foot">
-              <span>Читати допис</span>
+              <span>${(post.cta && post.cta.label) || "Читати допис"}</span>
               <i class="fas fa-arrow-right"></i>
             </div>
           </div>

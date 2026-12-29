@@ -97,12 +97,12 @@
           </div>
         </div>
 
-        <!-- Interactive 3D Flippable Business Card (ready for future 2-sided NB3 card!) -->
-        <div class="card-3d-wrap">
+        <!-- Interactive 3D Flippable Business Card (Primary Hero Skin: Chibi Kawaii with extra room!) -->
+        <div class="card-3d-wrap" data-default-skin="11_Chibi_Kawaii" data-auto-theme-sync="false">
           <div class="card-3d-scene" id="card-3d-scene" title="Натисни на візитку, щоб перевернути">
             <div class="card-3d-inner" id="card-3d-inner">
               <div class="card-3d-face card-3d-front">
-                <img src="../logo_business_card_dsa.jpg" alt="Лицьова сторона візитки DsA" class="card-photo">
+                <img src="../assets/cards_12/11_Chibi_Kawaii_front.webp" alt="Лицьова сторона візитки D&amp;A (Chibi Kawaii)" class="card-photo">
               </div>
               <div class="card-3d-face card-3d-back hud-corners">
                 <span class="hud-ticks" aria-hidden="true"></span>
@@ -199,14 +199,14 @@
           <span class="hud-ticks" aria-hidden="true"></span>
           <div class="dossier-art">
             <div class="dossier-portal">
-              <img src="../vex_pose_front.png" alt="Маскот Векс">
+              <img src="../assets/stickers_pack_static/SFW_26_VEX_ROK_N_ROL.webp" alt="Маскот Векс">
             </div>
           </div>
           <div class="dossier-body">
             <span class="role-badge role-admin"><i class="fas fa-bolt"></i> Офіційний маскот &amp; гід</span>
             <h2 class="section-title">ВЕКС (VEX)</h2>
             <p>
-              22-річна київська панк-бунтарка, крафтерка й голос DsA. Векс веде особистий щоденник <strong>@vex_dsa_diary</strong>, розбирає аніме, ділиться музикою, кидає анімовані манга-стікери й допомагає зорієнтуватися по полицях і замовленнях прямо в Telegram.
+              22-річна київська панк-бунтарка, крафтерка, менеджерка полиць і голос DsA. Векс веде особистий щоденник <strong>@vex_dsa_diary</strong>, розбирає аніме, ділиться музикою, кидає анімовані манга-стікери й допомагає зорієнтуватися по полицях і замовленнях прямо в Telegram.
             </p>
             <div class="vex-stats">
               <div class="stat-row"><span>Панк-драйв</span><div class="stat-bar"><i style="width: 98%;"></i></div></div>
@@ -224,6 +224,10 @@
                 <i class="fas fa-icons"></i> Манга-стікерпак
               </a>
             </div>
+          </div>
+          <div class="dossier-manga-card-slot">
+            <span class="dossier-card-caption"><i class="fas fa-id-card"></i> Додаткова манга-візитка Векс // Manga BW</span>
+            <div data-card-3d-mount data-skin-id="02_Manga_BW" data-compact="true" data-show-strip="false" data-auto-theme-sync="false"></div>
           </div>
         </div>
       </div>
@@ -257,8 +261,14 @@
         </div>
 
         <form class="cyber-card inquiry-box" id="contact-form" data-reveal>
-          <h3>Швидкий запит у Telegram</h3>
-          <p class="form-hint">Сформує готове повідомлення та відкриє чат із <strong>@magazindsa</strong>.</p>
+          <div class="inquiry-vex-head">
+            <img src="../assets/stickers_moderated/sfw_text/1644_manga_bw_vex_laptop_lap_pyshy_meni.webp" alt="Векс-Менеджерка" class="inquiry-vex-sticker" loading="lazy">
+            <div>
+              <span class="role-badge role-manager" style="margin-bottom:4px;"><i class="fas fa-headset"></i> Векс // Менеджерка зв'язку</span>
+              <h3>Швидкий запит у Telegram</h3>
+              <p class="form-hint">Сформує готове повідомлення та відкриє чат із <strong>@magazindsa</strong>.</p>
+            </div>
+          </div>
           <div class="field-group">
             <label for="inq-name">Твоє ім'я або @username</label>
             <input type="text" id="inq-name" required placeholder="Наприклад: Олександр (@alex)">
