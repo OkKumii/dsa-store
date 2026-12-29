@@ -12,8 +12,8 @@
 
 .about-hero-grid {
   display: grid;
-  grid-template-columns: 0.84fr 1.16fr;
-  gap: 38px;
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: 40px;
   align-items: center;
 }
 
@@ -60,10 +60,19 @@
 
 .card-3d-scene {
   width: 100%;
-  max-width: 560px;
+  max-width: 660px;
   aspect-ratio: 1171 / 689;
   perspective: 1200px;
   cursor: pointer;
+}
+
+.about-hero .dsa-studio-wrap,
+.about-hero .dsa-studio-scene {
+  max-width: 660px;
+}
+
+.about-hero .card-skin-active {
+  display: none;
 }
 
 .card-3d-inner {
